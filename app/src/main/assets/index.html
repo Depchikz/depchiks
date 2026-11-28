@@ -621,7 +621,7 @@ input:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(61,220
 /* ===== banners ===== */
 .nrow{flex-wrap:nowrap;align-items:center}
 .nrow .gear{margin:0!important;align-self:center;position:relative;top:-4px}
-.bdgs{display:grid;grid-template-columns:repeat(3,max-content);gap:6px;align-items:center;justify-content:start;margin-top:6px}@media(max-width:360px){.bdg{letter-spacing:.8px;padding:3px 7px 3px 5px}}
+.bdgs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 3px;margin-top:6px}.bdgs::after{content:"";flex:0 0 100%;height:0;order:1}.bdgs>.bdg:nth-child(-n+3){order:0}.bdgs>.bdg:nth-child(n+4){order:2;margin-top:6px}.bdgs>.bdg:nth-child(-n+3){margin-top:0}@media(max-width:360px){.bdg{letter-spacing:.8px;padding:3px 7px 3px 5px}}
 .bdgs:empty{display:none}
 .bdg{position:relative;display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:1.4px;line-height:1.2;overflow:hidden;isolation:isolate;white-space:nowrap;-webkit-text-fill-color:initial;animation:bdgIn .7s var(--ease) both}
 .bdg b{font-weight:900;position:relative;z-index:2}
@@ -10445,7 +10445,7 @@ var b9=$('t9');if(b9)b9.onclick=function(){window.tab(9)};
 .bdg.rtop{color:#2a1c00;border:1px solid var(--tb);background:linear-gradient(105deg,var(--t1) 0%,var(--t2) 30%,var(--t3) 50%,var(--t2) 72%,var(--t1) 100%);background-size:240% 100%;text-shadow:0 1px 0 rgba(255,255,255,.5);animation:bdgIn .7s var(--ease) both,premFlow 4s linear infinite,topGlow 2.2s ease-in-out infinite;box-shadow:0 0 12px var(--tg),0 2px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 4px rgba(0,0,0,.25)}
 .bdg.rtop.fresh{animation:bdgIn .7s var(--ease) both,bdgPop 1s .3s var(--ease),premFlow 4s linear infinite,topGlow 2.2s ease-in-out infinite}
 .bdg.rtop svg{animation:tropS 2.2s ease-in-out infinite;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
-.bdg.rtop b{letter-spacing:.6px;font-size:12px}
+.bdg.rtop svg{width:11px;height:11px}
 .bdg.rtop.r1{--t1:#b87400;--t2:#ffc931;--t3:#fff4b8;--tb:#ffe9a0;--tg:rgba(255,190,40,.65)}
 .bdg.rtop.r2{--t1:#7d8696;--t2:#cfd6e4;--t3:#ffffff;--tb:#eef2fa;--tg:rgba(200,212,235,.55)}
 .bdg.rtop.r3{--t1:#8a4a1c;--t2:#e08b4a;--t3:#ffd2a8;--tb:#ffc89a;--tg:rgba(230,140,70,.55)}
