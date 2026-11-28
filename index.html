@@ -12468,6 +12468,41 @@ html.shd-2 .shS{display:block;mix-blend-mode:screen}
 @keyframes btRing{to{transform:scale(7);opacity:0}}
 .btspin.shake{animation:btShake .55s}@keyframes btShake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
 @media (prefers-reduced-motion:reduce){.btrays,.btspin.won .btres,.btspin.won #btWon .btc,.btspin.won #btWon .btc::after,.btspin.shake{animation:none!important}#btFx{display:none}}
+/* ----- анимации батла ----- */
+.btside{transition:border-color .3s,box-shadow .3s}
+.btbox.intro #btMe{animation:btInL .5s cubic-bezier(.2,.9,.3,1) both}
+.btbox.intro #btOt{animation:btInR .5s .12s cubic-bezier(.2,.9,.3,1) both}
+.btbox.intro .btodds{animation:btZoom .5s .3s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes btInL{from{transform:translateX(-60px);opacity:0}}@keyframes btInR{from{transform:translateX(60px);opacity:0}}@keyframes btZoom{from{transform:scale(.3);opacity:0}}
+.btside.rdy{animation:btRdy 1.6s ease-in-out infinite}
+@keyframes btRdy{0%,100%{box-shadow:0 0 10px -6px #3ddc84}50%{box-shadow:0 0 22px -2px #3ddc84}}
+.btrd{font-style:normal;color:#3ddc84;display:inline-block;animation:btPop .4s both}
+.btc.pop{animation:btPop .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}
+@keyframes btPop{0%{transform:scale(.2) rotate(-14deg);opacity:0}100%{transform:none;opacity:1}}
+.btc.tog{animation:btTog .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes btTog{0%{transform:scale(.82)}100%{transform:scale(1)}}
+.btadd{transition:transform .15s,background .2s}.btadd:active{transform:scale(.92)}
+.btadd.pulse{animation:btPlus 1.5s ease-out infinite}
+@keyframes btPlus{0%{box-shadow:0 0 0 0 rgba(255,138,76,.55)}80%,100%{box-shadow:0 0 0 12px rgba(255,138,76,0)}}
+.btvs{display:inline-block;font-size:24px;font-weight:900;letter-spacing:2px;color:#ffb08a;text-shadow:0 0 14px rgba(255,120,70,.7);animation:btVs 1.4s ease-in-out infinite}
+@keyframes btVs{0%,100%{transform:scale(1)}50%{transform:scale(1.28) rotate(-3deg)}}
+.btst.sw{animation:btFadeUp .35s both}
+@keyframes btFadeUp{from{opacity:0;transform:translateY(6px)}}
+.btpk.show{animation:btSlide .3s cubic-bezier(.2,.9,.3,1) both}
+@keyframes btSlide{from{transform:translateY(40px);opacity:0}}
+.trbtn.btspinGo{animation:btPulse .9s ease-in-out infinite}
+@keyframes btPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.btspin.show #btWheel{animation:btWheelIn .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes btWheelIn{from{transform:scale(.4) rotate(-90deg);opacity:0}}
+.btspin.show .btcap{animation:btFadeUp .5s .2s both}
+.btspin.lost{background:radial-gradient(120% 75% at 50% 25%,#3a1119,#140a0d 50%,#0d1018 80%)}
+.btspin.lost .btres{animation:btDrop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes btDrop{0%{transform:translateY(-40px) scale(1.6);opacity:0}100%{transform:none;opacity:1}}
+.btspin.lost #btWon .btc{animation:btAway 1.3s .5s ease-in both}
+@keyframes btAway{0%{transform:none;opacity:1}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}100%{transform:translateY(14px) scale(.85);opacity:.4;filter:grayscale(.8)}}
+#btFx .fl.red{background:radial-gradient(circle at 50% 40%,rgba(255,60,80,.75),transparent 70%)}
+@media (prefers-reduced-motion:reduce){.btbox.intro #btMe,.btbox.intro #btOt,.btbox.intro .btodds,.btside.rdy,.btrd,.btc.pop,.btc.tog,.btadd.pulse,.btvs,.btst.sw,.btpk.show,.trbtn.btspinGo,.btspin.show #btWheel,.btspin.show .btcap,.btspin.lost .btres,.btspin.lost #btWon .btc{animation:none!important}}
+
 #bt_arc,#bt_arc2{transition:stroke-dasharray .6s,stroke .6s,transform .6s}#bt_trk{transition:stroke .6s}#bt_ptr{filter:drop-shadow(0 0 6px #fff)}
 </style>
 <script>
@@ -12518,11 +12553,12 @@ var reqs=$('trReqs')||mk('trReqs','','');
 var note=mk('btNote','trtoast','');note.style.position='fixed';note.style.zIndex='9450';
 function say(t){note.textContent=t;note.classList.remove('on');void note.offsetWidth;note.classList.add('on')}
 function lmsg(t,ok){var e=$('btLm');e.textContent=t||'';e.className='trmsg'+(ok?' ok':'');if(t&&!ok)sfx('deny')}
-function st(t,bad){var e=$('btSt');e.textContent=t||'';e.className='btst'+(bad?' bad':'')}
+function st(t,bad){var e=$('btSt'),ch=e._t!==(t||'');e._t=t||'';e.textContent=t||'';e.className='btst'+(bad?' bad':'')+(ch&&t?' sw':'')}
 function lnUi(){$('btForm').hidden=!!OUT;$('btWait').hidden=!OUT;if(OUT)$('btWt').textContent='Ждём ответ @'+OUT.name+'… '+Math.max(0,Math.ceil((REQ_MS-(Date.now()-OUT.t0))/1000))+' с'}
 btn.onclick=function(){if(T){ov.classList.add('show');return}lnUi();lmsg('');ln.classList.add('show')};
 $('btLx').onclick=function(){ln.classList.remove('show')};
-$('btMin').onclick=function(){if(T&&T.spinning)return;ov.classList.remove('show')};
+$('btMin').onclick=function(){if(T&&T.spinning)return;if(T&&T.over){close();return}ov.classList.remove('show')};
+$('btMe').onclick=function(e){if(e.target.closest&&e.target.closest('#btAdd'))openPick()};
 $('btNick').oninput=function(e){var v=e.target.value.replace(/[^A-Za-z0-9]/g,'').slice(0,15);e.target.value=v?'@'+v:''};
 $('btSend').onclick=send;
 $('btCancel').onclick=function(){cancelOut('Вызов отменён')};
@@ -12630,12 +12666,14 @@ async function open(id,side,d){
  T={id:id,side:side,oth:side==='a'?'b':'a',d:d,seen:'',busy:false,spinning:false,pick:[],otN:(side==='a'?d.h.bn:d.h.an),myN:S.nick()};
  remember(id);ln.classList.remove('show');ov.classList.add('show');
  $('btPk').classList.remove('show');$('btSp').classList.remove('show');
- $('btTitle').innerHTML='Батл с <i>@'+esc(T.otN)+'</i>';$('btMe').innerHTML=$('btOt').innerHTML=$('btOdds').innerHTML='';
+ $('btTitle').innerHTML='Батл с <i>@'+esc(T.otN)+'</i>';resetPanels();intro();
  st('Загружаю NFT…');sfx('win');
  try{await N.sync()}catch(e){}
  loop(w);
 }
-function close(msg){fxClear();watching++;T=null;ov.classList.remove('show');$('btSp').classList.remove('show');$('btPk').classList.remove('show');if(msg)say(msg)}
+function resetPanels(){['btMe','btOt','btOdds'].forEach(function(i){var e=$(i);e.innerHTML='';e._h=null;e._seen=null;e._b=0;e._t=null;e.classList.remove('rdy')})}
+function intro(){var b=ov.querySelector('.btbox');b.classList.remove('intro');void b.offsetWidth;b.classList.add('intro');setTimeout(function(){b.classList.remove('intro')},1000)}
+function close(msg){fxClear();watching++;T=null;resetPanels();ov.classList.remove('show');$('btSp').classList.remove('show');$('btPk').classList.remove('show');if(msg)say(msg)}
 async function loop(w){
  if(w!==watching||!T)return;var t=T;
  try{
@@ -12671,17 +12709,27 @@ function render(){
  function isR(s){var r=rd[s];return !!(r&&d.o.a&&d.o.b&&r.a===d.o.a.t&&r.b===d.o.b.t)}
  var mr=isR(T.side),orr=isR(T.oth);
  function panel(el,name,c,mine,ready){
-  var h='<div class="bttl">@'+esc(name)+(ready?' · готов ✓':'')+'<span>'+val(c.sum)+'</span></div><div class="btsub">NFT в инвентаре: '+(c.have|0)+' / '+MAX_N+' · поставлено: '+c.items.length+'</div><div class="btgrid">'+c.items.map(function(it){return card(it)}).join('')+(mine?'<button type="button" class="btc btadd" id="btAdd" aria-label="Выбрать NFT">+</button>':(c.items.length?'':'<div class="btsub" style="grid-column:1/-1">Ещё не выбрал NFT</div>'))+'</div>';
-  if(el._h!==h){el.innerHTML=el._h=h;if(mine)$('btAdd').onclick=openPick}
+  var seen=el._seen||(el._seen={});
+  var h='<div class="bttl">@'+esc(name)+(ready?' · <em class="btrd">готов ✓</em>':'')+'<span>'+val(c.sum)+'</span></div><div class="btsub">NFT в инвентаре: '+(c.have|0)+' / '+MAX_N+' · поставлено: '+c.items.length+'</div><div class="btgrid">'+c.items.map(function(it){return card(it)}).join('')+(mine?'<button type="button" class="btc btadd'+(c.items.length?'':' pulse')+'" id="btAdd" aria-label="Выбрать NFT">+</button>':(c.items.length?'':'<div class="btsub" style="grid-column:1/-1">Ещё не выбрал NFT</div>'))+'</div>';
+  if(el._h!==h||!el.firstChild){
+   el.innerHTML=el._h=h;
+   var k=0,cs=el.querySelectorAll('.btgrid > .btc:not(.btadd)');
+   c.items.forEach(function(it,i){if(!seen[it.s]){seen[it.s]=1;if(cs[i]){cs[i].style.setProperty('--d',(k++*.08)+'s');cs[i].classList.add('pop')}}})
+  }
   el.classList.toggle('rdy',ready)
  }
  panel($('btMe'),T.myN,cm,true,mr);panel($('btOt'),T.otN,co,false,orr);
  var both=m.q>0&&o.q>0;
- var h=both?'Твой шанс <span style="color:#3ddc84">'+pct(odds(cm.sum,co.sum))+'</span> · @'+esc(T.otN)+' <span style="color:#ff7a8a">'+pct(odds(co.sum,cm.sum))+'</span><div class="btbar"><i style="width:'+odds(cm.sum,co.sum)+'%"></i></div>':'VS';
- if($('btOdds')._h!==h)$('btOdds').innerHTML=$('btOdds')._h=h;
+var od=$('btOdds');
+ if(both){
+  if(od._b!==1||!$('btBarI')){od.innerHTML='<div id="btOddsT"></div><div class="btbar"><i id="btBarI" style="width:0"></i></div>';od._b=1;od._t=null;void od.offsetWidth}
+  var ot='Твой шанс <span style="color:#3ddc84">'+pct(odds(cm.sum,co.sum))+'</span> · @'+esc(T.otN)+' <span style="color:#ff7a8a">'+pct(odds(co.sum,cm.sum))+'</span>';
+  if(od._t!==ot)$('btOddsT').innerHTML=od._t=ot;
+  $('btBarI').style.width=odds(cm.sum,co.sum)+'%';
+ }else if(od._b!==2||!od.firstChild){od.innerHTML='<span class="btvs">VS</span>';od._b=2;od._t=null}
  var wait=Math.max(0,Math.ceil((HOLD+Math.max(m.t,o.t)-now())/1000)),b=$('btGo'),spin=T.side==='a'&&mr&&orr;
  var bad=!cm.ok||!co.ok;
- b.className='trbtn '+(mr&&!spin?'nr':'ok');
+ b.className='trbtn '+(mr&&!spin?'nr':'ok')+(spin?' btspinGo':'');
  b.textContent=spin?'Крутить!':mr?'Отменить готовность':(both&&wait?'Готов ('+wait+')':'Готов');
  b.disabled=T.busy||bad||!both||(!mr&&wait>0);
  if(cm.err==='full')st('У этого пользователя забит инвентарь NFT — убери лишние из ставки',true);
@@ -12719,23 +12767,24 @@ $('btLeave').onclick=async function(){
 function room(){return Math.max(0,MAX_N-N.of(T.d.o[T.oth].u).length)}
 async function openPick(){
  var t=T;if(!t||t.busy)return;
- try{await N.sync()}catch(e){return say('Нет связи с сервером')}
- if(T!==t)return;
  t.pick=list(t.d.o[t.side]).filter(function(g){return N.owner(g)===S.uid()&&!N.listed(g)});
- $('btPk').classList.add('show');$('btPkM').textContent='';drawPick();
+ $('btPk').classList.add('show');$('btPkM').textContent='';$('btPkM').className='btst';drawPick();
+ try{await N.sync()}catch(e){if(T===t){$('btPkM').className='btst bad';$('btPkM').textContent='Нет связи с сервером, показан сохранённый список'}return}
+ if(T!==t||!$('btPk').classList.contains('show'))return;
+ t.pick=t.pick.filter(function(g){return N.owner(g)===S.uid()&&!N.listed(g)});drawPick();
 }
-function drawPick(){
+function drawPick(lastG){
  var A=N.of(S.uid()).sort(function(a,b){return score(b).all-score(a).all}),sum=0;
  A.forEach(function(it){if(T.pick.indexOf(it.s)>=0)sum+=score(it).all});
  $('btPkS').textContent='Выбрано '+T.pick.length+' из '+room()+' возможных · '+val(sum)+' (у @'+T.otN+' занято '+(MAX_N-room())+' / '+MAX_N+')';
- $('btPkG').innerHTML=A.map(function(it){var l=N.listed(it.s);return card(it,'button','data-g="'+it.s+'"'+(l?' disabled':''),T.pick.indexOf(it.s)>=0?' on':'')}).join('')||'<div class="btsub">У тебя нет улучшенных NFT</div>';
+ $('btPkG').innerHTML=A.map(function(it){var l=N.listed(it.s);return card(it,'button','data-g="'+it.s+'"'+(l?' disabled':''),T.pick.indexOf(it.s)>=0?' on'+(it.s===lastG?' tog':''):'')}).join('')||'<div class="btsub">У тебя нет улучшенных NFT</div>';
 }
 $('btPkG').onclick=function(e){
  var c=e.target.closest('[data-g]');if(!c||!T||c.disabled)return;var g=+c.dataset.g,i=T.pick.indexOf(g),m=$('btPkM');m.textContent='';
  if(i>=0)T.pick.splice(i,1);
  else if(T.pick.length>=room()){var have=MAX_N-room();m.className='btst bad';m.textContent=room()?'У этого пользователя '+have+' / '+MAX_N+' NFT — можно поставить не больше '+room():'У этого пользователя забит инвентарь NFT ('+have+' / '+MAX_N+')';sfx('deny');return}
  else T.pick.push(g);
- sfx('tap');drawPick();
+ sfx('tap');drawPick(i>=0?0:g);
 };
 $('btPkNo').onclick=function(){$('btPk').classList.remove('show')};
 $('btPkOk').onclick=async function(){
@@ -12754,7 +12803,7 @@ $('btPkOk').onclick=async function(){
 
 /* ---------- эффекты победы ---------- */
 var fxT=[];
-function fxClear(){fxT.forEach(clearTimeout);fxT=[];$('btFx').innerHTML='';$('btSp').classList.remove('won','shake')}
+function fxClear(){fxT.forEach(clearTimeout);fxT=[];$('btFx').innerHTML='';$('btSp').classList.remove('won','shake','lost')}
 function later(ms,fn){fxT.push(setTimeout(fn,ms))}
 function bit(cls,css,life){var e=document.createElement('i');e.className=cls;e.style.cssText=css;$('btFx').appendChild(e);later(life,function(){e.remove()});return e}
 var FXC=['#ffd84d','#3ddc84','#4cc9ff','#ff5ad8','#ff7b4a','#ffffff'];
@@ -12818,6 +12867,7 @@ async function settle(id,side,d){
    var wb=$('bt_wb');if(wb)wb.classList.add(won?'win':'lose');
    $('btRes1').style.color=won?'#3ddc84':'#ff5d6c';
    $('btRes1').textContent=won?'':'Проигрыш — твои NFT ушли @'+T.otN;
+   if(!won){var spx=$('btSp');spx.classList.add('lost');if(!fxOff0()){bit('fl red','',900);spx.classList.remove('shake');void spx.offsetWidth;spx.classList.add('shake')}}
    var got=won?items:list(d.o[side]).map(N.get).filter(Boolean);
    $('btWon').innerHTML='<div class="btgrid">'+got.map(function(it){return card(it)}).join('')+'</div>';
    if(won){winFx(got.reduce(function(a,it){return a+score(it).all},0));if(!claimed)$('btWon').insertAdjacentHTML('beforeend','<div class="btst">NFT придут, когда появится связь</div>')}else{sfx('lose');vib(200)}
