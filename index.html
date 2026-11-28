@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="417"><title>Upgrader v4.17</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="418"><title>Upgrader v4.17</title>
 
 <style>
 :root{color-scheme:dark;--bg:#0f1117;--card:#1a1d27;--line:#2a2e3d;--tx:#eef0f6;--mut:#8b90a3;--ac:#3ddc84;--bad:#ff5468;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1254,6 +1254,7 @@ body.xcopen #app,body.xcopen #fx{display:none!important}
 .xluck.on{color:#052212;background:linear-gradient(135deg,#2fd27a,#b6ffd2);animation:xlk 1.2s ease-in-out infinite}
 @keyframes xlk{0%,100%{box-shadow:0 0 6px #3ddc8455}50%{box-shadow:0 0 18px #3ddc84cc}}
 @keyframes xmp{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
+@media (max-height:720px){.xchart{min-height:80px}.xprice{padding-top:6px}.xpv{font-size:26px}.xtrade{padding:8px 14px 8px;margin-top:6px}.xin input{padding:7px 10px;font-size:19px}.xchips{padding-bottom:7px}.xbtns button{padding:8px}.xmsg{margin-top:5px}.xluck{margin-top:2px;padding:2px 8px}}
 #xfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 .xfl{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0}
 .xfl.u{animation:xfl .7s ease-out;background:radial-gradient(circle at 50% 85%,#3ddc8455,transparent 60%)}
@@ -1506,7 +1507,7 @@ body.xcopen #app,body.xcopen #fx{display:none!important}
 
 
 <div id="app">
- <div class="top"><div class="ver">v4.17</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
+ <div class="top"><div class="ver">v4.18</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
  <div id="evPill" aria-live="polite"></div>
  <div class="tabs"><button id="t1" class="on">Профиль</button><button id="t6">Улучшения</button><button id="t2">Мини игры</button><button id="t7">Номера</button><button id="t9">NFT</button></div>
  <main>
@@ -1675,7 +1676,7 @@ body.xcopen #app,body.xcopen #fx{display:none!important}
   <div class="xlab" id="xlab">Сколько TON (покупка за раз до 1 000)</div>
   <div class="xin"><input id="xin" inputmode="decimal" autocomplete="off" value="1"><span>TON</span></div>
   <div class="xchips" id="xchips"><button data-v="0.01">0.01</button><button data-v="1">1</button><button data-v="10">10</button><button data-v="100">100</button><button data-v="1000">1 000</button><button data-v="10000">10 000</button><button class="mx" data-v="buymax">Макс. купить</button><button class="mx" data-v="sellall">Все TON</button></div>
-  <div class="xbtns"><button class="xbuy" id="xbuy">Купить<small id="xbc">—</small></button><button class="xsell" id="xsell">Продать<small id="xsc">—</small><small id="xfee">комиссия 5%</small></button></div>
+  <div class="xbtns"><button class="xbuy" id="xbuy">Купить<small id="xbc">—</small></button><button class="xsell" id="xsell">Продать<small id="xsc">—</small><small id="xfee">комиссия 30%</small></button></div>
   <div class="xmsg" id="xmsg"></div>
   <div class="xluck" id="xluck"></div>
  </div>
@@ -2399,9 +2400,10 @@ function mkBuyFx(o,row){
 
 /* ===== Биржа TON: цена в ₽ за 1 TON =====
    v4.17: биржа общая. Курс — функция от серверного времени, поэтому у всех игроков в один момент одна и та же цена.
-   Сделки на курс не влияют. Покупки игроков передаются через /xmarket/buys (нужны Rules). */
-const XC={base:120000,min:20000,max:3000000,tick:-1,last:0,raf:0,scr:[],WIN:120000,TICK:10000,TR:2000,L:500000,marks:[],parts:[],flashT:0,flashDir:1,seen:0,pulse:0,dm:0,dt:0,pt:0,
-  feed:[],got:new Set(),norules:false,poll:0,clockBusy:false};
+   Сделки на курс не влияют.
+   v4.18: на графике только общий курс — без отметок о сделках и ников покупателей. */
+const XC={base:120000,min:20000,max:3000000,tick:-1,last:0,raf:0,scr:[],WIN:120000,TICK:10000,TR:2000,L:500000,parts:[],flashT:0,flashDir:1,seen:0,pulse:0,dm:0,dt:0,pt:0,
+  poll:0,clockBusy:false};
 /* [длина волны в обновлениях, сила]: 10 с, 1 мин, 5 мин, 30 мин, 3 ч, сутки */
 const XC_OCT=[[1,.022],[6,.05],[30,.11],[180,.2],[1080,.28],[8640,.3]],XC_PC=new Map();
 function xcHash(n,s){let h=(Math.imul(n|0,374761393)+Math.imul(s|0,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);h=Math.imul(h^(h>>>16),-2048144777);return((h^(h>>>15))>>>0)/4294967295*2-1}
@@ -2421,17 +2423,9 @@ setInterval(xcTick,250);
 async function xcClock(){const D=window.__dep;if(XC.clockBusy||!D||!D.ready())return;XC.clockBusy=true;
   try{await D.tokenFetch();const t0=Date.now(),r=await D.api('/xmarket/clock/'+D.A.uid+'.json',{method:'PUT',body:JSON.stringify(D.SV)});
    if(r.ok){const v=await r.json();TC.sync(v,t0,Date.now())}}catch(e){}XC.clockBusy=false}
-function xcFeedAdd(n,a){XC.feed.push({n:String(n).slice(0,20),a:a,at:performance.now()});if(XC.feed.length>3)XC.feed.shift()}
-async function xcPublish(a){const D=window.__dep;if(!D||!D.ready()||!D.isMine())return;
-  try{await D.tokenFetch();await D.api('/xmarket/buys/'+D.A.uid+'.json',{method:'PUT',body:JSON.stringify({n:D.nick(),a:a,ts:D.SV})})}catch(e){}}
-async function xcPoll(id){if(id!==XC.poll||!$('xch').classList.contains('show'))return;const D=window.__dep;
-  if(D&&D.ready()&&!document.hidden)try{
-   if(!TC.live())await xcClock();
-   const r=await D.api('/xmarket/buys.json?orderBy=%22ts%22&startAt='+Math.floor(xcNow()-12000));
-   if(r.ok){XC.norules=false;const d=await r.json()||{};if(id!==XC.poll)return;
-    Object.keys(d).map(u=>[u,d[u]]).filter(([u,x])=>u!==D.A.uid&&x&&typeof x.n==='string'&&/^[A-Za-z0-9]{3,15}$/.test(x.n)&&Number.isFinite(x.a)&&x.a>=.01&&Number.isFinite(x.ts)&&xcNow()-x.ts<12000)
-     .sort((p,q)=>p[1].ts-q[1].ts).forEach(([u,x])=>{const k=u+':'+x.ts;if(XC.got.has(k))return;XC.got.add(k);xcFeedAdd(x.n,x.a)})}
-   else if(r.status===401||r.status===403)XC.norules=true}catch(e){}
+/* пока биржа открыта, держим часы сверенными с сервером (без этого торговать нельзя) */
+async function xcPoll(id){if(id!==XC.poll||!$('xch').classList.contains('show'))return;
+  if(!document.hidden&&!TC.live())await xcClock();
   if(id===XC.poll)setTimeout(()=>xcPoll(id),2000)}
 /* влияние сделки на цену: минимум 0.5% даже за 0.01 TON, дальше растёт с объёмом */
 const xcImp=a=>Math.max(-Math.log(.995),a/XC.L);
@@ -2477,7 +2471,7 @@ xcSet('xpv',xcFmt(p)+' ₽');
  XC.dt+=(ton-XC.dt)*k;if(Math.abs(ton-XC.dt)<.005)XC.dt=ton;
  xcSet('xbm',xcFmt(XC.dm)+' ₽');xcSet('xbt',xcTn(XC.dt,true));
   const cost=Math.ceil(a*tp),fee=lvFeeNow(),gain=xcNet(a,tp),live=TC.live();
-  xcSet('xluck',!live?'Сверяю время с сервером — торговля откроется через пару секунд':XC.norules?'Покупки других игроков пока не видны: на сервере не обновлены Rules':fee>0?'Курс общий для всех · комиссия снижается с уровнем, на '+LV_MAX+' — 0%':'Курс общий для всех · у тебя продажа без комиссии');
+  xcSet('xluck',!live?'Сверяю время с сервером — торговля откроется через пару секунд':fee<=0?'Курс общий для всех · у тебя продажа без комиссии':fee<XC_FEE/10?'Курс общий для всех · твой уровень даёт −'+lvPct(XC_FEE/10-fee)+' комиссии':'Курс общий для всех · комиссия снижается с уровнем, на '+LV_MAX+' — 0%');
   xcSet('xfee','комиссия '+lvPct(fee));
  const cdl=Math.max(0,(XC.cd||0)-Date.now()),cdt='Подожди '+Math.ceil(cdl/1000)+' с';
  const lim=lvBuyLim(),over=a>lim;
@@ -2499,7 +2493,7 @@ ts.sort((a,b)=>a-b);
  let lt=-1;for(const t of ts){if(t<t0||t>now||t===lt)continue;lt=t;const v=xcAt(t);pts.push([X(t),v]);if(v<lo)lo=v;if(v>hi)hi=v}
  const pv=xcAt(now);
  const mid=(lo+hi)/2,half=Math.max((hi-lo)/2*1.3,mid*.05);lo=mid-half;hi=mid+half;
- const PADT=44,PADB=20,Y=v=>PADT+(1-(v-lo)/(hi-lo))*(H-PADT-PADB);
+ const PADT=H<160?14:44,PADB=20,Y=v=>PADT+(1-(v-lo)/(hi-lo))*(H-PADT-PADB);
  c.lineWidth=1;c.font='10px sans-serif';
  c.setLineDash([2,6]);c.strokeStyle='#1d2536';
  for(let tt=Math.floor(now/XC.TICK)*XC.TICK;tt>=t0;tt-=XC.TICK){const x=X(tt);if(x>=0&&x<=PW){c.beginPath();c.moveTo(x,PADT);c.lineTo(x,H-PADB);c.stroke()}}
@@ -2513,11 +2507,6 @@ ts.sort((a,b)=>a-b);
  c.lineJoin='round';path();c.strokeStyle=col+'33';c.lineWidth=7;c.stroke();path();c.strokeStyle=col;c.lineWidth=2.4;c.stroke();
  const py=Y(pv);
  c.setLineDash([4,4]);c.strokeStyle=col+'88';c.lineWidth=1;c.beginPath();c.moveTo(PW,py);c.lineTo(W,py);c.stroke();c.setLineDash([]);
- const M=XC.marks;
- for(let i=M.length-1;i>=0;i--){const m=M[i],x=X(m.t);if(x<-10){M.splice(i,1);continue}
-  const y=Y(m.p),b=m.type==='buy',age=now-m.t,lc=b?'#3ddc84':'#ff5d6c';
-  c.save();c.globalAlpha=age<1500?1:.7;c.strokeStyle=lc;c.lineWidth=1;c.setLineDash([]);c.beginPath();c.moveTo(x,0);c.lineTo(x,H-PADB);c.stroke();c.restore();
-  if(!b&&age<4000){c.globalAlpha=Math.max(0,1-age/4000);c.font='bold 10px sans-serif';c.textAlign='center';c.fillStyle='#ff9aa6';c.fillText('−'+m.a,x,y+20);c.globalAlpha=1}}
  const pa=now-XC.pulse;
  if(pa<1000){c.globalAlpha=1-pa/1000;c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.arc(PW,py,5+pa/1000*26,0,7);c.stroke();c.globalAlpha=1}
  const br=5+Math.sin(now/260)*1.2;
@@ -2526,25 +2515,6 @@ ts.sort((a,b)=>a-b);
  const lab=xcFmt(pv),tw=62,th=18,ty=Math.min(H-PADB-th/2,Math.max(PADT+th/2,py));
  c.fillStyle=col;c.beginPath();c.roundRect?c.roundRect(W-tw-1,ty-th/2,tw,th,6):c.rect(W-tw-1,ty-th/2,tw,th);c.fill();
   c.fillStyle='#06140c';c.font='bold 10.5px sans-serif';c.textAlign='center';c.fillText(lab,W-tw/2-1,ty+3.5);
-  xcBuyers(c,pts,Y,PW);
-}
-/* покупки игроков: по середине графика, чуть выше линии; новые снизу, прежние поднимаются над ними */
-function xcBuyers(c,pts,Y,PW){
-  const T=performance.now(),F=XC.feed;
-  for(let i=F.length-1;i>=0;i--)if(T-F[i].at>=4500)F.splice(i,1);
-  if(!F.length)return;
-  c.save();c.font='bold 12px sans-serif';c.textBaseline='middle';
-  const L=F.map(f=>{const a='@'+f.n,b=' купил '+xcTn(f.a)+' TON',wa=c.measureText(a).width,wb=c.measureText(b).width;return{f,a,b,wa,w:wa+wb+18}});
-  const cx=PW/2,half=Math.max(...L.map(l=>l.w))/2;let top=Infinity;
-  /* самая высокая точка линии под надписью */
-  for(let i=1;i<pts.length;i++){const q=pts[i-1],r=pts[i];if(r[0]<cx-half||q[0]>cx+half)continue;top=Math.min(top,Y(q[1]),Y(r[1]))}
-  if(!isFinite(top))top=Y(pts[pts.length-1][1]);
-  const base=Math.max(top-18,12+(L.length-1)*23);
-  for(let i=L.length-1,row=0;i>=0;i--,row++){const l=L[i],age=T-l.f.at,y=base-row*23+Math.max(0,1-age/250)*8,x=cx-l.w/2;
-   c.globalAlpha=Math.min(1,age/200,(4500-age)/700);
-   c.fillStyle='rgba(8,22,16,.9)';c.strokeStyle='#3ddc84';c.lineWidth=1;c.beginPath();c.roundRect?c.roundRect(x,y-10,l.w,20,10):c.rect(x,y-10,l.w,20);c.fill();c.stroke();
-   c.textAlign='left';c.fillStyle='#fff';c.fillText(l.a,x+9,y+.5);c.fillStyle='#8bffb9';c.fillText(l.b,x+9+l.wa,y+.5)}
-  c.restore();
 }
 /* частицы: монеты летят к балансу / от баланса */
 function xcFly(kind,fromEl,toEl,n){
@@ -2566,11 +2536,6 @@ function xcParts(c,dt){
   c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill();c.stroke();
   c.fillStyle=ton?'#fff':'#5a3b00';c.font='bold '+Math.round(p.r*1.3)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(ton?'◆':'₽',p.x,p.y+.5);c.textBaseline='alphabetic'}
 }
-function xcFloat(el,text,color){
- const R=$('xch').getBoundingClientRect(),a=el.getBoundingClientRect(),d=document.createElement('div');
- d.className='xft';d.textContent=text;d.style.color=color;d.style.left=(a.left+a.width/2-R.left)+'px';d.style.top=(a.top+a.height-R.top+4)+'px';
- $('xch').appendChild(d);setTimeout(()=>d.remove(),1400);
-}
 function xcFx(dir){
  const f=$('xfl');f.className='xfl';void f.offsetWidth;f.className='xfl '+(dir>0?'u':'d');
  const ch=$('xchart');ch.classList.remove('gu','gd');void ch.offsetWidth;ch.classList.add(dir>0?'gu':'gd');
@@ -2589,7 +2554,7 @@ function xcLoop(){
 }
 function xcOpen(){
  XC.scr=[];document.querySelectorAll('#app *').forEach(e=>{if(e.scrollTop||e.scrollLeft)XC.scr.push([e,e.scrollTop,e.scrollLeft])});
- document.body.classList.add('xcopen');$('xch').classList.add('show');$('xmsg').textContent='';xcT={};XC.parts=[];XC.dm=money;XC.dt=ton;XC.seen=XC.flashT;XC.feed=[];XC.marks=[];xcPoll(++XC.poll);
+ document.body.classList.add('xcopen');$('xch').classList.add('show');$('xmsg').textContent='';xcT={};XC.parts=[];XC.dm=money;XC.dt=ton;XC.seen=XC.flashT;xcPoll(++XC.poll);
 cancelAnimationFrame(XC.raf);xcLast=performance.now();xcLoop();
 }
 function xcClose(){
@@ -2618,12 +2583,9 @@ $('xbuy').onclick=()=>{
 if(a>lvBuyLim()){xcMsg('За раз можно купить до '+xcTn(lvBuyLim())+' TON',false);return}
  if(money<cost){xcMsg('Недостаточно ₽',false);return}
  const _tb0=tonBought;tonBought=Math.round((tonBought+a)*100)/100;money-=cost;ton=Math.round((ton+a)*100)/100;tonUpd();showMoney();save();lvGain(_tb0,tonBought);try{window.dqEvent&&dqEvent('tonbuy',a);dqEvent('tonop',1)}catch(e){}try{window.__pp&&window.__pp(true)}catch(e){}
- XC.marks.push({t:now,p:p,type:'buy',a:a});
- xcFeedAdd(window.__dep?window.__dep.nick():$('nick').textContent,a);xcPublish(a);
 XC.cd=Date.now()+5000;xcMsg('Куплено '+xcTn(a)+' TON за '+xcFmt(cost)+' ₽',true);
  xcFx(1);xcDone($('xbuy'));SFX.sell(0);
  xcFly('rub',$('xbm'),$('xbuy'),12);xcFly('ton',$('xbuy'),$('xbt'),16);
- xcFloat($('xbt'),'+'+xcTn(a)+' TON','#6cc4ff');xcFloat($('xbm'),'−'+xcFmt(cost)+' ₽','#ff9aa6');
  if(navigator.vibrate)navigator.vibrate([25,20,45]);
 };
 $('xsell').onclick=()=>{
@@ -2633,58 +2595,56 @@ $('xsell').onclick=()=>{
  if(ton<a){xcMsg('Недостаточно TON',false);return}
  const now=xcNow(),p=xcTrade(now),gain=xcNet(a,p),feeSum=Math.floor(a*p)-gain;
 money+=gain;ton=Math.round((ton-a)*100)/100;tonUpd();showMoney();save();try{window.dqEvent&&dqEvent('tonsell',a);dqEvent('tonop',1)}catch(e){}
- XC.marks.push({t:now,p:p,type:'sell',a:a});
  XC.cd=Date.now()+5000;xcMsg('Продано '+xcTn(a)+' TON за '+xcFmt(gain)+' ₽'+(feeSum>0?' · комиссия '+xcFmt(feeSum)+' ₽':''),true);
 xcFx(-1);xcDone($('xsell'));SFX.sell(0);
  xcFly('ton',$('xbt'),$('xsell'),12);xcFly('rub',$('xsell'),$('xbm'),16);
- xcFloat($('xbt'),'−'+xcTn(a)+' TON','#ff9aa6');xcFloat($('xbm'),'+'+xcFmt(gain)+' ₽','#8bffb9');
  if(navigator.vibrate)navigator.vibrate([25,20,45]);
 };
 
 /* ===== v3.90: уровни (считаются по купленным TON) =====
    Чтобы добавить новый уровень: строка в LV + оформление значка в LVS (в том же порядке).
-   [название, сколько TON купить всего, на сколько снижается комиссия на продажу в десятых долях %, прибавка к лимиту покупки за раз, описание] */
+   [название, сколько TON купить всего, на сколько растёт скидка на комиссию продажи в десятых долях %, прибавка к лимиту покупки за раз, описание] */
 const LV=[
  ['Искра',0,0,0,'Стартовый уровень: биржа открыта, за одну покупку можно взять до 1 000 TON.'],
- ['Импульс',100,2,500,'Первый разгон: комиссия на продажу уже 4,8%, а покупка за раз стала в полтора раза крупнее.'],
- ['Разряд',500,1,1000,'Комиссия падает до 4,7%, а +1 000 TON к лимиту ускоряют набор объёма.'],
- ['Комета',2000,2,2500,'Лучший круглый значок: комиссия 4,5%, а лимит вырос в 2 раза — до 5 000 TON.'],
- ['Страж',5000,1,12500,'Новая форма — квадрат. Главный подарок уровня — лимит в 3,5 раза выше: 17 500 TON.'],
- ['Рыцарь',17500,2,32500,'Комиссия 4,2% и крупные закупки: уже 50 000 TON за раз.'],
- ['Командор',40000,1,100000,'Игра по-крупному: лимит вырос втрое — 150 000 TON.'],
- ['Магнат',70000,1,200000,'Лучший квадратный значок с золотым кантом. Лимит увеличен ещё на 200 000 TON.'],
- ['Кварц',125000,1,250000,'Новая форма — ромб. 600 000 TON одним нажатием.'],
- ['Сапфир',200000,1,300000,'Гранёный синий кристалл: за раз можно купить почти миллион TON.'],
- ['Аметист',350000,2,300000,'Крылатый кристалл: комиссия 3,6% и лимит 1,2 миллиона TON.'],
- ['Алмаз',525000,1,300000,'Лучший ромб с золотым кантом: комиссия 3,5% и 1 500 000 TON за раз.'],
- ['Бастион',800000,2,300000,'Новая форма — щит. Комиссия 3,3% и 1 800 000 TON за одну покупку.'],
- ['Цитадель',1175000,1,300000,'Укреплённый щит: комиссия 3,2%, а за раз можно взять 2 100 000 TON.'],
- ['Эгида',1400000,1,300000,'Бронированный щит с крыльями: лимит поднимается до 2 400 000 TON.'],
- ['Колосс',1850000,1,300000,'Золотой щит: комиссия ровно 3% и 2 700 000 TON за раз.'],
- ['Мистик',2300000,1,300000,'Новая форма — шестиугольник. За одну покупку теперь 3 000 000 TON.'],
- ['Оракул',2850000,1,300000,'Сияющие грани с бегущими огоньками, лимит 3 300 000 TON.'],
- ['Архонт',3500000,1,300000,'Шестиугольник с клинками и кристаллами: 3 600 000 TON за раз.'],
- ['Владыка',4000000,1,300000,'Золотой кант, лучи и орбиты: комиссия 2,6% и лимит 3 900 000 TON.'],
- ['Гладиатор',5200000,1,350000,'Новая форма — живое пламя: огонь колышется, взлетают искры. Лимит 4 250 000 TON.'],
-['Чемпион',7000000,1,350000,'За пламенем скрещиваются два меча: 4 600 000 TON за раз.'],
-['Триумфатор',9100000,1,350000,'Алый огонь в золотом лавровом венке: лимит 4 950 000 TON.'],
-['Феникс',12000000,1,350000,'Крылья и огненный хвост феникса в лучах: комиссия 2,2% и лимит 5 300 000 TON.'],
-['Банкир',15000000,1,500000,'Новая форма — золотой кристалл. Лимит сразу +500 000: 5 800 000 TON за раз.'],
- ['Олигарх',18000000,1,550000,'Гранёный кристалл с бегущими огоньками, лимит 6 350 000 TON.'],
- ['Монополист',22000000,1,600000,'Кристальные осколки и изумруды: 6 950 000 TON за одну покупку.'],
- ['Мидас',27500000,1,650000,'Золотой кристалл в лучах и орбитах: комиссия 1,8% и лимит 7 600 000 TON.'],
- ['Звезда',36000000,1,700000,'Новая форма — рубиновая звезда. За одну покупку теперь 8 300 000 TON.'],
- ['Пульсар',45000000,1,800000,'Мерцающая звезда с огоньками на лучах, лимит 9 100 000 TON.'],
- ['Сверхновая',57500000,1,900000,'Двойная звезда с кристаллами: ровно 10 000 000 TON за раз.'],
- ['Квазар',71000000,1,1000000,'Золотой кант, сияние и орбиты: комиссия 1,4% и лимит 11 000 000 TON.'],
- ['Принц',85000000,1,1500000,'Новая форма — переливающаяся корона. За раз можно купить 12 500 000 TON.'],
- ['Монарх',100000000,1,1500000,'Корона с самоцветами и бегущими огоньками, лимит 14 000 000 TON.'],
- ['Император',120000000,1,1500000,'Крылатая корона с кристаллами: 15 500 000 TON за раз.'],
- ['Властелин',142500000,1,1500000,'Корона в лучах и орбитах: комиссия ровно 1% и лимит 17 000 000 TON.'],
- ['Дрейк',170000000,2,2000000,'Новая форма — обсидиановый драконий герб с радужным кантом. Комиссия 0,8% и 19 000 000 TON за раз.'],
- ['Дракон',210000000,2,2000000,'У герба загораются глаза и огненные точки, лимит 21 000 000 TON.'],
- ['Прародитель',260000000,2,2000000,'Расправленные крылья дракона: 23 000 000 TON за одну покупку.'],
- ['Абсолют',325000000,4,2000000,'Вершина игры: радужное сияние, крылья и орбиты. Комиссия 0% и лимит 25 000 000 TON.']
+ ['Импульс',100,12,500,'Первый разгон: уже −1,2% комиссии на продажу, а покупка за раз стала в полтора раза крупнее.'],
+ ['Разряд',500,6,1000,'Скидка растёт до −1,8% комиссии, а +1 000 TON к лимиту ускоряют набор объёма.'],
+ ['Комета',2000,12,2500,'Лучший круглый значок: −3% комиссии, а лимит вырос в 2 раза — до 5 000 TON.'],
+ ['Страж',5000,6,12500,'Новая форма — квадрат. Главный подарок уровня — лимит в 3,5 раза выше: 17 500 TON.'],
+ ['Рыцарь',17500,12,32500,'−4,8% комиссии и крупные закупки: уже 50 000 TON за раз.'],
+ ['Командор',40000,6,100000,'Игра по-крупному: лимит вырос втрое — 150 000 TON.'],
+ ['Магнат',70000,6,200000,'Лучший квадратный значок с золотым кантом. Лимит увеличен ещё на 200 000 TON.'],
+ ['Кварц',125000,6,250000,'Новая форма — ромб. 600 000 TON одним нажатием.'],
+ ['Сапфир',200000,6,300000,'Гранёный синий кристалл: за раз можно купить почти миллион TON.'],
+ ['Аметист',350000,12,300000,'Крылатый кристалл: −8,4% комиссии и лимит 1,2 миллиона TON.'],
+ ['Алмаз',525000,6,300000,'Лучший ромб с золотым кантом: −9% комиссии и 1 500 000 TON за раз.'],
+ ['Бастион',800000,12,300000,'Новая форма — щит. −10,2% комиссии и 1 800 000 TON за одну покупку.'],
+ ['Цитадель',1175000,6,300000,'Укреплённый щит: −10,8% комиссии, а за раз можно взять 2 100 000 TON.'],
+ ['Эгида',1400000,6,300000,'Бронированный щит с крыльями: лимит поднимается до 2 400 000 TON.'],
+ ['Колосс',1850000,6,300000,'Золотой щит: −12% комиссии и 2 700 000 TON за раз.'],
+ ['Мистик',2300000,6,300000,'Новая форма — шестиугольник. За одну покупку теперь 3 000 000 TON.'],
+ ['Оракул',2850000,6,300000,'Сияющие грани с бегущими огоньками, лимит 3 300 000 TON.'],
+ ['Архонт',3500000,6,300000,'Шестиугольник с клинками и кристаллами: 3 600 000 TON за раз.'],
+ ['Владыка',4000000,6,300000,'Золотой кант, лучи и орбиты: −14,4% комиссии и лимит 3 900 000 TON.'],
+ ['Гладиатор',5200000,6,350000,'Новая форма — живое пламя: огонь колышется, взлетают искры. Лимит 4 250 000 TON.'],
+['Чемпион',7000000,6,350000,'За пламенем скрещиваются два меча: 4 600 000 TON за раз.'],
+['Триумфатор',9100000,6,350000,'Алый огонь в золотом лавровом венке: лимит 4 950 000 TON.'],
+['Феникс',12000000,6,350000,'Крылья и огненный хвост феникса в лучах: −16,8% комиссии и лимит 5 300 000 TON.'],
+['Банкир',15000000,6,500000,'Новая форма — золотой кристалл. Лимит сразу +500 000: 5 800 000 TON за раз.'],
+ ['Олигарх',18000000,6,550000,'Гранёный кристалл с бегущими огоньками, лимит 6 350 000 TON.'],
+ ['Монополист',22000000,6,600000,'Кристальные осколки и изумруды: 6 950 000 TON за одну покупку.'],
+ ['Мидас',27500000,6,650000,'Золотой кристалл в лучах и орбитах: −19,2% комиссии и лимит 7 600 000 TON.'],
+ ['Звезда',36000000,6,700000,'Новая форма — рубиновая звезда. За одну покупку теперь 8 300 000 TON.'],
+ ['Пульсар',45000000,6,800000,'Мерцающая звезда с огоньками на лучах, лимит 9 100 000 TON.'],
+ ['Сверхновая',57500000,6,900000,'Двойная звезда с кристаллами: ровно 10 000 000 TON за раз.'],
+ ['Квазар',71000000,6,1000000,'Золотой кант, сияние и орбиты: −21,6% комиссии и лимит 11 000 000 TON.'],
+ ['Принц',85000000,6,1500000,'Новая форма — переливающаяся корона. За раз можно купить 12 500 000 TON.'],
+ ['Монарх',100000000,6,1500000,'Корона с самоцветами и бегущими огоньками, лимит 14 000 000 TON.'],
+ ['Император',120000000,6,1500000,'Крылатая корона с кристаллами: 15 500 000 TON за раз.'],
+ ['Властелин',142500000,6,1500000,'Корона в лучах и орбитах: −24% комиссии и лимит 17 000 000 TON.'],
+ ['Дрейк',170000000,12,2000000,'Новая форма — обсидиановый драконий герб с радужным кантом. −25,2% комиссии и 19 000 000 TON за раз.'],
+ ['Дракон',210000000,12,2000000,'У герба загораются глаза и огненные точки, лимит 21 000 000 TON.'],
+ ['Прародитель',260000000,12,2000000,'Расправленные крылья дракона: 23 000 000 TON за одну покупку.'],
+ ['Абсолют',325000000,24,2000000,'Вершина игры: радужное сияние, крылья и орбиты. −30% комиссии (продажа без комиссии) и лимит 25 000 000 TON.']
 ];
 const LV_MAX=LV.length,LV_BASE_LIM=1000;
 const LVN=LV.map(x=>x[0]),LVT=LV.map(x=>x[1]);
@@ -2692,10 +2652,11 @@ let tonBought=0,lvUid=0,lvShown=0,lvBusy=false,lvQ=[];
 const lvOf=tb=>{let l=1;for(let i=1;i<LVT.length;i++)if(tb>=LVT[i])l=i+1;return l};
 const lvClamp=l=>Math.max(1,Math.min(LV_MAX,Math.floor(Number(l))||1));
 const lvSum=(l,i)=>LV.slice(0,lvClamp(l)).reduce((s,x)=>s+x[i],0);
-const XC_FEE=50;                                  /* комиссия на 1 уровне в десятых долях %: 50 = 5% */
+const XC_FEE=300;                                 /* комиссия на 1 уровне в десятых долях %: 300 = 30% */
 const lvFeeOf=l=>Math.max(0,XC_FEE-lvSum(l,2))/10;  /* комиссия на продажу TON, в % */
 const lvLimOf=l=>LV_BASE_LIM+lvSum(l,3);         /* лимит покупки TON за раз */
 const lvFeeNow=()=>lvFeeOf(lvOf(tonBought));
+const lvOffOf=l=>Math.min(XC_FEE,lvSum(l,2))/10;   /* скидка уровня на комиссию, в % */
 /* сколько ₽ придёт за продажу a TON по цене p после комиссии */
 const xcNet=(a,p)=>{const g=Math.floor(a*p);return g-Math.ceil(g*Math.round(lvFeeNow()*10)/1000)};
 const lvBuyLim=()=>lvLimOf(lvOf(tonBought));
@@ -2958,12 +2919,12 @@ function lvMenu(tb,who){const s=lvSeg(tb),l=s.l,bx=$('lvbox'),nm=who?String(who)
  bx.style.setProperty('--a',S[1]);bx.style.setProperty('--b',S[2]);bx.style.setProperty('--g',S[3]);
  let h='<div class="lvxw"><button class="lvx" type="button" aria-label="Закрыть">✕</button></div><div class="lvh2"><div class="lvaura"></div><div class="lvorbit"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lvgod"></div><div class="lvbig">'+lvBadge(l,128)+'</div><div class="lvlbl">УРОВЕНЬ '+l+'</div><div class="lvnm">'+LVN[l-1]+'</div>'+(nm?'<div class="lvwho">@'+nm+'</div>':'')+'</div><div class="lvbd">'
  +'<div class="lvst"><span>Куплено всего</span><b>'+lvFmt(tb)+' TON</b></div>'
- +'<div class="lvperk"><div class="lvpk"><div><small>Комиссия на продажу</small><b>'+lvPct(lvFeeOf(l))+'</b></div><div><small>Покупка за раз</small><b>'+lvInt(lvLimOf(l))+' TON</b></div></div><p>'+LV[l-1][4]+'</p></div>';
+ +'<div class="lvperk"><div class="lvpk"><div><small>Комиссия на продажу</small><b>'+(lvOffOf(l)?'−'+lvPct(lvOffOf(l))+' комиссии':lvPct(lvFeeOf(l)))+'</b><small>'+(lvOffOf(l)?'продажа: '+lvPct(lvFeeOf(l))+' вместо '+lvPct(XC_FEE/10):'скидки пока нет')+'</small></div><div><small>Покупка за раз</small><b>'+lvInt(lvLimOf(l))+' TON</b></div></div><p>'+LV[l-1][4]+'</p></div>';
  if(s.max)h+='<div class="lvmax"><em>👑</em><div><b>Максимальный уровень</b><small>'+(nm?'Игрок':'Ты')+' на вершине — выше подниматься некуда</small></div></div>';
  else h+='<div class="lvpg"><div class="lvpgt"><span>Прогресс до уровня '+(l+1)+'</span><b id="lvpct" data-c="'+pct+'">0%</b></div><div class="lvpb"><div class="lvpf" id="lvpf" data-w="'+(s.p*100)+'"></div></div><div class="lvpgb"><span>'+lvFmt(s.lo)+'</span><span>'+lvFmt(s.hi)+' TON</span></div></div>'
  +'<div class="lvnx" style="--na:'+LVS[l][1]+';--nb:'+LVS[l][2]+'"><div class="lvnxb">'+lvBadge(l+1,46)+'<u>🔒</u></div><div class="lvnxt"><small>Следующий уровень</small><b>'+LVN[l]+' · '+(l+1)+'</b></div><div class="lvnxn"><small>'+(nm?'не хватает':'ещё')+'</small><b>'+lvFmt(Math.ceil(s.hi-tb-1e-9))+'</b><small>TON</small></div></div>'
- +'<div class="lvgain"><span>Комиссия на продажу <b>'+lvPct(lvFeeOf(l))+' → '+lvPct(lvFeeOf(l+1))+'</b></span><span>Лимит покупки <b>+'+lvInt(LV[l][3])+'</b></span></div>';
- h+='<div class="lvnote">Считаются все купленные TON — даже если потом продал и купил снова.<br>Комиссия берётся только при продаже TON на бирже: 5% на 1 уровне, 0% на '+LV_MAX+'.</div></div>';
+ +'<div class="lvgain"><span>На уровне '+(l+1)+' <b>−'+lvPct(lvOffOf(l+1))+' комиссии</b></span><span>Лимит покупки <b>+'+lvInt(LV[l][3])+'</b></span></div>';
+ h+='<div class="lvnote">Считаются все купленные TON — даже если потом продал и купил снова.<br>Комиссия берётся только при продаже TON на бирже: '+lvPct(XC_FEE/10)+' на 1 уровне, дальше уровень даёт скидку, на '+LV_MAX+' — 0%.</div></div>';
  bx.innerHTML=h;bx.scrollTop=0;$('lvm').classList.add('show');
  if(!s.max){const f=$('lvpf'),pc=$('lvpct'),w=+f.dataset.w,t0=performance.now()+260;(function a(n){const k=Math.max(0,Math.min(1,(n-t0)/800)),e=1-Math.pow(1-k,3);f.style.width=(w*e)+'%';pc.textContent=Math.round(pct*e)+'%';if(k<1&&$('lvm').classList.contains('show'))requestAnimationFrame(a);else{f.style.width=w+'%';pc.textContent=pct+'%'}})(performance.now())}}
 document.addEventListener('click',e=>{const m=$('lvm');if(m&&m.classList.contains('show')&&(e.target===m||e.target.closest('.lvx')))m.classList.remove('show')});
