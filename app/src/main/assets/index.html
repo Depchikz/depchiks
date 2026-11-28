@@ -10712,7 +10712,13 @@ var $=function(i){return document.getElementById(i)};
 var KEEP=/^dep_(rt|auid|names|uid|accs|sid|lk|own)$|^dep_(sts|att)_/;
 /* защита: во время переключения игра не может перезаписать данные аккаунта */
 var SW=false,ROG=false,_si=Storage.prototype.setItem,_ri=Storage.prototype.removeItem;
-Storage.prototype.setItem=function(k,v){if((SW||ROG)&&this===localStorage&&!/^dep_/.test(k)){if(ROG&&!SW)roHit();return}return _si.call(this,k,v)};
+var _pt=0,_pLast=0,_tnPh='';
+/* v4.23: облачное сохранение сразу после покупки TON/номера и каждые ~12 с, а не только при сворачивании */
+function schedPush(ms){clearTimeout(_pt);_pt=setTimeout(function(){_pt=0;_pLast=Date.now();try{pushSave(false).catch(function(){})}catch(e){}},ms)}
+function cloudHint(v){if(!held||SW||ROG||typeof v!=='string')return;var m=/"tn":([0-9.eE+-]+)/.exec(v),p=/"ph":(\{[^}]*\}|null)/.exec(v),key=(m?m[1]:'')+'|'+(p?p[1]:'');
+ if(_tnPh===''){_tnPh=key}else if(key!==_tnPh){_tnPh=key;schedPush(600);return}
+ if(!_pt&&Date.now()-_pLast>12000)schedPush(2500)}
+Storage.prototype.setItem=function(k,v){if((SW||ROG)&&this===localStorage&&!/^dep_/.test(k)){if(ROG&&!SW)roHit();return}var r=_si.call(this,k,v);try{if(this===localStorage&&k==='upg_save_v2')cloudHint(v)}catch(e){}return r};
 Storage.prototype.removeItem=function(k){if((SW||ROG)&&this===localStorage&&!/^dep_/.test(k)){if(ROG&&!SW)roHit();return}return _ri.call(this,k)};
 /* режим чтения: гостю запрещены все записи в базу, кроме чата и служебных */
 var lastClk=0,lastHit=0;
@@ -10798,11 +10804,11 @@ async function dec(s){
 }
 function snap(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!KEEP.test(k))o[k]=localStorage.getItem(k)}}catch(e){}try{if(D.A.uid)o.__o=D.A.uid}catch(e){}return JSON.stringify(o)}
 var lastSnap='';
-async function pushSave(force){
+async function pushSave(force,ka){
  if(noRules||!held||SW||ROG)return false;
  var s=snap();try{if(JSON.parse(s).__o!==D.A.uid)return false}catch(e){return false}if(!force&&s===lastSnap)return true;
  var d=await enc(s);if(d.length>1900000)return false;
- var r=await raw(dbu('/saves/'+D.A.uid,await D.tokenFetch()),{method:'PUT',body:JSON.stringify({d:d,ts:SV,s:SID})});
+ var r=await raw(dbu('/saves/'+D.A.uid,await D.tokenFetch()),{method:'PUT',keepalive:!!ka&&d.length<60000,body:JSON.stringify({d:d,ts:SV,s:SID})});
  if(r&&r.ok){var j=await r.json();lastSnap=s;if(j&&j.ts)ls('dep_sts_'+D.A.uid,String(j.ts));return true}
  return false;
 }
@@ -11475,8 +11481,8 @@ async function beat(){
   if(held){await lease();pushSave(false);pollAtt()}
  }catch(e){}
 }
-document.addEventListener('visibilitychange',function(){if(document.hidden)pushSave(false);else{beat();pollAtt();pollMem();refreshAccess()}});
-window.addEventListener('pagehide',function(){if(held&&!SW&&D.A.tok){pushSave(false);release(D.A.tok,D.A.uid,true)}});
+document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(_pt);_pt=0;pushSave(false,true)}else{beat();pollAtt();pollMem();refreshAccess()}});
+window.addEventListener('pagehide',function(){if(held&&!SW&&D.A.tok){pushSave(false,true);release(D.A.tok,D.A.uid,true)}});
 window.addEventListener('pageshow',function(e){if(e.persisted){beat();pollAtt()}});
 
 /* ---------- старт ---------- */
