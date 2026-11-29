@@ -389,7 +389,11 @@ section.out{animation:fout .22s ease forwards!important}
 /* v2.95: Eclipse — северное сияние, цвет плавно меняется от блёклого к контрастному */
 @property --ecl{syntax:'<color>';inherits:true;initial-value:#7f9fae}
 @keyframes eclc{0%{--ecl:#7f9fae}16%{--ecl:#78c9b4}34%{--ecl:#37f2a5}52%{--ecl:#2ee0ff}70%{--ecl:#8a5cff}86%{--ecl:#ff3fd6}100%{--ecl:#7f9fae}}
-:root.ecl-on{animation:eclc 10s ease-in-out infinite}
+/* v4.32: цвет Затмения анимируется на самих элементах, а не на :root — анимация наследуемого свойства на корне пересчитывала стили всего документа каждый кадр и раздувала память */
+.ecl-on .plate.t7{animation:eclflow 8s ease-in-out infinite alternate,eclc 10s ease-in-out infinite}
+.ecl-on .plc[data-h="7"],.ecl-on .plate[data-c="dv"] .plc[data-h="7"]{animation:plrb 1.4s linear infinite,eclc 10s ease-in-out infinite}
+.ecl-on .plx-banner.t7 b{animation:plxShine 1.3s linear infinite,eclc 10s ease-in-out infinite}
+.ecl-on [style*="--ecl"]:not(.plate):not(.plc):not(.plx-banner){animation:eclc 10s ease-in-out infinite}
 @keyframes eclflow{from{background-position:0 0}to{background-position:100% 0}}
 .plate.t7{--pb:var(--ecl);--pg:linear-gradient(115deg,#0a1a24 0%,#10393d 14%,#168a73 28%,#1ec28a 38%,#24a8d8 50%,#5a4ee0 62%,#a43fd0 74%,#e23fb4 84%,#10393d 94%,#0a1a24 100%);background-size:320% 100%;animation:eclflow 8s ease-in-out infinite alternate;box-shadow:0 0 30px var(--ecl),0 0 70px rgba(80,255,190,.25),inset 0 1px 0 rgba(255,255,255,.45)}
 .plate.t7 .plc{background:rgba(2,10,16,.45);color:#effffa;text-shadow:0 0 8px var(--ecl),0 0 18px var(--ecl)}
