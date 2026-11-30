@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="442"><title>Upgrader v4.29</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="446"><title>Upgrader v4.30</title>
 
 <style>
 :root{color-scheme:dark;--bg:#0f1117;--card:#1a1d27;--line:#2a2e3d;--tx:#eef0f6;--mut:#8b90a3;--ac:#3ddc84;--bad:#ff5468;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1541,6 +1541,28 @@ body.xcopen #app,body.xcopen #fx{display:none!important}
 #admRig .admb button{padding:13px 8px;border-radius:12px;font-weight:900;font-size:13.5px}
 #admRig .admsub{margin:16px 0 8px;font-size:13px;font-weight:900;color:var(--tx)}
 #admRig .adms{min-height:18px}
+
+#admRig .algf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+#admRig .algf button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#12151d;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer;transition:transform .15s,background .2s,color .2s,border-color .2s,box-shadow .2s}
+#admRig .algf button:active{transform:scale(.92)}
+#admRig .algf button.on{color:#06222a;background:linear-gradient(135deg,#7df0ff,#2ee0ff);border-color:#2ee0ff;box-shadow:0 0 14px rgba(46,224,255,.45)}
+#admRig .alg{display:flex;flex-direction:column;gap:9px}
+#admRig .algh{margin:8px 2px 0;font-size:12px;font-weight:900;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+#admRig .algr{position:relative;isolation:isolate;overflow:hidden;display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border-radius:16px;border:1px solid var(--a);background:radial-gradient(120% 120% at 0% 0%,var(--b),#10131b 74%);box-shadow:0 6px 16px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.08);animation:admPop .45s cubic-bezier(.2,1.4,.3,1) both,admGlow 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*45ms),calc(var(--i,0)*45ms + .5s)}
+#admRig .algr::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.14) 50%,transparent 64%);transform:translateX(-130%);animation:admSheen 5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.4s)}
+#admRig .algr::after{content:"";position:absolute;right:-24px;top:-24px;width:80px;height:80px;border-radius:50%;z-index:-1;background:radial-gradient(circle,var(--g),transparent 70%);animation:admOrb 4.2s ease-in-out infinite}
+#admRig .algr .algi{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.06);border:1px solid var(--a);box-shadow:0 0 12px var(--g)}
+#admRig .algr .algt{min-width:0;flex:1}
+#admRig .algr{align-items:center}
+#admRig .algr .algi{width:42px;height:42px;border-radius:13px;font-size:21px}
+#admRig .algr .algt b{display:block;font-size:15px;font-weight:900;line-height:1.25;color:var(--a);letter-spacing:.01em;word-break:break-word}
+#admRig .algr .algw{margin-top:3px;font-size:12.5px;font-weight:700;line-height:1.3;color:rgba(255,255,255,.72);word-break:break-word}
+#admRig .algr .algw u{text-decoration:none;font-weight:900;color:#fff}
+#admRig .algr .algt i{display:block;margin-top:3px;font-style:normal;font-size:12px;font-weight:700;color:rgba(255,255,255,.7);word-break:break-word}
+#admRig .algr .algt small{display:block;margin-top:3px;font-size:11px;font-weight:700;color:rgba(255,255,255,.5)}
+#admRig .algr.q{border-style:dashed}
+#admRig .algr.old{opacity:.92}
+@media(prefers-reduced-motion:reduce){#admRig .algr,#admRig .algr::before,#admRig .algr::after{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#admRig *,#admRig *::before,#admRig *::after{animation:none!important}}
 #md.adm #numberFormatSetting,#md.adm #abcToggles,#md.adm #sendBox,#md.adm #sv,#md.adm #wipe,#md.adm #premInfo{display:none!important}</style>
 <style id="klcss">
@@ -1655,7 +1677,7 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
 
 
 <div id="app">
- <div class="top"><div class="ver">v4.42</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
+ <div class="top"><div class="ver">v4.46</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
  <div id="evPill" aria-live="polite"></div>
  <div class="tabs"><button id="t1" class="on">Профиль</button><button id="t6">Улучшения</button><button id="t2">Мини игры</button><button id="t7">Номера</button><button id="t9">NFT</button></div>
  <main>
@@ -1812,7 +1834,7 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
   <section id="p9" class="hide"></section>
  </main>
 </div>
-<div class="modal" id="optMd" data-ro-ok><div class="box" style="max-height:90vh;overflow-y:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px"><h3 style="margin:0;color:var(--tx)">Оптимизация</h3><button id="optClose" aria-label="Закрыть" style="flex:none;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid var(--line);background:#222635;color:var(--mut);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mhero2 mh-opt"><i class="mdhi" style="--c1:#b6f26a;--c2:#1ea34a"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.5 3L7 18.2h7.3L12.8 29 25 13h-7.6z" fill="#fff"/></svg></i><b>Оптимизация</b><span>Сделай игру легче и быстрее на слабом телефоне</span></div><div class="game-setting-row" id="abcToggles"><div class="abc-list" role="group" aria-label="Оптимизация"><button type="button" class="abc-row" id="abc0" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Тотальная оптимизация</span><small>Включает все переключатели ниже и убирает всё лишнее: тени, размытие, фильтры, анимации и декоративные слои. Игра становится очень простой, зато максимально лёгкой.</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button><div class="abc-lvl" id="abcLvl"><div class="abc-lvt">Уровень оптимизации</div><div class="abc-lvtr" id="abcLvTr"><div class="abc-dots"><i class="abc-dot" data-v="0"></i><i class="abc-dot" data-v="1"></i><i class="abc-dot" data-v="2"></i><i class="abc-thumb"></i></div><input type="range" id="abcLvlR" min="0" max="2" step="1" value="1" aria-label="Уровень оптимизации"></div><div class="abc-lvs"><span data-v="0">Средняя</span><span data-v="1">Хорошая</span><span data-v="2">Максимальная</span></div><small id="abcLvD"></small></div><button type="button" class="abc-row" id="abc1" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Оптимизация профиля</span><small>Убирает все анимации в профиле и часть эффектов, которые нагружают телефон, в том числе в чужих профилях.</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button><button type="button" class="abc-row" id="abc2" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Оптимизация улучшений</span><small>Убирает анимации прокачек и фона, фон становится просто серым. Всё работает легче.</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button><button type="button" class="abc-row" id="abc3" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Оптимизация эффектов</span><small>Убирает много эффектов по всей игре или делает их очень лёгкими. Повышает FPS.</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button><button type="button" class="abc-row" id="abc4" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Убрать всплывающее уведомление</span><small>Убирает всплывающее уведомление от премиума и «+1 билетик».</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button></div></div></div></div><div class="modal" id="shdMd" data-ro-ok><div class="box" style="max-height:90vh;overflow-y:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px"><h3 style="margin:0;color:var(--tx)">Шейдеры</h3><button id="shdClose" aria-label="Закрыть" style="flex:none;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid var(--line);background:#222635;color:var(--mut);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mhero2 mh-shd"><i class="mdhi" style="--c1:#8fa6ff;--c2:#c13bff"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 4l2.6 7.4L24 14l-7.4 2.6L14 24l-2.6-7.4L4 14l7.4-2.6z" fill="#fff"/><path d="M25 18l1.4 3.6L30 23l-3.6 1.4L25 28l-1.4-3.6L20 23l3.6-1.4z" fill="#fff" opacity=".8"/></svg></i><b>Шейдеры</b><span>Красивая графика: цвета, свет, свечение и эффекты</span></div><div class="game-setting-row" id="shdBlock"><div class="shd-card"><button type="button" class="shd-head" id="shdBtn" role="switch" aria-checked="false"><span class="shd-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="shd-tx"><b>Шейдеры</b><small>Улучшают графику: яркие цвета, свет, свечение и качество картинки. Не работает вместе с оптимизацией.</small></span><span class="shd-sw"><i></i></span></button><div class="shd-panel" id="shdPanel"><div class="shd-top"><span class="shd-lab">Качество</span><span class="shd-name" id="shdName">Высокие</span></div><div class="shd-sl" id="shdSl"><div class="shd-rail"><i class="shd-fill"></i></div><i class="shd-stop" data-v="0"></i><i class="shd-stop" data-v="1"></i><i class="shd-stop" data-v="2"></i><i class="shd-knob"></i><input type="range" id="shdLvlR" min="0" max="2" step="1" value="1" aria-label="Качество шейдеров"></div><div class="shd-lbls" id="shdLbls"><span data-v="0">Средние</span><span data-v="1">Высокие</span><span data-v="2">Максимальные</span></div><small class="shd-desc" id="shdLvD"></small></div></div></div></div></div><div class="modal" id="md"><div class="box" style="max-height:90vh;overflow-y:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px"><h3 id="mt" style="margin:0;color:var(--tx)">Настройки</h3><button id="mc" aria-label="Закрыть" style="flex:none;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid var(--line);background:#222635;color:var(--mut);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pmban premmenu off" id="premInfo"><svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg><div><span class="pon">До конца премиума осталось <b class="premT"></b></span><span class="poff">PREMIUM не активен</span></div></div><div class="game-setting-row" id="numberFormatSetting" style="text-align:center;margin:14px 0 16px"><div style="text-align:center"><b>Формат чисел</b><small>Во всей игре: деньги, цены и история ставок</small></div><div class="fmt-options" role="group" aria-label="Выбор формата чисел"><button type="button" class="fmt-choice" id="fmtDigits" aria-pressed="false"><span class="fmt-check">✓</span><span class="fmt-name">Формат цифрами</span><span class="fmt-example">1 000 000</span></button><button type="button" class="fmt-choice" id="fmtLetters" aria-pressed="false"><span class="fmt-check">✓</span><span class="fmt-name">Формат буквами</span><span class="fmt-example">1.00M</span></button></div></div><div class="mdhero" id="heroSend" data-ic="trfbtn"><i class="mdhi"></i><b>Переводы</b><span>Отправь деньги другому игроку по @нику</span></div><div id="sendBox" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><div style="font-size:15px;font-weight:700;color:var(--tx);margin-bottom:6px">Отправить деньги</div><input id="sendTo" type="text" maxlength="16" placeholder="@username" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="sendAmt" type="text" inputmode="numeric" placeholder="₽ сумма" autocomplete="off" style="margin-top:8px"><input id="sendNote" type="text" maxlength="80" placeholder="Подпись к подарку (необязательно)" autocomplete="off" style="margin-top:8px"><div id="sendMsg" style="font-size:14px;min-height:18px;margin-top:8px"></div><button id="sendBtn" style="width:100%;margin-top:8px;background:var(--ac);color:#06210f">Отправить</button></div><div id="sv" class="svs"></div><div class="mdhero" id="heroCodes" data-ic="cdbtn"><i class="mdhi"></i><b>Коды</b><span>Введи код и получи награду</span></div><div id="codeSec"><input id="mi" type="text" placeholder="Введите код" autocomplete="off"><div id="me" style="color:var(--bad);font-size:14px;margin-top:8px"></div><div id="admRig" hidden><div class="admnav" id="admNav" hidden><button type="button" id="admBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Назад</button></div><section class="admsc on" data-sc="hub"><div class="admgrid"><button type="button" class="admcard" data-go="give" style="--a:#ffc933;--b:#3a2a06;--g:rgba(255,201,51,.4);--i:0"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg></i><b>Выдать предмет</b><span>Деньги, премиум, роллы, штраф</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="rig" style="--a:#3ddc84;--b:#0b3322;--g:rgba(61,220,132,.38);--i:1"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></i><b>Подкрутить предмет</b><span>Апгрейдер и номера</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard wide" data-go="ban" style="--a:#b46bff;--b:#2a1448;--g:rgba(180,107,255,.4);--i:2"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></i><b>Выдать баннер</b><span>HELPER, VERIFED, CEO</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section><section class="admsc" data-sc="give"><div class="admhd" style="--a:#ffc933;--g:rgba(255,201,51,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg></i><div><b>Выдать предмет</b><small>Выбери, что выдать</small></div></div><div class="admgrid"><button type="button" class="admcard" data-go="money" style="--a:#3ddc84;--b:#0b3322;--g:rgba(61,220,132,.38);--i:0"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.6-1-1.6-1.5-2.6-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.600 2 2.600.8 2.600 2-1 2-2.600 2c-1.100 0-2.100-.5-2.700-1.500M12 6v2M12 16v2"/></svg></i><b>Выдать деньги</b><span>Себе и билетики</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="prem" style="--a:#ffc933;--b:#3a2a06;--g:rgba(255,201,51,.42);--i:1"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11zM3 21h18"/></svg></i><b>Выдать премиум</b><span>На срок или навсегда</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="lucky" style="--a:#4da6ff;--b:#0c2a4a;--g:rgba(77,166,255,.4);--i:2"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></i><b>Выдать Super Roll</b><span>Игроку или себе</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard ultra" data-go="ultra" style="--a:#ff6bd6;--b:#2a0f2c;--g:rgba(255,107,214,.4);--i:3"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><b>Выдать Ultra Roll</b><span>Радужная крутка</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard wide" data-go="warn" style="--a:#ff5468;--b:#3a0f16;--g:rgba(255,84,104,.42);--i:4"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></i><b>Выдать штраф</b><span>Снять деньги с причиной</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section><section class="admsc" data-sc="rig"><div class="admhd" style="--a:#3ddc84;--g:rgba(61,220,132,.38)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></i><div><b>Подкрутить предмет</b><small>Что подкрутить</small></div></div><div class="admgrid"><button type="button" class="admcard" data-go="rigup" style="--a:#3ddc84;--b:#0b3322;--g:rgba(61,220,132,.38);--i:0"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l6-6 4 4 6-8"/><path d="M15 8h5v5"/></svg></i><b>Подкрутить апгрейдер</b><span>Выигрыш в следующем апгрейде</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="rignum" style="--a:#b46bff;--b:#2a1448;--g:rgba(180,107,255,.4);--i:1"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg></i><b>Подкрутить номера</b><span>Редкость следующей крутки</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section><section class="admsc" data-sc="ban"><div class="admhd" style="--a:#b46bff;--g:rgba(180,107,255,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></i><div><b>Выдать баннер</b><small>Баннер увидят все в профиле</small></div></div><div class="admgrid"><button type="button" class="admcard" data-go="help" style="--a:#ff4560;--b:#3a0f18;--g:rgba(255,69,96,.42);--i:0"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.300-8 11-4.600-1.700-8-6-8-11V5z"/><path d="M12 8v6M9 11h6"/></svg></i><b>Выдать HELPER</b><span>Красный баннер</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="ver" style="--a:#42a5ff;--b:#0c2a4a;--g:rgba(66,165,255,.42);--i:1"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.600 1.500 3-.1 1.500 2.600 2.500 1.800-.7 3 .7 3-2.500 1.800-1.500 2.600-3-.1L12 21.500l-2.600-1.500-3 .1-1.500-2.600L2.400 15.700l.7-3-.7-3 2.500-1.800 1.500-2.600 3 .1z"/><path d="M8 12.200l2.800 2.800 5-5.500"/></svg></i><b>Выдать VERIFED</b><span>Синий баннер</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard wide ceo" data-go="ceo" style="--a:#f2f2f7;--b:#202026;--g:rgba(255,255,255,.35);--i:2"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M8 3l4 6 4-6M12 9v12"/></svg></i><b>Выдать CEO</b><span>Тёмно-белый баннер</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section><section class="admsc" data-sc="money"><div class="admhd" style="--a:#3ddc84;--g:rgba(61,220,132,.38)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.6-1-1.6-1.5-2.6-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.600 2 2.600.8 2.600 2-1 2-2.600 2c-1.100 0-2.100-.5-2.700-1.500M12 6v2M12 16v2"/></svg></i><div><b>Выдать деньги</b><small>Начисляются тебе на баланс</small></div></div><input id="admMoneyAmt" class="admi" type="text" inputmode="decimal" placeholder="Сумма, ₽" autocomplete="off"><button type="button" class="admgo" id="admMoneyGo" style="display:none;width:100%;margin-top:0;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#ffd75e,#ffb020);color:#2a1a00;font-weight:900;font-size:14px">Выдать деньги</button><button type="button" class="admgo alt" id="admMoneySet" style="display:none;width:100%;margin-top:8px">Установить баланс</button><div class="adms" id="admMoneyS"></div><div class="admsub">Билетики</div><div id="admTkBox" style="display:none;margin-top:10px"><input id="admTkAmt" type="number" inputmode="numeric" min="1" placeholder="Сколько билетиков" autocomplete="off" class="admi"><button type="button" class="admgo" id="admTkGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#7ad7ff,#3b82f6);color:#06223d;font-weight:900;font-size:14px">Дать билетики</button></div></section><section class="admsc" data-sc="prem"><div class="admhd" style="--a:#ffc933;--g:rgba(255,201,51,.42)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11zM3 21h18"/></svg></i><div><b>Выдать премиум</b><small>Игроку по @нику</small></div></div><input id="admPremNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><input id="admPremNote" type="text" maxlength="80" placeholder="Подпись к подарку (необязательно)" autocomplete="off" class="admi"><select id="admPremDur" class="admi"><option value="3600000">1 час</option><option value="21600000">6 часов</option><option value="86400000" selected>1 день</option><option value="259200000">3 дня</option><option value="604800000">7 дней</option><option value="2592000000">30 дней</option><option value="31536000000">365 дней</option><option value="-1">∞ Навсегда</option></select><button type="button" class="admgo" id="admPremGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#ffd75e,#ffb020);color:#2a1a00;font-weight:900;font-size:14px">Выдать PREMIUM</button><div class="adms" id="admPremS"></div></section><section class="admsc" data-sc="lucky"><div class="admhd" style="--a:#4da6ff;--g:rgba(77,166,255,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></i><div><b>Выдать Super Roll</b><small>Игроку по @нику</small></div></div><input id="admLkNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><input id="admLkNote" type="text" maxlength="80" placeholder="Подпись к подарку (необязательно)" autocomplete="off" class="admi"><input id="admLkCnt" type="text" inputmode="numeric" maxlength="3" placeholder="Количество" autocomplete="off" class="admi"><button type="button" class="admgo" id="admLkGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#ffd75e,#ffb020);color:#2a1a00;font-weight:900;font-size:14px">Выдать Lucky Roll</button><div class="adms" id="admLkS"></div></section><section class="admsc" data-sc="ultra"><div class="admhd" style="--a:#ff6bd6;--g:rgba(255,107,214,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><div><b>Выдать Ultra Roll</b><small>Игроку по @нику</small></div></div><input id="admUlNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><input id="admUlNote" type="text" maxlength="80" placeholder="Подпись к подарку (необязательно)" autocomplete="off" class="admi"><input id="admUlCnt" type="text" inputmode="numeric" maxlength="3" placeholder="Количество" autocomplete="off" class="admi"><button type="button" class="admgo" id="admUlGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(110deg,#ff4d6a,#ffb020,#ffe14d,#3ddc84,#4da6ff,#b46bff,#ff4d6a);color:#14101f;font-weight:900;font-size:14px">Выдать Ultra Roll</button><div class="adms" id="admUlS"></div></section><section class="admsc" data-sc="warn"><div class="admhd" style="--a:#ff5468;--g:rgba(255,84,104,.42)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></i><div><b>Выдать штраф</b><small>Снимает деньги, баланс может уйти в минус</small></div></div><input id="admWarnNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><input id="admWarnAmt" type="text" inputmode="numeric" placeholder="Сколько снять, ₽ (например 6000000)" autocomplete="off" class="admi"><input id="admWarnRsn" type="text" maxlength="120" placeholder="Причина" autocomplete="off" class="admi"><button type="button" class="admgo" id="admWarnGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#ff6b6b,#d62839);color:#fff;font-weight:900;font-size:14px">Выдать предупреждение</button><div class="adms" id="admWarnS"></div></section><section class="admsc" data-sc="rigup"><div class="admhd" style="--a:#3ddc84;--g:rgba(61,220,132,.38)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l6-6 4 4 6-8"/><path d="M15 8h5v5"/></svg></i><div><b>Подкрутить апгрейдер</b><small>Один раз, шанс до x1 000</small></div></div><div class="admb"><button type="button" data-uprig="1" style="--rc:#3ddc84">Подкрутить</button><button type="button" data-uprig="0">Сброс</button></div><div class="adms" id="admUpS"></div></section><section class="admsc" data-sc="rignum"><div class="admhd" style="--a:#b46bff;--g:rgba(180,107,255,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg></i><div><b>Подкрутить номера</b><small>Следующая крутка, один раз</small></div></div><div class="admb"><button type="button" data-rig="4" style="--rc:#ffc933">Легендарный</button><button type="button" data-rig="5" style="--rc:#ff4d6a">Мифик</button><button type="button" data-rig="6" style="--rc:#fff">Секретный</button><button type="button" data-rig="7" style="--rc:#5dffc6">Eclipse</button><button type="button" data-rig="-1">Сброс</button></div><div class="adms" id="admRigS"></div></section><section class="admsc" data-sc="help"><div class="admhd" style="--a:#ff4560;--g:rgba(255,69,96,.42)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.300-8 11-4.600-1.700-8-6-8-11V5z"/><path d="M12 8v6M9 11h6"/></svg></i><div><b>Выдать HELPER</b><small>Виден всем в профиле</small></div></div><input id="admHelpNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><div class="admb"><button type="button" id="admHelpOn" style="--rc:#ff4560">Выдать HELPER</button><button type="button" id="admHelpOff">Забрать</button></div><div class="adms" id="admHelpS"></div></section><section class="admsc" data-sc="ver"><div class="admhd" style="--a:#42a5ff;--g:rgba(66,165,255,.42)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.600 1.500 3-.1 1.500 2.600 2.500 1.800-.7 3 .7 3-2.500 1.800-1.500 2.600-3-.1L12 21.500l-2.600-1.500-3 .1-1.500-2.600L2.400 15.700l.7-3-.7-3 2.500-1.800 1.500-2.600 3 .1z"/><path d="M8 12.200l2.800 2.800 5-5.500"/></svg></i><div><b>Выдать VERIFED</b><small>Синий баннер, виден всем</small></div></div><input id="admVerNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><div class="admb"><button type="button" id="admVerOn" style="--rc:#42a5ff">Выдать VERIFED</button><button type="button" id="admVerOff">Забрать</button></div><div class="adms" id="admVerS"></div></section><section class="admsc" data-sc="ceo"><div class="admhd" style="--a:#f2f2f7;--g:rgba(255,255,255,.35)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M8 3l4 6 4-6M12 9v12"/></svg></i><div><b>Выдать CEO</b><small>Тёмно-белый баннер, виден всем</small></div></div><input id="admCeoNick" class="admi" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="admb"><button type="button" id="admCeoOn" style="--rc:#f2f2f7">Выдать CEO</button><button type="button" id="admCeoOff">Забрать</button></div><div class="adms" id="admCeoS"></div></section></div><div class="row"><button id="mo" style="background:var(--ac);color:#06210f">ОК</button></div></div><button class="wipe" id="wipe"><i class="wbar"></i><span class="w1">Удалить прогресс</span><span class="w2">Ты уверен?</span></button></div></div>
+<div class="modal" id="optMd" data-ro-ok><div class="box" style="max-height:90vh;overflow-y:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px"><h3 style="margin:0;color:var(--tx)">Оптимизация</h3><button id="optClose" aria-label="Закрыть" style="flex:none;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid var(--line);background:#222635;color:var(--mut);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mhero2 mh-opt"><i class="mdhi" style="--c1:#b6f26a;--c2:#1ea34a"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.5 3L7 18.2h7.3L12.8 29 25 13h-7.6z" fill="#fff"/></svg></i><b>Оптимизация</b><span>Сделай игру легче и быстрее на слабом телефоне</span></div><div class="game-setting-row" id="abcToggles"><div class="abc-list" role="group" aria-label="Оптимизация"><button type="button" class="abc-row" id="abc0" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Тотальная оптимизация</span><small>Включает все переключатели ниже и убирает всё лишнее: тени, размытие, фильтры, анимации и декоративные слои. Игра становится очень простой, зато максимально лёгкой.</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button><div class="abc-lvl" id="abcLvl"><div class="abc-lvt">Уровень оптимизации</div><div class="abc-lvtr" id="abcLvTr"><div class="abc-dots"><i class="abc-dot" data-v="0"></i><i class="abc-dot" data-v="1"></i><i class="abc-dot" data-v="2"></i><i class="abc-thumb"></i></div><input type="range" id="abcLvlR" min="0" max="2" step="1" value="1" aria-label="Уровень оптимизации"></div><div class="abc-lvs"><span data-v="0">Средняя</span><span data-v="1">Хорошая</span><span data-v="2">Максимальная</span></div><small id="abcLvD"></small></div><button type="button" class="abc-row" id="abc1" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Оптимизация профиля</span><small>Убирает все анимации в профиле и часть эффектов, которые нагружают телефон, в том числе в чужих профилях.</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button><button type="button" class="abc-row" id="abc2" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Оптимизация улучшений</span><small>Убирает анимации прокачек и фона, фон становится просто серым. Всё работает легче.</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button><button type="button" class="abc-row" id="abc3" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Оптимизация эффектов</span><small>Убирает много эффектов по всей игре или делает их очень лёгкими. Повышает FPS.</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button><button type="button" class="abc-row" id="abc4" role="switch" aria-checked="false"><span class="abc-txt"><span class="abc-name">Убрать всплывающее уведомление</span><small>Убирает всплывающее уведомление от премиума и «+1 билетик».</small></span><span class="abc-sw"><i class="abc-knob"></i></span></button></div></div></div></div><div class="modal" id="shdMd" data-ro-ok><div class="box" style="max-height:90vh;overflow-y:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px"><h3 style="margin:0;color:var(--tx)">Шейдеры</h3><button id="shdClose" aria-label="Закрыть" style="flex:none;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid var(--line);background:#222635;color:var(--mut);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="mhero2 mh-shd"><i class="mdhi" style="--c1:#8fa6ff;--c2:#c13bff"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 4l2.6 7.4L24 14l-7.4 2.6L14 24l-2.6-7.4L4 14l7.4-2.6z" fill="#fff"/><path d="M25 18l1.4 3.6L30 23l-3.6 1.4L25 28l-1.4-3.6L20 23l3.6-1.4z" fill="#fff" opacity=".8"/></svg></i><b>Шейдеры</b><span>Красивая графика: цвета, свет, свечение и эффекты</span></div><div class="game-setting-row" id="shdBlock"><div class="shd-card"><button type="button" class="shd-head" id="shdBtn" role="switch" aria-checked="false"><span class="shd-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="shd-tx"><b>Шейдеры</b><small>Улучшают графику: яркие цвета, свет, свечение и качество картинки. Не работает вместе с оптимизацией.</small></span><span class="shd-sw"><i></i></span></button><div class="shd-panel" id="shdPanel"><div class="shd-top"><span class="shd-lab">Качество</span><span class="shd-name" id="shdName">Высокие</span></div><div class="shd-sl" id="shdSl"><div class="shd-rail"><i class="shd-fill"></i></div><i class="shd-stop" data-v="0"></i><i class="shd-stop" data-v="1"></i><i class="shd-stop" data-v="2"></i><i class="shd-knob"></i><input type="range" id="shdLvlR" min="0" max="2" step="1" value="1" aria-label="Качество шейдеров"></div><div class="shd-lbls" id="shdLbls"><span data-v="0">Средние</span><span data-v="1">Высокие</span><span data-v="2">Максимальные</span></div><small class="shd-desc" id="shdLvD"></small></div></div></div></div></div><div class="modal" id="md"><div class="box" style="max-height:90vh;overflow-y:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px"><h3 id="mt" style="margin:0;color:var(--tx)">Настройки</h3><button id="mc" aria-label="Закрыть" style="flex:none;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid var(--line);background:#222635;color:var(--mut);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pmban premmenu off" id="premInfo"><svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg><div><span class="pon">До конца премиума осталось <b class="premT"></b></span><span class="poff">PREMIUM не активен</span></div></div><div class="game-setting-row" id="numberFormatSetting" style="text-align:center;margin:14px 0 16px"><div style="text-align:center"><b>Формат чисел</b><small>Во всей игре: деньги, цены и история ставок</small></div><div class="fmt-options" role="group" aria-label="Выбор формата чисел"><button type="button" class="fmt-choice" id="fmtDigits" aria-pressed="false"><span class="fmt-check">✓</span><span class="fmt-name">Формат цифрами</span><span class="fmt-example">1 000 000</span></button><button type="button" class="fmt-choice" id="fmtLetters" aria-pressed="false"><span class="fmt-check">✓</span><span class="fmt-name">Формат буквами</span><span class="fmt-example">1.00M</span></button></div></div><div class="mdhero" id="heroSend" data-ic="trfbtn"><i class="mdhi"></i><b>Переводы</b><span>Отправь деньги другому игроку по @нику</span></div><div id="sendBox" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><div style="font-size:15px;font-weight:700;color:var(--tx);margin-bottom:6px">Отправить деньги</div><input id="sendTo" type="text" maxlength="16" placeholder="@username" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="sendAmt" type="text" inputmode="numeric" placeholder="₽ сумма" autocomplete="off" style="margin-top:8px"><input id="sendNote" type="text" maxlength="80" placeholder="Подпись к подарку (необязательно)" autocomplete="off" style="margin-top:8px"><div id="sendMsg" style="font-size:14px;min-height:18px;margin-top:8px"></div><button id="sendBtn" style="width:100%;margin-top:8px;background:var(--ac);color:#06210f">Отправить</button></div><div id="sv" class="svs"></div><div class="mdhero" id="heroCodes" data-ic="cdbtn"><i class="mdhi"></i><b>Коды</b><span>Введи код и получи награду</span></div><div id="codeSec"><input id="mi" type="text" placeholder="Введите код" autocomplete="off"><div id="me" style="color:var(--bad);font-size:14px;margin-top:8px"></div><div id="admRig" hidden><div class="admnav" id="admNav" hidden><button type="button" id="admBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Назад</button></div><section class="admsc on" data-sc="hub"><div class="admgrid"><button type="button" class="admcard" data-go="give" style="--a:#ffc933;--b:#3a2a06;--g:rgba(255,201,51,.4);--i:0"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg></i><b>Выдать предмет</b><span>Деньги, премиум, роллы, штраф</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="rig" style="--a:#3ddc84;--b:#0b3322;--g:rgba(61,220,132,.38);--i:1"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></i><b>Подкрутить предмет</b><span>Апгрейдер и номера</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard wide" data-go="ban" style="--a:#b46bff;--b:#2a1448;--g:rgba(180,107,255,.4);--i:2"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></i><b>Выдать баннер</b><span>HELPER, VERIFED, CEO</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard wide" data-go="log" style="--a:#2ee0ff;--b:#06303a;--g:rgba(46,224,255,.4);--i:3"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i><b>История действий админов</b><span>Кто, кому и что выдал, за всё время</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard wide" data-go="plr" style="--a:#ff9f43;--b:#3a2108;--g:rgba(255,159,67,.4);--i:4"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><circle cx="17.5" cy="9.5" r="2.6"/><path d="M17.5 14.6c2.3.2 3.9 1.7 4.4 4.4"/></svg></i><b>Игроки</b><span>Все игроки по деньгам, должники в конце</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section><section class="admsc" data-sc="plr"><div class="admhd" style="--a:#ff9f43;--g:rgba(255,159,67,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><circle cx="17.5" cy="9.5" r="2.6"/><path d="M17.5 14.6c2.3.2 3.9 1.7 4.4 4.4"/></svg></i><div><b>Игроки</b><small id="plrSum">Нажми на игрока, чтобы открыть профиль</small></div></div><div class="alg" id="plrL"></div><div class="adms" id="plrS"></div></section><section class="admsc" data-sc="log"><div class="admhd" style="--a:#2ee0ff;--g:rgba(46,224,255,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i><div><b>История действий админов</b><small>Что выдано, кто и кому</small></div></div><div class="algf" id="algF"></div><div class="alg" id="algL"></div><button type="button" class="admgo alt" id="algOld" style="display:none;margin-top:10px">Подтянуть то, что было до обновы</button><div class="adms" id="algS"></div></section><section class="admsc" data-sc="give"><div class="admhd" style="--a:#ffc933;--g:rgba(255,201,51,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg></i><div><b>Выдать предмет</b><small>Выбери, что выдать</small></div></div><div class="admgrid"><button type="button" class="admcard" data-go="money" style="--a:#3ddc84;--b:#0b3322;--g:rgba(61,220,132,.38);--i:0"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.6-1-1.6-1.5-2.6-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.600 2 2.600.8 2.600 2-1 2-2.600 2c-1.100 0-2.100-.5-2.700-1.500M12 6v2M12 16v2"/></svg></i><b>Выдать деньги</b><span>Себе и билетики</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="prem" style="--a:#ffc933;--b:#3a2a06;--g:rgba(255,201,51,.42);--i:1"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11zM3 21h18"/></svg></i><b>Выдать премиум</b><span>На срок или навсегда</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="lucky" style="--a:#4da6ff;--b:#0c2a4a;--g:rgba(77,166,255,.4);--i:2"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></i><b>Выдать Super Roll</b><span>Игроку или себе</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard ultra" data-go="ultra" style="--a:#ff6bd6;--b:#2a0f2c;--g:rgba(255,107,214,.4);--i:3"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><b>Выдать Ultra Roll</b><span>Радужная крутка</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard wide" data-go="warn" style="--a:#ff5468;--b:#3a0f16;--g:rgba(255,84,104,.42);--i:4"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></i><b>Выдать штраф</b><span>Снять деньги с причиной</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section><section class="admsc" data-sc="rig"><div class="admhd" style="--a:#3ddc84;--g:rgba(61,220,132,.38)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></i><div><b>Подкрутить предмет</b><small>Что подкрутить</small></div></div><div class="admgrid"><button type="button" class="admcard" data-go="rigup" style="--a:#3ddc84;--b:#0b3322;--g:rgba(61,220,132,.38);--i:0"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l6-6 4 4 6-8"/><path d="M15 8h5v5"/></svg></i><b>Подкрутить апгрейдер</b><span>Выигрыш в следующем апгрейде</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="rignum" style="--a:#b46bff;--b:#2a1448;--g:rgba(180,107,255,.4);--i:1"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg></i><b>Подкрутить номера</b><span>Редкость следующей крутки</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section><section class="admsc" data-sc="ban"><div class="admhd" style="--a:#b46bff;--g:rgba(180,107,255,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></i><div><b>Выдать баннер</b><small>Баннер увидят все в профиле</small></div></div><div class="admgrid"><button type="button" class="admcard" data-go="help" style="--a:#ff4560;--b:#3a0f18;--g:rgba(255,69,96,.42);--i:0"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.300-8 11-4.600-1.700-8-6-8-11V5z"/><path d="M12 8v6M9 11h6"/></svg></i><b>Выдать HELPER</b><span>Красный баннер</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard" data-go="ver" style="--a:#42a5ff;--b:#0c2a4a;--g:rgba(66,165,255,.42);--i:1"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.600 1.500 3-.1 1.500 2.600 2.500 1.800-.7 3 .7 3-2.500 1.800-1.500 2.600-3-.1L12 21.500l-2.600-1.500-3 .1-1.500-2.600L2.400 15.700l.7-3-.7-3 2.500-1.800 1.500-2.600 3 .1z"/><path d="M8 12.200l2.800 2.800 5-5.500"/></svg></i><b>Выдать VERIFED</b><span>Синий баннер</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="admcard wide ceo" data-go="ceo" style="--a:#f2f2f7;--b:#202026;--g:rgba(255,255,255,.35);--i:2"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M8 3l4 6 4-6M12 9v12"/></svg></i><b>Выдать CEO</b><span>Тёмно-белый баннер</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section><section class="admsc" data-sc="money"><div class="admhd" style="--a:#3ddc84;--g:rgba(61,220,132,.38)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.6-1-1.6-1.5-2.6-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.600 2 2.600.8 2.600 2-1 2-2.600 2c-1.100 0-2.100-.5-2.700-1.500M12 6v2M12 16v2"/></svg></i><div><b>Выдать деньги</b><small>Начисляются тебе на баланс</small></div></div><input id="admMoneyAmt" class="admi" type="text" inputmode="decimal" placeholder="Сумма, ₽" autocomplete="off"><button type="button" class="admgo" id="admMoneyGo" style="display:none;width:100%;margin-top:0;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#ffd75e,#ffb020);color:#2a1a00;font-weight:900;font-size:14px">Выдать деньги</button><button type="button" class="admgo alt" id="admMoneySet" style="display:none;width:100%;margin-top:8px">Установить баланс</button><div class="adms" id="admMoneyS"></div><div class="admsub">Билетики</div><div id="admTkBox" style="display:none;margin-top:10px"><input id="admTkAmt" type="number" inputmode="numeric" min="1" placeholder="Сколько билетиков" autocomplete="off" class="admi"><button type="button" class="admgo" id="admTkGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#7ad7ff,#3b82f6);color:#06223d;font-weight:900;font-size:14px">Дать билетики</button></div></section><section class="admsc" data-sc="prem"><div class="admhd" style="--a:#ffc933;--g:rgba(255,201,51,.42)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11zM3 21h18"/></svg></i><div><b>Выдать премиум</b><small>Игроку по @нику</small></div></div><input id="admPremNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><input id="admPremNote" type="text" maxlength="80" placeholder="Подпись к подарку (необязательно)" autocomplete="off" class="admi"><select id="admPremDur" class="admi"><option value="3600000">1 час</option><option value="21600000">6 часов</option><option value="86400000" selected>1 день</option><option value="259200000">3 дня</option><option value="604800000">7 дней</option><option value="2592000000">30 дней</option><option value="31536000000">365 дней</option><option value="-1">∞ Навсегда</option></select><button type="button" class="admgo" id="admPremGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#ffd75e,#ffb020);color:#2a1a00;font-weight:900;font-size:14px">Выдать PREMIUM</button><div class="adms" id="admPremS"></div></section><section class="admsc" data-sc="lucky"><div class="admhd" style="--a:#4da6ff;--g:rgba(77,166,255,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></i><div><b>Выдать Super Roll</b><small>Игроку по @нику</small></div></div><input id="admLkNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><input id="admLkNote" type="text" maxlength="80" placeholder="Подпись к подарку (необязательно)" autocomplete="off" class="admi"><input id="admLkCnt" type="text" inputmode="numeric" maxlength="3" placeholder="Количество" autocomplete="off" class="admi"><button type="button" class="admgo" id="admLkGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#ffd75e,#ffb020);color:#2a1a00;font-weight:900;font-size:14px">Выдать Lucky Roll</button><div class="adms" id="admLkS"></div></section><section class="admsc" data-sc="ultra"><div class="admhd" style="--a:#ff6bd6;--g:rgba(255,107,214,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><div><b>Выдать Ultra Roll</b><small>Игроку по @нику</small></div></div><input id="admUlNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><input id="admUlNote" type="text" maxlength="80" placeholder="Подпись к подарку (необязательно)" autocomplete="off" class="admi"><input id="admUlCnt" type="text" inputmode="numeric" maxlength="3" placeholder="Количество" autocomplete="off" class="admi"><button type="button" class="admgo" id="admUlGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(110deg,#ff4d6a,#ffb020,#ffe14d,#3ddc84,#4da6ff,#b46bff,#ff4d6a);color:#14101f;font-weight:900;font-size:14px">Выдать Ultra Roll</button><div class="adms" id="admUlS"></div></section><section class="admsc" data-sc="warn"><div class="admhd" style="--a:#ff5468;--g:rgba(255,84,104,.42)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></i><div><b>Выдать штраф</b><small>Снимает деньги, баланс может уйти в минус</small></div></div><input id="admWarnNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><input id="admWarnAmt" type="text" inputmode="numeric" placeholder="Сколько снять, ₽ (например 6000000)" autocomplete="off" class="admi"><input id="admWarnRsn" type="text" maxlength="120" placeholder="Причина" autocomplete="off" class="admi"><button type="button" class="admgo" id="admWarnGo" style="width:100%;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#ff6b6b,#d62839);color:#fff;font-weight:900;font-size:14px">Выдать предупреждение</button><div class="adms" id="admWarnS"></div></section><section class="admsc" data-sc="rigup"><div class="admhd" style="--a:#3ddc84;--g:rgba(61,220,132,.38)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l6-6 4 4 6-8"/><path d="M15 8h5v5"/></svg></i><div><b>Подкрутить апгрейдер</b><small>Один раз, шанс до x1 000</small></div></div><div class="admb"><button type="button" data-uprig="1" style="--rc:#3ddc84">Подкрутить</button><button type="button" data-uprig="0">Сброс</button></div><div class="adms" id="admUpS"></div></section><section class="admsc" data-sc="rignum"><div class="admhd" style="--a:#b46bff;--g:rgba(180,107,255,.4)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg></i><div><b>Подкрутить номера</b><small>Следующая крутка, один раз</small></div></div><div class="admb"><button type="button" data-rig="4" style="--rc:#ffc933">Легендарный</button><button type="button" data-rig="5" style="--rc:#ff4d6a">Мифик</button><button type="button" data-rig="6" style="--rc:#fff">Секретный</button><button type="button" data-rig="7" style="--rc:#5dffc6">Eclipse</button><button type="button" data-rig="-1">Сброс</button></div><div class="adms" id="admRigS"></div></section><section class="admsc" data-sc="help"><div class="admhd" style="--a:#ff4560;--g:rgba(255,69,96,.42)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.300-8 11-4.600-1.700-8-6-8-11V5z"/><path d="M12 8v6M9 11h6"/></svg></i><div><b>Выдать HELPER</b><small>Виден всем в профиле</small></div></div><input id="admHelpNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><div class="admb"><button type="button" id="admHelpOn" style="--rc:#ff4560">Выдать HELPER</button><button type="button" id="admHelpOff">Забрать</button></div><div class="adms" id="admHelpS"></div></section><section class="admsc" data-sc="ver"><div class="admhd" style="--a:#42a5ff;--g:rgba(66,165,255,.42)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.600 1.500 3-.1 1.500 2.600 2.500 1.800-.7 3 .7 3-2.500 1.800-1.500 2.600-3-.1L12 21.500l-2.600-1.500-3 .1-1.500-2.600L2.400 15.700l.7-3-.7-3 2.500-1.800 1.500-2.600 3 .1z"/><path d="M8 12.200l2.800 2.800 5-5.500"/></svg></i><div><b>Выдать VERIFED</b><small>Синий баннер, виден всем</small></div></div><input id="admVerNick" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false" class="admi"><div class="admb"><button type="button" id="admVerOn" style="--rc:#42a5ff">Выдать VERIFED</button><button type="button" id="admVerOff">Забрать</button></div><div class="adms" id="admVerS"></div></section><section class="admsc" data-sc="ceo"><div class="admhd" style="--a:#f2f2f7;--g:rgba(255,255,255,.35)"><i class="admico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M8 3l4 6 4-6M12 9v12"/></svg></i><div><b>Выдать CEO</b><small>Тёмно-белый баннер, виден всем</small></div></div><input id="admCeoNick" class="admi" type="text" maxlength="16" placeholder="@ник" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="admb"><button type="button" id="admCeoOn" style="--rc:#f2f2f7">Выдать CEO</button><button type="button" id="admCeoOff">Забрать</button></div><div class="adms" id="admCeoS"></div></section></div><div class="row"><button id="mo" style="background:var(--ac);color:#06210f">ОК</button></div></div><button class="wipe" id="wipe"><i class="wbar"></i><span class="w1">Удалить прогресс</span><span class="w2">Ты уверен?</span></button></div></div>
 <div class="hfull" id="hfull"><div class="hfh"><h3>История ставок</h3><button class="hbtn" id="hclose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hall"></div></div>
 <div class="hfull" id="plbag"><div class="hfh"><div><h3 id="plbagt">Рюкзак</h3><div class="plcount" id="plbagc"></div></div><button class="hbtn" id="plbagx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="plbody"><div class="plgrid" id="plgrid"></div></div><div class="plfoot"><button class="plsa" id="plsellall"><i class="wbar"></i><span class="w1" id="plsa1">Продать все</span><span class="w2" id="plsa2">Точно? Продать все</span></button></div></div>
 <div class="hfull" id="ixov" aria-hidden="true"><div class="ixhead"><button type="button" class="ixtab on" data-n="10">10</button><button type="button" class="ixtab" data-n="16">16</button><button type="button" class="ixtab" data-n="99">Все</button><button type="button" class="hbtn ixx" id="ixx" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ixtitle"><div class="ixtico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></div><div class="ixtxt"><h2>Индекс номеров</h2><p>Собери каждую страну во всех редкостях</p><i class="ixline"></i></div></div><div class="plbody" id="ixbody"></div></div>
@@ -1970,6 +1992,31 @@ html.opt-upg #p6 .nd .mfl,html.opt-upg #p6 .nd .mem,html.opt-upg #p6 .nd .mor,ht
 .evp.wait .evbar u{background:#6f7690}
 .evp.rare{box-shadow:0 0 24px color-mix(in srgb,var(--ec) 60%,transparent),inset 0 0 18px color-mix(in srgb,var(--ec) 20%,transparent)}
 .evp.epic{border-color:transparent;background:linear-gradient(#12101c,#12101c) padding-box,linear-gradient(110deg,#ff4d6a,#ffb020,#ffe14d,#3ddc84,#4da6ff,#b46bff,#ff4d6a) border-box;background-size:100% 100%,300% 100%;animation:evRainbow 4s linear infinite}
+
+#evPill{position:relative}
+#evPill.fx{overflow:visible}
+#evPill.pop{animation:evPillPop .6s cubic-bezier(.2,1.4,.3,1)}
+@keyframes evPillPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
+.evroll{position:relative;height:62px;overflow:hidden;border-radius:14px;border:1px solid #2a2e3d;background:#0e1118;box-shadow:inset 0 0 18px rgba(0,0,0,.65)}
+.evroll:before,.evroll:after{content:"";position:absolute;left:0;right:0;height:14px;z-index:2;pointer-events:none}
+.evroll:before{top:0;background:linear-gradient(#0e1118,transparent)}
+.evroll:after{bottom:0;background:linear-gradient(transparent,#0e1118)}
+.evreel{will-change:transform}
+.evreel.mv .evri{filter:blur(1.5px)}
+.evri{--ec:#3ddc84;height:62px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 44px 0 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--ec) 24%,#12151d),#101420 70%)}
+.evri .evi{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--ec) 30%,#12151d);border:1px solid color-mix(in srgb,var(--ec) 70%,transparent)}
+.evri .evt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.evri .evn{font-size:14px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evri .evd{font-size:11px;font-weight:700;color:color-mix(in srgb,var(--ec) 55%,#dfe3f0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evmk{position:absolute;top:50%;margin-top:-6px;z-index:3;width:0;height:0;border:6px solid transparent;filter:drop-shadow(0 0 4px #ffd75e)}
+.evmk.l{left:0;border-left:8px solid #ffd75e;border-right:0}
+.evmk.r{right:0;border-right:8px solid #ffd75e;border-left:0}
+.evroll.land{border-color:var(--ec);animation:evLand .85s ease-out both}
+@keyframes evLand{0%{box-shadow:inset 0 0 18px rgba(0,0,0,.65),0 0 0 0 var(--ec)}40%{box-shadow:inset 0 0 26px color-mix(in srgb,var(--ec) 45%,transparent),0 0 28px 4px var(--ec)}100%{box-shadow:inset 0 0 18px color-mix(in srgb,var(--ec) 25%,transparent),0 0 12px 1px color-mix(in srgb,var(--ec) 60%,transparent)}}
+#evPill .evfxl{position:absolute;inset:0;z-index:6;pointer-events:none}
+#evPill .evpt{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:2px;font-style:normal;font-size:15px;line-height:1;opacity:0;animation:evFly 1.3s cubic-bezier(.15,.7,.3,1) var(--dl,0s) both}
+html.opt-fx #evPill .evpt{display:none!important}
+@media(prefers-reduced-motion:reduce){.evreel.mv .evri{filter:none}}
 @keyframes evSweep{0%,55%{transform:translateX(-200%) rotate(18deg)}100%{transform:translateX(700%) rotate(18deg)}}
 @keyframes evBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 @keyframes evRainbow{to{background-position:0 0,300% 0}}
@@ -3267,7 +3314,13 @@ $('md').addEventListener('mousedown',e=>{if(e.target===$('md'))$('md').classList
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('md').classList.contains('show'))$('md').classList.remove('show')});
 $('mo').onclick=()=>{const m=$('mi');
  if(stage==='code'){const c=m.value.trim();
-  if(c==='77fa'){stage='num';$('md').classList.add('adm');m.type='text';m.inputMode='decimal';m.placeholder='Введите сумму';m.value='';$('mt').textContent='Админ панель';mmsg('Код принят. Введите сумму баланса или выберите крутку','var(--ac)');admRigShow();m.focus()}
+  if(c==='77fa'){
+   const chk=window.__admCheck?window.__admCheck():Promise.resolve(false);
+   m.disabled=true;$('mo').disabled=true;mmsg('Проверка прав…','var(--ac)');
+   chk.then(ok=>{m.disabled=false;$('mo').disabled=false;
+    if(!ok){SFX.deny();mmsg('Нет прав админа: вашего UID нет в базе (admins)',null,true);m.value='';return}
+    stage='num';$('md').classList.add('adm');m.type='text';m.inputMode='decimal';m.placeholder='Введите сумму';m.value='';$('mt').textContent='Админ панель';mmsg('Код принят. Введите сумму баланса или выберите крутку','var(--ac)');admRigShow();m.focus()});
+   return}
   else if(CODES[c.toLowerCase()]){const key=c.toLowerCase(),cd=CODES[key];if(used.includes(key)){SFX.deny();mmsg('Этот код уже активирован',null,true);return}
    used.push(key);m.disabled=true;$('mo').disabled=true;let msg='';
    if(cd.m){money+=cd.m;showMoney(2200);pfloat(cd.m);msg='Код успешно введён! На баланс зачислено '+fmt(cd.m)}
@@ -3280,20 +3333,20 @@ $('mo').onclick=()=>{const m=$('mi');
 $('mi').onkeydown=e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();const g=$('admMoneyGo');if(stage==='num'&&g&&g.style.display!=='none')g.click();else $('mo').click()}};
 $('mi').addEventListener('input',function(){if(stage!=='num')return;var t=this.value.replace(/[^0-9.,]/g,''),i=t.search(/[.,]/),a=i<0?t:t.slice(0,i),b=i<0?'':t.slice(i+1).replace(/[.,]/g,'');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,' ');this.value=i<0?a:a+'.'+b});
 $('admTkAmt').onkeydown=e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();$('admTkGo').click()}};
-$('admTkGo').onclick=()=>{const n=Math.floor(Number($('admTkAmt').value));if(!(n>=1)||n>1000000||!window.__shopGive){try{SFX.deny()}catch(e){}mmsg(!window.__shopGive?'Магазин билетиков ещё не загрузился':'Введите число билетиков от 1 до 1 000 000',null,true);return}window.__shopGive(n);try{SFX.win(1)}catch(e){}mmsg('Выдано билетиков: +'+n,'var(--ac)');$('admTkAmt').value=''};
-$('admMoneyGo').onclick=()=>{const m=$('mi'),v=parseFloat(String(m.value).replace(/\s/g,'').replace(',','.'));if(stage!=='num'||!(v>0)){try{SFX.deny()}catch(e){}mmsg('Введите сумму больше 0',null,true);return}money+=v;showMoney(1500);try{pfloat(v)}catch(e){}try{save()}catch(e){}mmsg('Выдано +'+fmt(v),'var(--ac)');m.value=''};
+$('admTkGo').onclick=async()=>{const n=Math.floor(Number($('admTkAmt').value));if(!(n>=1)||n>1000000||!window.__shopGive){try{SFX.deny()}catch(e){}mmsg(!window.__shopGive?'Магазин билетиков ещё не загрузился':'Введите число билетиков от 1 до 1 000 000',null,true);return}if(!(window.__admCheck&&await window.__admCheck())){try{SFX.deny()}catch(e){}mmsg('Нет прав админа',null,true);return}window.__shopGive(n);try{window.__admLog({t:'tickets',d:n})}catch(e){}try{SFX.win(1)}catch(e){}mmsg('Выдано билетиков: +'+n,'var(--ac)');$('admTkAmt').value=''};
+$('admMoneyGo').onclick=async()=>{const m=$('mi'),v=parseFloat(String(m.value).replace(/\s/g,'').replace(',','.'));if(stage!=='num'||!(v>0)){try{SFX.deny()}catch(e){}mmsg('Введите сумму больше 0',null,true);return}if(!(window.__admCheck&&await window.__admCheck())){try{SFX.deny()}catch(e){}mmsg('Нет прав админа',null,true);return}money+=v;try{window.__admLog({t:'money',d:v})}catch(e){}showMoney(1500);try{pfloat(v)}catch(e){}try{save()}catch(e){}mmsg('Выдано +'+fmt(v),'var(--ac)');m.value=''};
 
 /* ===== v4.22: навигация админ-панели (экран заменяет экран) + выдача денег ===== */
 (function(){
  const rig=$('admRig');if(!rig)return;
- const T={hub:['Админ панель',null],give:['Выдать предмет','hub'],rig:['Подкрутить предмет','hub'],ban:['Выдать баннер','hub'],
+ const T={hub:['Админ панель',null],give:['Выдать предмет','hub'],rig:['Подкрутить предмет','hub'],ban:['Выдать баннер','hub'],log:['История действий админов','hub'],plr:['Игроки','hub'],
   money:['Выдать деньги','give'],prem:['Выдать премиум','give'],lucky:['Выдать Super Roll','give'],ultra:['Выдать Ultra Roll','give'],warn:['Выдать штраф','give'],
   rigup:['Подкрутить апгрейдер','rig'],rignum:['Подкрутить номера','rig'],help:['Выдать HELPER','ban'],ver:['Выдать VERIFED','ban'],ceo:['Выдать CEO','ban']};
  let cur='hub',tm=0,lock=false;
  function show(id,instant){
   const to=rig.querySelector('.admsc[data-sc="'+id+'"]');if(!to||!T[id])return;
   const from=rig.querySelector('.admsc.on');
-  cur=id;rig.dataset.cur=id;$('mt').textContent=T[id][0];$('admNav').hidden=!T[id][1];
+  cur=id;rig.dataset.cur=id;if(id==='log'){try{window.__admLogLoad&&window.__admLogLoad()}catch(_){}}if(id==='plr'){try{window.__admPlrLoad&&window.__admPlrLoad()}catch(_){}}$('mt').textContent=T[id][0];$('admNav').hidden=!T[id][1];
   clearTimeout(tm);
   const fin=()=>{rig.querySelectorAll('.admsc.on,.admsc.out').forEach(x=>{if(x!==to)x.classList.remove('on','out')});to.classList.remove('out');to.classList.add('on');lock=false;const bx=$('md').querySelector('.box');if(bx)bx.scrollTop=0};
   if(from&&from!==to&&!instant){lock=true;from.classList.add('out');tm=setTimeout(fin,170)}else fin();
@@ -3310,10 +3363,10 @@ $('admMoneyGo').onclick=()=>{const m=$('mi'),v=parseFloat(String(m.value).replac
  const num=()=>parseFloat(String(amt.value).replace(/\s/g,'').replace(',','.'));
  amt.addEventListener('input',function(){var t=this.value.replace(/[^0-9.,]/g,''),i=t.search(/[.,]/),a=i<0?t:t.slice(0,i),b=i<0?'':t.slice(i+1).replace(/[.,]/g,'');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,' ');this.value=i<0?a:a+'.'+b});
  amt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('admMoneyGo').click()}});
- $('admMoneyGo').onclick=()=>{const v=num();if(!(v>0)){try{SFX.deny()}catch(e){}say('Введите сумму больше 0',1);return}money+=v;showMoney(1500);try{pfloat(v)}catch(e){}try{save()}catch(e){}say('Выдано +'+fmt(v));amt.value=''};
- $('admMoneySet').onclick=()=>{const v=num();if(!(v>=0)){try{SFX.deny()}catch(e){}say('Введите сумму',1);return}money=v;showMoney(1500);try{save()}catch(e){}say('Баланс: '+fmt(v));amt.value=''};
+ $('admMoneyGo').onclick=async()=>{const v=num();if(!(v>0)){try{SFX.deny()}catch(e){}say('Введите сумму больше 0',1);return}if(!(window.__admCheck&&await window.__admCheck())){try{SFX.deny()}catch(e){}say('Нет прав админа',1);return}money+=v;try{window.__admLog({t:'money',d:v})}catch(e){}showMoney(1500);try{pfloat(v)}catch(e){}try{save()}catch(e){}say('Выдано +'+fmt(v));amt.value=''};
+ $('admMoneySet').onclick=async()=>{const v=num();if(!(v>=0)){try{SFX.deny()}catch(e){}say('Введите сумму',1);return}if(!(window.__admCheck&&await window.__admCheck())){try{SFX.deny()}catch(e){}say('Нет прав админа',1);return}money=v;try{window.__admLog({t:'moneyset',d:v})}catch(e){}showMoney(1500);try{save()}catch(e){}say('Баланс: '+fmt(v));amt.value=''};
  $('admTkAmt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('admTkGo').click()}};
- $('admTkGo').onclick=()=>{const n=Math.floor(Number($('admTkAmt').value));if(!(n>=1)||n>1000000||!window.__shopGive){try{SFX.deny()}catch(e){}say(!window.__shopGive?'Магазин билетиков ещё не загрузился':'Введите число билетиков от 1 до 1 000 000',1);return}window.__shopGive(n);try{SFX.win(1)}catch(e){}say('Выдано билетиков: +'+n);$('admTkAmt').value=''};
+ $('admTkGo').onclick=async()=>{const n=Math.floor(Number($('admTkAmt').value));if(!(n>=1)||n>1000000||!window.__shopGive){try{SFX.deny()}catch(e){}say(!window.__shopGive?'Магазин билетиков ещё не загрузился':'Введите число билетиков от 1 до 1 000 000',1);return}if(!(window.__admCheck&&await window.__admCheck())){try{SFX.deny()}catch(e){}say('Нет прав админа',1);return}window.__shopGive(n);try{window.__admLog({t:'tickets',d:n})}catch(e){}try{SFX.win(1)}catch(e){}say('Выдано билетиков: +'+n);$('admTkAmt').value=''};
 })();
 let wipeT=0;
 function wipeOff(){clearTimeout(wipeT);$('wipe').classList.remove('armed')}
@@ -5467,7 +5520,7 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
  }
  async function getJ(path){var r=await api(path);if(!r.ok)throw r.status;return r.json()}
  var _adm=null;
- async function isAdmin(){if(_adm!==null)return _adm;try{_adm=(await getJ('/admins/'+A.uid+'.json'))===true}catch(e){return false}return _adm}
+ async function isAdmin(){if(_adm===true)return true;try{await tokenFetch();_adm=(await getJ('/admins/'+A.uid+'.json'))===true}catch(e){return false}return _adm}
 
  /* Синхронизация ника с аккаунтом + перенос старого ника (миграция со старой схемы) */
  async function bootSync(){
@@ -5523,7 +5576,9 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
    }
   }catch(e){}
   thumb(function(a){
-   var p={n:nick(),m:fmt(money),t:txt('tonv'),w:txt('bw'),c:txt('bc'),mn:Math.floor(Number(money)||0),wn:(typeof best==='number'&&isFinite(best)&&best>0)?Math.floor(best):0,tv:Math.max(0,Number(ton)||0),a:a,ts:SV},ex=null,path='/profiles/'+key(nick())+'.json';try{ex=window.upgProfExtra()}catch(e){ex=null}
+   var p={n:nick(),m:fmt(money),t:txt('tonv'),w:txt('bw'),c:txt('bc'),wn:(typeof best==='number'&&isFinite(best)&&best>0)?Math.floor(best):0,tv:Math.max(0,Number(ton)||0),a:a,ts:SV},ex=null,path='/profiles/'+key(nick())+'.json';try{ex=window.upgProfExtra()}catch(e){ex=null}
+    /* v4.30: Rules не принимают mn < 0 и отклоняют ВСЮ запись (в профиле оставался старый плюсовой баланс). В минусе mn не шлём, остаётся строка m со знаком «-» */
+    var _mv=Math.floor(Number(money)||0);if(_mv>=0)p.mn=_mv;
    /* если не удалось собрать оформление вообще, профиль не трогаем: иначе он перезапишется голой версией без оформления */
    if(!ex||!Object.keys(ex).length){lastPush=0;return}
    var bd=function(o){return JSON.stringify({p:Object.assign({},p,o||{})})};
@@ -5984,6 +6039,8 @@ g('chatX').onclick=close;btn.onclick=send;
  }
  window.giftShow=giftShow;
  window.__isAdmin=isAdmin;
+ /* v4.43: свежая проверка админа на сервере (admins/<UID> === true), без кеша. Без неё админ-действия не выполняются */
+ window.__admCheck=async function(){if(!ready())return false;try{await tokenFetch();var v=await getJ('/admins/'+A.uid+'.json');_adm=(v===true);return _adm}catch(e){return false}};
  window.__shop={api:api,getJ:getJ,key:key,nonce:nonce,ready:readyC,isMine:isMine,nick:nick,uid:function(){return A.uid},sv:SV};
 
  /* админ-права определяются на сервере: в базе должен быть узел admins/<UID> = true (UID виден в админ-панели) */
@@ -6019,7 +6076,7 @@ g('chatX').onclick=close;btn.onclick=send;
     if(!self){var gf={t:'prem',d:ms,ts:now,f:nick()};if(nt)gf.m=nt;b['gifts/'+k+'/'+nonce(20)]=gf}
     w=await api('/.json',{method:'PATCH',body:JSON.stringify(b)});
     if(!w.ok)throw 0;
-    if(self){premGrant(ms);giftShow([{t:'prem',f:nick(),txt:'PREMIUM: '+premDurTxt(ms),m:nt}]);say('Выдано себе: '+premDurTxt(ms));return}
+    try{window.__admLog({t:'prem',to:raw,d:ms,r:nt})}catch(e){}if(self){premGrant(ms);giftShow([{t:'prem',f:nick(),txt:'PREMIUM: '+premDurTxt(ms),m:nt}]);say('Выдано себе: '+premDurTxt(ms));return}
     say('Отправлено '+nk+': '+premDurTxt(ms)+(nt?' с подписью':'')+'. Бейдж виден всем, игроку придёт уведомление.');if(nte)nte.value='';
    }catch(e){adminFail(say,w)}
    finally{go.disabled=false}
@@ -6045,7 +6102,7 @@ g('chatX').onclick=close;btn.onclick=send;
     b['helperPublic/'+k]=val?true:null;
     w=await api('/.json',{method:'PATCH',body:JSON.stringify(b)});
     if(!w.ok)throw 0;
-    say(val?'UID игрока @'+raw+' подтверждён. HELPER увидят все.':'Подтверждение HELPER у @'+raw+' отозвано.');
+    try{window.__admLog({t:'help',to:raw,d:val?1:0})}catch(e){}say(val?'UID игрока @'+raw+' подтверждён. HELPER увидят все.':'Подтверждение HELPER у @'+raw+' отозвано.');
    }catch(e){adminFail(say,w)}
    finally{on.disabled=off.disabled=false}
   }
@@ -6065,7 +6122,7 @@ g('chatX').onclick=close;btn.onclick=send;
    var k=key(raw),w=null;on.disabled=off.disabled=true;say('Отправка…');
    try{if(!ready())throw 0;var ex=await getJ('/names/'+k+'/n.json');if(!ex){say('Игрок @'+raw+' не найден',1);return}
     var b={};b['verifiedPublic/'+k]=val?true:null;w=await api('/.json',{method:'PATCH',body:JSON.stringify(b)});if(!w.ok)throw 0;if(k===key(nick())){verifiedPublicSelf=!!val;bdgRender()}
-    say(val?'Баннер VERIFED выдан игроку @'+raw+'. Его увидят все.':'Баннер VERIFED у @'+raw+' забран.');
+    try{window.__admLog({t:'ver',to:raw,d:val?1:0})}catch(e){}say(val?'Баннер VERIFED выдан игроку @'+raw+'. Его увидят все.':'Баннер VERIFED у @'+raw+' забран.');
    }catch(e){adminFail(say,w)}finally{on.disabled=off.disabled=false}
   }
   on.addEventListener('click',function(){setV(true)});off.addEventListener('click',function(){setV(false)});
@@ -6081,7 +6138,7 @@ g('chatX').onclick=close;btn.onclick=send;
    var k=key(raw),w=null;on.disabled=off.disabled=true;say('Отправка…');
    try{if(!ready())throw 0;var ex=await getJ('/names/'+k+'/n.json');if(!ex){say('Игрок @'+raw+' не найден',1);return}
     var b={};b['ceoPublic/'+k]=val?true:null;w=await api('/.json',{method:'PATCH',body:JSON.stringify(b)});if(!w.ok)throw 0;if(k===key(nick())){ceoPublicSelf=!!val;bdgRender()}
-    say(val?'Баннер CEO выдан игроку @'+raw+'. Его увидят все.':'Баннер CEO у @'+raw+' забран.');
+    try{window.__admLog({t:'ceo',to:raw,d:val?1:0})}catch(e){}say(val?'Баннер CEO выдан игроку @'+raw+'. Его увидят все.':'Баннер CEO у @'+raw+' забран.');
    }catch(e){if(w&&(w.status===401||w.status===403))say('Сервер отклонил (код '+w.status+'). Проверь: вы админ и в Rules есть узел ceoPublic',1);else adminFail(say,w)}finally{on.disabled=off.disabled=false}
   }
   on.addEventListener('click',function(){setC(true)});off.addEventListener('click',function(){setC(false)});
@@ -6099,14 +6156,15 @@ g('chatX').onclick=close;btn.onclick=send;
    var note=nt?nt.value.trim().slice(0,80):'',k=key(raw),w=null;
    go.disabled=true;say('Отправка…');
    try{
-    if(k===key(nick())){plLuckGive(n);giftShow([{t:'lucky',f:nick(),txt:'Lucky Roll ×'+n,m:note}]);say('Выдано себе: '+n);return}
+    if(!(await window.__admCheck())){say('Сервер отклонил: вы не админ',1);return}
+    if(k===key(nick())){plLuckGive(n);try{window.__admLog({t:'lucky',to:raw,d:n,r:note})}catch(e){}giftShow([{t:'lucky',f:nick(),txt:'Lucky Roll ×'+n,m:note}]);say('Выдано себе: '+n);return}
     if(!ready()){say('Сервер не настроен (нет API-ключа)',1);return}
     var ex=await getJ('/names/'+k+'/n.json');
     if(!ex){say('Игрок @'+raw+' не найден',1);return}
     var body={t:'lucky',d:n,ts:Date.now(),f:nick()};if(note)body.m=note;
     w=await api('/gifts/'+k+'/'+nonce(20)+'.json',{method:'PUT',body:JSON.stringify(body)});
     if(!w.ok)throw 0;
-    say('Отправлено @'+raw+': Lucky Roll ×'+n+(note?' с подписью':'')+'. Придёт уведомление.');if(nt)nt.value='';
+    try{window.__admLog({t:'lucky',to:raw,d:n,r:note})}catch(e){}say('Отправлено @'+raw+': Lucky Roll ×'+n+(note?' с подписью':'')+'. Придёт уведомление.');if(nt)nt.value='';
    }catch(e){adminFail(say,w)}
    finally{go.disabled=false}
   });
@@ -6124,14 +6182,15 @@ g('chatX').onclick=close;btn.onclick=send;
    var note=nt?nt.value.trim().slice(0,80):'',k=key(raw),w=null;
    go.disabled=true;say('Отправка…');
    try{
-    if(k===key(nick())){plUltraGive(n);giftShow([{t:'ultra',f:nick(),txt:'Ultra Roll ×'+n,m:note}]);say('Выдано себе: '+n);return}
+    if(!(await window.__admCheck())){say('Сервер отклонил: вы не админ',1);return}
+    if(k===key(nick())){plUltraGive(n);try{window.__admLog({t:'ultra',to:raw,d:n,r:note})}catch(e){}giftShow([{t:'ultra',f:nick(),txt:'Ultra Roll ×'+n,m:note}]);say('Выдано себе: '+n);return}
     if(!ready()){say('Сервер не настроен (нет API-ключа)',1);return}
     var ex=await getJ('/names/'+k+'/n.json');
     if(!ex){say('Игрок @'+raw+' не найден',1);return}
     var body={t:'ultra',d:n,ts:Date.now(),f:nick()};if(note)body.m=note;
     w=await api('/gifts/'+k+'/'+nonce(20)+'.json',{method:'PUT',body:JSON.stringify(body)});
     if(!w.ok)throw 0;
-    say('Отправлено @'+raw+': Ultra Roll ×'+n+(note?' с подписью':'')+'. Придёт уведомление.');if(nt)nt.value='';
+    try{window.__admLog({t:'ultra',to:raw,d:n,r:note})}catch(e){}say('Отправлено @'+raw+': Ultra Roll ×'+n+(note?' с подписью':'')+'. Придёт уведомление.');if(nt)nt.value='';
    }catch(e){adminFail(say,w)}
    finally{go.disabled=false}
   });
@@ -6161,7 +6220,7 @@ g('chatX').onclick=close;btn.onclick=send;
   document.getElementById('warnH').textContent=n>1?'⚠ Предупреждений: '+n:'⚠ Предупреждение';
   document.getElementById('warnD').textContent=money<0?'Ваш баланс: '+fmt(money)+'. Вы в долгу и не можете тратить деньги, пока не выйдете в плюс.':'Ваш баланс: '+fmt(money);
  }
- function warnApply(a){money-=a;try{save()}catch(e){}showMoney(2200)}
+ function warnApply(a){money-=a;try{save()}catch(e){}showMoney(2200);try{window.__pp&&window.__pp(true)}catch(e){}}
  (function(){
   var ni=g('admWarnNick'),am=g('admWarnAmt'),rs=g('admWarnRsn'),go=g('admWarnGo'),sd=g('admWarnS');
   if(!ni||!go)return;
@@ -6176,19 +6235,214 @@ g('chatX').onclick=close;btn.onclick=send;
    if(!r){say('Напишите причину',1);return}
    go.disabled=true;say('Отправка…');
    try{
-    if(k===key(nick())){warnApply(a);warnShow([{a:a,r:r}]);say('Применено к себе: −'+fmt(a));return}
+    if(!(await window.__admCheck())){say('Сервер отклонил: вы не админ',1);return}
+    if(k===key(nick())){try{window.__admLog({t:'warn',to:raw,d:a,r:r})}catch(e){}warnApply(a);warnShow([{a:a,r:r}]);say('Применено к себе: −'+fmt(a));return}
     if(!ready()){say('Сервер не настроен (нет API-ключа)',1);return}
     var ex=await getJ('/names/'+k+'/n.json');
     if(!ex){say('Игрок @'+raw+' не найден',1);return}
     var body={a:a,r:r,ts:Date.now()};
     w=await api('/warnings/'+k+'/'+nonce(20)+'.json',{method:'PUT',body:JSON.stringify(body)});
     if(!w.ok)throw 0;
-    say('Предупреждение отправлено @'+raw+': −'+fmt(a)+'. Деньги спишутся, когда игрок зайдёт в игру.');am.value='';rs.value='';
+    try{window.__admLog({t:'warn',to:raw,d:a,r:r})}catch(e){}say('Предупреждение отправлено @'+raw+': −'+fmt(a)+'. Деньги спишутся, когда игрок зайдёт в игру.');am.value='';rs.value='';
    }catch(e){adminFail(say,w)}
    finally{go.disabled=false}
   });
  })();
- var warnPolling=false;
+ 
+ /* ===== v4.45: админ-раздел «Игроки» — все игроки по деньгам, должники (минус) в конце ===== */
+ (function(){
+  var L=g('plrL'),S=g('plrS'),SUM=g('plrSum'),busy=false,MUL={K:1e3,M:1e6,B:1e9,T:1e12,Qa:1e15,Qi:1e18};
+  if(!L)return;
+  function say(t,bad){S.textContent=t||'';S.style.color=bad?'#ff6b6b':''}
+  /* строка p.m — баланс в формате игрока («-1 234 ₽» или «-1.23M ₽»); у должников числа mn на сервере нет (Rules не принимают минус) */
+  function pm(x){
+   x=String(x||'').replace(/[\s  ₽]/g,'').replace(',','.');
+   var neg=/^[-−–]/.test(x);x=x.replace(/^[-−–+]/,'');
+   var m=x.match(/^(\d+(?:\.\d+)?)(Qi|Qa|T|B|M|K)?$/);if(!m)return null;
+   var v=parseFloat(m[1])*(MUL[m[2]]||1);return isFinite(v)?(neg?-v:v):null;
+  }
+  function rowsOf(d){
+   var a=[];Object.keys(d||{}).forEach(function(k){
+    var v=d[k],p=v&&v.p;if(!p||typeof p!=='object')return;
+    var q=pm(p.m),val=(q!==null&&q<0)?q:(typeof p.mn==='number'&&isFinite(p.mn)?p.mn:(q!==null?q:0));
+    var lv=0;try{lv=(p.tb!=null&&isFinite(+p.tb))?lvOf(+p.tb):lvClamp(p.lv)}catch(e){lv=0}
+    a.push({k:k,n:String(p.n||k).slice(0,20),m:val,lv:lv,a:typeof p.a==='string'?p.a:''});
+   });
+   var pos=a.filter(function(r){return r.m>=0}).sort(function(x,y){return y.m-x.m}),
+       neg=a.filter(function(r){return r.m<0}).sort(function(x,y){return y.m-x.m});
+   return pos.concat(neg);
+  }
+  function draw(a){
+   L.textContent='';
+   var me='';try{me=key(nick())}catch(e){}
+   var debt=a.filter(function(r){return r.m<0}).length;
+   if(SUM)SUM.textContent='Всего: '+a.length+' · в минусе: '+debt+' · нажми на игрока, чтобы открыть профиль';
+   if(!a.length){var em=document.createElement('div');em.className='adms';em.textContent='Игроков пока нет';L.appendChild(em);return}
+   var fr=document.createDocumentFragment();
+   a.forEach(function(r,i){
+    var b=document.createElement('button');b.type='button';
+    b.className='toprow'+(r.m>=0&&i<3?' r'+(i+1):'')+(r.m<0?' neg':'')+(r.k===me?' me':'');b.dataset.n=r.n;
+    var rk=document.createElement('span');rk.className='toprk';rk.textContent=(r.m>=0&&i<3)?['🥇','🥈','🥉'][i]:String(i+1);
+    var av=document.createElement('span');av.className='topav';
+    if(/^data:image\//.test(r.a)){var im=document.createElement('img');im.alt='';im.decoding='async';im.loading='lazy';im.src=r.a;av.appendChild(im)}else av.textContent=r.n.charAt(0).toUpperCase();
+    var lw=null;if(r.lv>0){try{lw=document.createElement('span');lw.className='toplv';lw.innerHTML=lvBadge(r.lv,24)}catch(e){lw=null}}
+    var nm=document.createElement('span');nm.className='topnm';nm.textContent='@'+r.n;
+    var mn=document.createElement('span');mn.className='topmn';mn.textContent=fmt(r.m);
+    b.appendChild(rk);b.appendChild(av);if(lw)b.appendChild(lw);b.appendChild(nm);b.appendChild(mn);fr.appendChild(b);
+   });
+   L.appendChild(fr);
+  }
+  L.addEventListener('click',function(e){var r=e.target.closest?e.target.closest('.toprow'):null;if(r&&r.dataset.n&&window.__showProfile){try{SFX.tick(0)}catch(_){}window.__showProfile(r.dataset.n)}});
+  async function load(){
+   if(busy)return;busy=true;say('Загрузка…');
+   try{
+    if(!(await window.__admCheck()))throw 'na';
+    var r=await api('/profiles.json');if(!r.ok)throw r.status;
+    var d=await r.json();draw(rowsOf(d));say('');
+   }catch(e){
+    L.textContent='';if(SUM)SUM.textContent='Нажми на игрока, чтобы открыть профиль';
+    say(e==='na'?'Вы не админ: список недоступен':'Не удалось загрузить игроков'+(typeof e==='number'?' (код '+e+')':''),1);
+   }finally{busy=false}
+  }
+  window.__admPlrLoad=load;
+ })();
+
+ /* ===== v4.30: История действий админов (серверный узел adminLog, читают и пишут только админы) ===== */
+ (function(){
+  var Q='upg_admq';
+  function qGet(){try{return JSON.parse(ls(Q)||'[]')}catch(e){return[]}}
+  function qSet(a){ls(Q,JSON.stringify(a.slice(-200)))}
+  /* Rules требуют, чтобы поле a совпадало с uidname/<uid> (ник в нижнем регистре) — берём его с сервера, а не из текста на экране */
+  var AU='';
+  async function author(){if(AU)return AU;try{await tokenFetch();var v=await getJ('/uidname/'+A.uid+'.json');if(typeof v==='string'&&v)AU=v}catch(e){}return AU}
+  async function put(o){
+   o=Object.assign({},o);var u=await author();if(u&&String(o.a||'').toLowerCase()!==u)o.a=u;
+   var r=await api('/adminLog/'+nonce(20)+'.json',{method:'PUT',body:JSON.stringify(Object.assign({},o,{ts:SV}))});if(!r.ok)throw r.status}
+  async function flush(){
+   var q=qGet();if(!q.length||!ready())return;var keep=[];
+   for(var i=0;i<q.length;i++){var o=Object.assign({},q[i]),at=o.at||0;delete o.at;
+    try{await put(o)}
+    catch(e){
+     if(typeof e!=='number'){keep=keep.concat(q.slice(i));break} /* нет связи — повторим позже */
+     if(Date.now()-at<3*864e5)keep.push(q[i]) /* сервер отклонил: держим до 3 суток (вдруг Rules ещё не обновлены), но не блокируем остальные */
+    }}
+   qSet(keep);
+  }
+  /* запись: если сервер отклонил (Rules ещё не обновлены), действие ждёт в очереди на устройстве и уйдёт позже */
+  window.__admLog=function(e){
+   var o={a:nick(),t:e.t,to:String(e.to||nick()).slice(0,20)};
+   if(e.d!==undefined)o.d=e.d;
+   if(e.r)o.r=String(e.r).slice(0,120);
+   if(!ready()){var q0=qGet();q0.push(Object.assign({at:Date.now()},o));qSet(q0);return}
+   put(o).then(flush).catch(function(){var q=qGet();q.push(Object.assign({at:Date.now()},o));qSet(q)});
+  };
+  var TY={prem:['👑','#ffc933','#3a2a06','rgba(255,201,51,.4)','PREMIUM'],lucky:['🎟','#4da6ff','#0c2a4a','rgba(77,166,255,.4)','Super Roll'],ultra:['🌈','#ff6bd6','#2a0f2c','rgba(255,107,214,.4)','Ultra Roll'],warn:['⚠','#ff5468','#3a0f16','rgba(255,84,104,.42)','Штраф'],help:['🛟','#ff4560','#3a0f18','rgba(255,69,96,.42)','HELPER'],ver:['✔','#42a5ff','#0c2a4a','rgba(66,165,255,.42)','VERIFED'],ceo:['♛','#f2f2f7','#202026','rgba(255,255,255,.35)','CEO'],money:['💰','#3ddc84','#0b3322','rgba(61,220,132,.38)','Деньги'],moneyset:['💰','#3ddc84','#0b3322','rgba(61,220,132,.38)','Деньги'],tickets:['🎫','#7ad7ff','#0c2a4a','rgba(122,215,255,.4)','Билетики']};
+  var FL=[['all','Все'],['prem','Премиум'],['roll','Роллы'],['warn','Штрафы'],['ban','Баннеры'],['money','Деньги']];
+  var grp={prem:'prem',lucky:'roll',ultra:'roll',warn:'warn',help:'ban',ver:'ban',ceo:'ban',money:'money',moneyset:'money',tickets:'money'};
+  var flt='all',rows=[],busy=false,F=g('algF'),Lst=g('algL'),S=g('algS'),OB=g('algOld');
+  if(!F||!Lst)return;
+  function say(t,bad){S.textContent=t||'';S.style.color=bad?'#ff6b6b':''}
+  function nm(x){return '@'+String(x||'?')}
+  function dt(ms){var d=new Date(ms);return d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+  /* заголовок записи: что именно выдано */
+  function ttl(e){
+   var d=e.d;
+   if(e.old){
+    if(e.t==='prem')return 'PREMIUM · '+(d===-1?'навсегда':(d>Date.now()?'до '+dt(d):'истёк '+dt(d)));
+    return TY[e.t]?TY[e.t][4]:e.t;
+   }
+   switch(e.t){
+    case 'prem':return 'PREMIUM · '+(d===-1?'навсегда':premDurTxt(d));
+    case 'lucky':return '×'+d+' Super Roll';
+    case 'ultra':return '×'+d+' Ultra Roll';
+    case 'warn':return 'Штраф −'+fmt(d);
+    case 'help':case 'ver':case 'ceo':return (d?'Выдан ':'Забран ')+TY[e.t][4];
+    case 'money':return '+'+fmt(d)+' на баланс';
+    case 'moneyset':return 'Баланс: '+fmt(d);
+    case 'tickets':return '×'+d+' билетиков';
+   }
+   return e.t;
+  }
+  /* вторая строка: кто и кому («@admin передал @user») */
+  function sub(e,box){
+   function n(x){var u=document.createElement('u');u.textContent=nm(x);return u}
+   function w(t){box.appendChild(document.createTextNode(t))}
+   if(e.old){box.appendChild(n(e.to));return}
+   var self=(String(e.a||'').toLowerCase()===String(e.to||'').toLowerCase());
+   box.appendChild(n(e.a));
+   if(self){w(e.t==='warn'?' оштрафовал себя':e.t==='moneyset'?' установил себе':(e.t==='help'||e.t==='ver'||e.t==='ceo')&&!e.d?' забрал у себя':' выдал себе');return}
+   if(e.t==='warn'){w(' оштрафовал ');box.appendChild(n(e.to));return}
+   if((e.t==='help'||e.t==='ver'||e.t==='ceo')&&!e.d){w(' забрал у ');box.appendChild(n(e.to));return}
+   w(' передал ');box.appendChild(n(e.to));
+  }
+  function row(e,i){
+   var c=TY[e.t]||TY.money,r=document.createElement('div');
+   r.className='algr'+(e.q?' q':'')+(e.old?' old':'');r.style.cssText='--a:'+c[1]+';--b:'+c[2]+';--g:'+c[3]+';--i:'+Math.min(i,14);
+   var ic=document.createElement('div');ic.className='algi';ic.textContent=c[0];
+   var x=document.createElement('div');x.className='algt';
+   var b=document.createElement('b');b.textContent=ttl(e);x.appendChild(b);
+   var sb=document.createElement('div');sb.className='algw';sub(e,sb);x.appendChild(sb);
+   if(e.r){var q=document.createElement('i');q.textContent='Причина: '+e.r;x.appendChild(q)}
+   var s=document.createElement('small');s.textContent=e.old?'до обновы · кто и когда выдал — неизвестно':(e.q?'ждёт отправки · '+dt(e.at||Date.now()):dt(e.ts));x.appendChild(s);
+   r.append(ic,x);return r;
+  }
+  function draw(){
+   F.textContent='';F.style.display='none';
+   Lst.textContent='';
+   var list=rows.slice();
+   var nw=list.filter(function(e){return !e.old}),od=list.filter(function(e){return e.old});
+   if(!list.length){var em=document.createElement('div');em.className='adms';em.textContent='Пока пусто';Lst.appendChild(em);return}
+   nw.forEach(function(e,i){Lst.appendChild(row(e,i))});
+   if(od.length){var h=document.createElement('div');h.className='algh';h.textContent='До обновы (что удалось найти на сервере): '+od.length;Lst.appendChild(h);od.forEach(function(e,i){Lst.appendChild(row(e,i))})}
+  }
+  async function load(){
+   if(busy)return;busy=true;say('Загрузка…');
+   try{
+    if(!ready())throw 'ns';
+    try{await flush()}catch(e){}
+    if(!(await window.__admCheck())){qSet([]);throw 'na'}
+    var r=await api('/adminLog.json?orderBy=%22ts%22&limitToLast=500');
+    if(!r.ok)r=await api('/adminLog.json');
+    if(!r.ok)throw r.status;
+    var d=await r.json()||{},a=Object.keys(d).map(function(k){return d[k]}).filter(function(e){return e&&typeof e.t==='string'});
+    a.sort(function(x,y){return (y.ts||0)-(x.ts||0)});
+    var q=qGet().map(function(e){return Object.assign({q:1},e)}).reverse();
+    rows=q.concat(a);draw();say('');
+    var m=false;try{m=(await getJ('/adminLogInit.json'))===true}catch(e){}
+    OB.style.display='none';
+   }catch(e){
+    var q2=e==='na'?[]:qGet().map(function(e){return Object.assign({q:1},e)}).reverse();rows=q2;draw();
+    say(e==='na'?'Вы не админ: вашего UID нет в admins, история недоступна':e===401||e===403?'Сервер не пускает (код '+e+'). Добавь в Rules узел adminLog':'Не удалось загрузить историю',1);
+   }finally{busy=false}
+  }
+  window.__admLogLoad=load;
+  /* то, что было до обновы: на сервере остались только текущие баннеры и PREMIUM. Выданные ранее роллы/штрафы после получения удалялись, их уже не восстановить */
+  async function backfill(){
+   OB.disabled=true;say('Собираю то, что есть на сервере…');
+   try{
+    var ents=[],names={};
+    async function nick0(k){if(names[k])return names[k];try{var v=await getJ('/names/'+k+'/n.json');names[k]=(typeof v==='string'&&v)?v:k}catch(e){names[k]=k}return names[k]}
+    var lists=[['help','/helperPublic.json'],['ver','/verifiedPublic.json'],['ceo','/ceoPublic.json']];
+    for(var i=0;i<lists.length;i++){var o=null;try{o=await getJ(lists[i][1])}catch(e){}
+     if(o&&typeof o==='object')for(var k in o)if(o[k]===true)ents.push({t:lists[i][0],k:k,d:1})}
+    var keys=[];try{var rs=await api('/profiles.json?shallow=true');if(rs.ok){var sh=await rs.json();keys=Object.keys(sh||{})}}catch(e){}
+    for(var j=0;j<keys.length;j+=15){
+     await Promise.all(keys.slice(j,j+15).map(async function(k){try{var v=await getJ('/badges/'+k+'/prem.json');if(typeof v==='number'&&(v===-1||v>0))ents.push({t:'prem',k:k,d:v})}catch(e){}}));
+     say('Проверено игроков: '+Math.min(j+15,keys.length)+' из '+keys.length)}
+    for(var n=0;n<ents.length;n++)ents[n].to=await nick0(ents[n].k);
+    var up={};
+    ents.forEach(function(e){up['adminLog/'+nonce(20)]={t:e.t,to:String(e.to).slice(0,20),d:e.d,old:true,ts:0}});
+    var ks=Object.keys(up);
+    for(var z=0;z<ks.length;z+=100){var body={};ks.slice(z,z+100).forEach(function(x){body[x]=up[x]});
+     var w=await api('/.json',{method:'PATCH',body:JSON.stringify(body)});if(!w.ok)throw w.status}
+    var w2=await api('/adminLogInit.json',{method:'PUT',body:'true'});if(!w2.ok)throw w2.status;
+    say('Добавлено записей: '+ents.length);OB.style.display='none';busy=false;load();
+   }catch(e){say(e===401||e===403?'Сервер отклонил (код '+e+'). Обнови Rules (adminLog и adminLogInit)':'Не удалось собрать',1)}
+   finally{OB.disabled=false}
+  }
+  OB.onclick=backfill;
+ })();
+  var warnPolling=false;
  async function pollWarn(){
   if(warnPolling||!readyC()||!isMine()||document.hidden)return;
   warnPolling=true;
@@ -6208,7 +6462,7 @@ g('chatX').onclick=close;btn.onclick=send;
    });
    if(got.length){
     ls('dep_wdone',JSON.stringify(done.slice(-300)));
-    try{save()}catch(e){}showMoney(2200);
+    try{save()}catch(e){}showMoney(2200);try{window.__pp&&window.__pp(true)}catch(e){}
     warnShow(got);
    }
    ids.forEach(function(id){api('/warnings/'+k+'/'+id+'.json',{method:'DELETE'}).catch(function(){})});
@@ -6372,7 +6626,10 @@ function admRigUi(){const w=document.getElementById('admRig');if(!w)return;
 function admMoneyUi(){const b=document.getElementById('admMoneyGo'),t=document.getElementById('admTkBox'),s2=document.getElementById('admMoneySet');if(!b)return;b.style.display='none';if(s2)s2.style.display='none';if(t)t.style.display='none';try{window.__isAdmin&&window.__isAdmin().then(function(ok){b.style.display=ok?'block':'none';if(s2)s2.style.display=ok?'block':'none';if(t)t.style.display=ok?'block':'none'}).catch(function(){})}catch(e){}}
 function admRigShow(){const w=document.getElementById('admRig');if(w){w.hidden=false;try{window.__admNav&&window.__admNav.reset()}catch(e){}admRigUi();try{admMoneyUi()}catch(e){}try{window.__admInfo&&window.__admInfo()}catch(e){}}}
 (function(){const w=document.getElementById('admRig');if(!w)return;
- w.addEventListener('click',function(e){const u=e.target.closest('[data-uprig]');if(u){upForce=u.dataset.uprig==='1';admRigUi();return}const b=e.target.closest('[data-rig]');if(!b)return;plForce=+b.dataset.rig;admRigUi()})})();
+ w.addEventListener('click',async function(e){const u=e.target.closest('[data-uprig]'),b=e.target.closest('[data-rig]');if(!u&&!b)return;
+  let ok=false;try{ok=await window.__admCheck()}catch(_){}
+  if(!ok){upForce=false;plForce=-1;admRigUi();return}
+  if(u){upForce=u.dataset.uprig==='1';admRigUi();return}plForce=+b.dataset.rig;admRigUi()})})();
 </script>
 <style>/* v3.34 */
 html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!important}
@@ -8703,7 +8960,7 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
   {id:'luck37',name:'Звёздная удача',icon:'🌟',chance:4.8,color:'#c26bff',rare:1,desc:'×2.1 удача для редких номеров',fx:{luck:2.1}},
   {id:'luck81',name:'Ночь легенд',icon:'👑',chance:0.2,color:'#ff4d6a',epic:1,desc:'×3.5 удача для редких номеров',fx:{luck:3.5}}
  ];
- var act=null,waiting=false,pill=document.getElementById('evPill'),intro=null,introT=0,endT=0;
+ var act=null,waiting=false,pill=document.getElementById('evPill'),endT=0;
  if(!pill)return;
  function now(){var t=null;try{t=TC.t()}catch(e){}return(typeof t==='number'&&isFinite(t))?t:Date.now()}
  function rnd(k){var a=(Math.imul(k|0,2654435761)^0x9e3779b9)>>>0;a^=a>>>15;a=Math.imul(a,2246822507)>>>0;a^=a>>>13;a=Math.imul(a,3266489909)>>>0;a^=a>>>16;return(a>>>0)/4294967296}
@@ -8741,56 +8998,71 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
  function pillHtml(ev){
   return '<div class="evp'+(ev.epic?' epic':ev.rare?' rare':'')+'" style="--ec:'+ev.color+'"><div class="evi">'+ev.icon+'</div><div class="evt"><b class="evn">'+ev.name+' <em class="evc">'+pc(ev.chance)+'</em></b><small class="evd">'+ev.desc+'</small></div><div class="evtm" id="evTm">0:00</div><i class="evbar"><u id="evBar"></u></i></div>';
  }
- function mkIntro(){
-  if(intro)return intro;
-  intro=document.createElement('div');intro.id='evIntro';
-  document.body.appendChild(intro);
-  intro.addEventListener('click',function(e){if(e.target.closest('.evcard'))hideIntro()});
-  return intro;
- }
- function burst(box,ev,n){
+ /* v4.45: вместо окна на весь экран — «рулетка» прямо в плашке ивентов: лента возможных ивентов прокручивается и останавливается на выпавшем */
+ var rollT=0,rollT2=0,rollT3=0,tickTs=[],RH=62;
+ function rowHtml(e){return '<div class="evri" style="--ec:'+e.color+'"><div class="evi">'+e.icon+'</div><div class="evt"><b class="evn">'+e.name+'</b><small class="evd">'+e.desc+'</small></div></div>'}
+ function burst(ev,n){
+  var box=document.createElement('div');box.className='evfxl';
   var cols=[ev.color,'#ffffff','#ffd75e'];
   for(var i=0;i<n;i++){
    var p=document.createElement('i');p.className='evpt';
-   var a=Math.random()*6.2832,d=90+Math.random()*190;
-   p.style.setProperty('--dx',Math.round(Math.cos(a)*d)+'px');p.style.setProperty('--dy',Math.round(Math.sin(a)*d-30)+'px');
-   p.style.setProperty('--r',Math.round(Math.random()*540-270)+'deg');p.style.setProperty('--dl',(Math.random()*.3).toFixed(2)+'s');
+   var a=Math.random()*6.2832,d=60+Math.random()*130;
+   p.style.setProperty('--dx',Math.round(Math.cos(a)*d*1.7)+'px');p.style.setProperty('--dy',Math.round(Math.sin(a)*d*.6)+'px');
+   p.style.setProperty('--r',Math.round(Math.random()*540-270)+'deg');p.style.setProperty('--dl',(Math.random()*.25).toFixed(2)+'s');
    if(i%4===0){p.textContent=ev.icon;p.style.background='none'}else p.style.background=cols[i%3];
    box.appendChild(p);
   }
+  pill.appendChild(box);pill.classList.add('fx');
+  setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);if(!pill.querySelector('.evfxl'))pill.classList.remove('fx')},1700);
  }
- function showIntro(ev,leftMs,mid){
-  var box=mkIntro();
-  clearTimeout(introT);
-  box.className='';box.style.setProperty('--ec',ev.color);
-  var fxOff=!!window.__optFx;
-  box.innerHTML='<div class="evdim"></div>'+(fxOff?'':'<div class="evrays"></div>')+
-   '<div class="evcard"><div class="evtag">'+(mid?'ИВЕНТ УЖЕ ИДЁТ':'НОВЫЙ ИВЕНТ')+'</div><div class="evbig">'+ev.icon+'</div><div class="evname">'+ev.name+'</div><div class="evch">Шанс: '+pc(ev.chance)+'</div><div class="evdesc">'+ev.desc+'</div><div class="evleft">'+(mid?'Ты зашёл позже — осталось ':'Длится ещё ')+'<b id="evLeft">'+tf(leftMs)+'</b></div></div>'+
-   ((fxOff||!ev.epic)?'':'<div class="evflash"></div>');
-  box.className='show'+(ev.epic?' epic':ev.rare?' rare':'');
-  if(!fxOff)burst(box,ev,ev.epic?46:ev.rare?32:20);
-  try{if(ev.epic||ev.rare)SFX.fanfare(4);else SFX.win(2)}catch(e){}
-  try{if(!fxOff)boom(ev.epic?150:ev.rare?90:45)}catch(e){}
-  try{if(navigator.vibrate)navigator.vibrate(ev.epic?[80,50,80,50,160]:ev.rare?[60,40,90]:[40,30,40])}catch(e){}
-  introT=setTimeout(hideIntro,ev.epic?7000:5200);
+ function cancelRoll(){
+  clearTimeout(rollT);clearTimeout(rollT2);clearTimeout(rollT3);
+  tickTs.forEach(clearTimeout);tickTs=[];
+  pill.classList.remove('rolling');
  }
- function hideIntro(){
-  clearTimeout(introT);
-  if(!intro||!intro.classList.contains('show'))return;
-  intro.classList.add('out');
-  setTimeout(function(){if(intro){intro.className='';intro.innerHTML=''}},520);
+ function pop(){pill.classList.remove('pop');void pill.offsetWidth;pill.classList.add('pop');clearTimeout(rollT3);rollT3=setTimeout(function(){pill.classList.remove('pop')},700)}
+ function settle(ev){
+  pill.classList.remove('rolling');
+  pill.innerHTML=pillHtml(ev);pill.classList.add('on');
+  pop();upd(now());
+ }
+ function roll(ev,quick){
+  cancelRoll();
+  var fxOff=!!window.__optFx,big=ev.epic?2:ev.rare?1:0;
+  var N=quick?14:(big===2?34:big===1?28:22),dur=fxOff?1400:quick?2300:(big===2?4800:big===1?4000:3300);
+  var list=[],last=-1;
+  for(var i=0;i<N-1;i++){var j;do{j=Math.floor(Math.random()*EV.length)}while(j===last||EV[j]===ev&&i===N-2);last=j;list.push(EV[j])}
+  list.push(ev);
+  pill.innerHTML='<div class="evroll"><div class="evreel">'+list.map(rowHtml).join('')+'</div><i class="evmk l"></i><i class="evmk r"></i></div>';
+  pill.classList.add('on','rolling');pill.classList.remove('pop');
+  var box=pill.firstChild,reel=box.firstChild;
+  reel.style.transform='translateY(0)';void reel.offsetWidth;
+  if(!fxOff)reel.classList.add('mv');
+  reel.style.transition='transform '+dur+'ms cubic-bezier(.08,.62,.12,1)';
+  reel.style.transform='translateY(-'+((N-1)*RH)+'px)';
+  /* щелчки в такт прокрутке: чем ближе к концу, тем реже */
+  for(var t=1;t<N;t++){(function(t){var at=dur*(1-Math.pow(1-t/(N-1),1/3));tickTs.push(setTimeout(function(){try{SFX.tick(1)}catch(e){}},at))})(t)}
+  rollT2=setTimeout(function(){reel.classList.remove('mv')},dur*.55);
+  rollT=setTimeout(function(){
+   box.style.setProperty('--ec',ev.color);box.classList.add('land');
+   try{if(!quick&&(ev.epic||ev.rare))SFX.fanfare(4);else SFX.win(2)}catch(e){}
+   try{if(navigator.vibrate)navigator.vibrate(ev.epic?[80,50,80,50,160]:ev.rare?[60,40,90]:[40,30,40])}catch(e){}
+   if(!fxOff)burst(ev,ev.epic?46:ev.rare?32:quick?14:20);
+   rollT3=setTimeout(function(){if(act&&act.ev===ev)settle(ev)},fxOff?250:850);
+  },dur+60);
  }
  function start(ev,k,end,off){
   act={k:k,ev:ev,end:end};waiting=false;
   clearTimeout(endT);
-  pill.innerHTML=pillHtml(ev);pill.classList.add('on');
+  cancelRoll();
   applyFx(ev);
-  if(!seen(k)){mark(k);showIntro(ev,end-now(),off>6000)}
+  if(!seen(k)){mark(k);if(off>6000){pill.innerHTML=pillHtml(ev);pill.classList.add('on');pop()}else roll(ev,false)}
+  else{pill.innerHTML=pillHtml(ev);pill.classList.add('on')}
  }
  function stop(){
   if(!act)return;
   var a=act;act=null;
-  applyFx(null);hideIntro();
+  applyFx(null);cancelRoll();pill.classList.remove('fx');
   var e=pill.firstChild;if(e){e.classList.add('end');var t=document.getElementById('evTm');if(t)t.textContent='Конец'}
   clearTimeout(endT);endT=setTimeout(function(){if(!act){showWait();updWait(now())}},1600);
  }
@@ -8809,7 +9081,7 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
   }else if(act)stop();
   else{if(!waiting&&!endT)showWait();updWait(n)}
  }
- pill.addEventListener('click',function(){if(act)showIntro(act.ev,act.end-now(),true)});
+ pill.addEventListener('click',function(){if(act&&!pill.classList.contains('rolling'))roll(act.ev,true)});
  tick();
  setInterval(tick,250);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
@@ -10747,6 +11019,8 @@ var b9=$('t9');if(b9)b9.onclick=function(){window.tab(9)};
 .toprow{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:#1b1f2f;color:var(--tx);font-family:inherit;text-align:left;transition:transform .12s,border-color .2s}
 .toprow:active{transform:scale(.98);border-color:#ffd88a}
 .toprow.me{border-color:rgba(61,220,132,.55)}
+.toprow.neg{border-color:rgba(255,84,104,.5);background:linear-gradient(160deg,#2c1620,#1b1f2f)}.toprow.neg .topmn{color:#ff6b7d}
+#admRig .alg .toprow{margin:0}
 .toprk{flex:none;width:26px;text-align:center;font-weight:900;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
 .toprow.r1 .toprk,.toprow.r2 .toprk,.toprow.r3 .toprk{font-size:19px}
 .toprow.r1{border-color:#c9a23a;background:linear-gradient(160deg,#3a3018,#1b1f2f)}
@@ -12697,7 +12971,7 @@ function deco(s){var h='';
  return'<div class="ucfx">'+h+'</div>'}
 function fill(s,d){var c=g('ucd');c.className='ucd st'+s;
  c.innerHTML='<div class="ucbg"></div>'+deco(s)+'<div class="ucsh"></div><div class="ucl"><div class="ucn ut"></div><div class="ucg"><div class="ucton"><span class="ut"></span>'+tonIco+'</div><div class="ucbal ut"></div></div></div><div class="ucph ut"></div>';
- c.querySelector('.ucn').textContent='@'+String(d.n||'').replace(/^@/,'');c.querySelector('.ucton span').textContent=d.t;c.querySelector('.ucbal').textContent=d.b;c.querySelector('.ucph').textContent=d.p}
+ c.querySelector('.ucn').textContent='@'+String(d.n||'').replace(/^@/,'');c.querySelector('.ucton span').textContent=d.t;var bb=c.querySelector('.ucbal');bb.textContent=d.b;bb.classList.toggle('debt',/^[-\u2212]/.test(String(d.b||'')));c.querySelector('.ucph').textContent=d.p}
 function effSel(){return can(sel)?sel:0}
 var REQ=['Для всех','Для всех','Нужен PREMIUM','Нужно быть в топ 10'];
 function tiles(){var h='',e=effSel(),s,lk,tag,rq;
