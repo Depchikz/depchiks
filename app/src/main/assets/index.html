@@ -1,6 +1,33 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="447"><title>Upgrader v4.30</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="449"><title>Upgrader v4.49</title>
+<script>
+/* v4.49: защита от нескольких вкладок. Раньше каждая вкладка держала свои деньги в памяти и перезаписывала сохранение,
+   из-за чего траты/выигрыши из другой вкладки терялись или «воскресали». Теперь сохранять может только вкладка-владелец:
+   открыл игру в новой вкладке — старая становится устаревшей, не пишет в сохранение/облако и при возврате сама перезагружается со свежими данными. */
+(function(){try{
+ if(window.__tabGuard)return;window.__tabGuard=1;
+ var OWN='upg_tab_owner',ID=Math.random().toString(36).slice(2)+Date.now().toString(36),ls=window.localStorage,
+  rawSet=Storage.prototype.setItem,rawGet=Storage.prototype.getItem,rawFetch=window.fetch,rawBeacon=navigator.sendBeacon,
+  st=0,seen=null;/* 0 — владелец, 1 — загружена скрытой, ждёт, 2 — устарела */
+ function owner(){try{return rawGet.call(ls,OWN)}catch(e){return null}}
+ function own(){try{rawSet.call(ls,OWN,ID)}catch(e){}}
+ seen=owner();
+ if(document.hidden&&seen)st=1;else own();
+ Storage.prototype.setItem=function(k,v){if(st&&this===ls&&k!==OWN)return;return rawSet.apply(this,arguments)};
+ if(rawFetch)window.fetch=function(u,o){if(st===2){var m=String((o&&o.method)||(u&&u.method)||'GET').toUpperCase();if(m!=='GET'&&m!=='HEAD')return Promise.reject(new Error('stale-tab'))}return rawFetch.apply(this,arguments)};
+ if(rawBeacon)navigator.sendBeacon=function(){return st===2?false:rawBeacon.apply(navigator,arguments)};
+ function overlay(){if(document.getElementById('tgov')||!document.body)return;var d=document.createElement('div');d.id='tgov';
+  d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;background:rgba(10,12,18,.96);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:700 17px system-ui,sans-serif';
+  d.innerHTML='<div style="font-size:44px">🗂️</div><div>Игра открыта в другой вкладке</div><div style="font-size:13px;font-weight:600;opacity:.7;max-width:320px;line-height:1.4">Чтобы деньги и прогресс не перепутались, играть можно только в одной вкладке.</div><button type="button" style="margin-top:6px;padding:12px 26px;border:0;border-radius:12px;background:#3ddc84;color:#06210f;font:800 16px system-ui,sans-serif;cursor:pointer">Играть здесь</button>';
+  d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}
+ function wake(){if(document.hidden||!st)return;
+  if(st===1&&owner()===seen){st=0;own();return}
+  location.reload()}
+ addEventListener('storage',function(e){if(e.key!==OWN||!e.newValue||e.newValue===ID||st===2)return;st=2;if(!document.hidden)overlay()});
+ document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('pageshow',function(e){if(e.persisted)wake()});
+}catch(e){}})();
+</script>
 
 <style>
 :root{color-scheme:dark;--bg:#0f1117;--card:#1a1d27;--line:#2a2e3d;--tx:#eef0f6;--mut:#8b90a3;--ac:#3ddc84;--bad:#ff5468;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1610,12 +1637,14 @@ body.xcopen #app,body.xcopen #fx{display:none!important}
 @keyframes klNo{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .klfloat{position:absolute;z-index:4;pointer-events:none;font-size:25px;font-weight:900;color:#6dffab;white-space:nowrap;text-shadow:0 2px 0 #063d1f,0 0 14px rgba(61,220,132,.9);animation:klFloat .9s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes klFloat{0%{opacity:0;transform:translate(-50%,-30%) scale(.5) rotate(0)}18%{opacity:1;transform:translate(-50%,-80%) scale(1.22) rotate(var(--r))}100%{opacity:0;transform:translate(calc(-50% + var(--x)),-330%) scale(.9) rotate(var(--r))}}
-.klcombo{position:absolute;left:50%;top:6px;z-index:4;transform:translate(-50%,-8px) scale(.8);opacity:0;pointer-events:none;white-space:nowrap;padding:6px 14px;border-radius:99px;font-size:15px;font-weight:900;color:#2a1300;background:linear-gradient(110deg,#ffb938,#ffe58a);box-shadow:0 0 18px rgba(255,185,56,.7);transition:opacity .2s,transform .2s}
+.klcombo{position:absolute;left:50%;top:6px;z-index:4;transform:translate(-50%,-8px) scale(.8);opacity:0;pointer-events:none;white-space:nowrap;padding:6px 14px;border-radius:99px;font-size:15px;font-weight:900;color:#2a1300;background:linear-gradient(110deg,#ffb938,#ffe58a);box-shadow:0 0 18px rgba(255,185,56,.7);transition:opacity .5s,transform .4s}
+.klcombo.on{transition:opacity .2s,transform .2s}
+.klcm{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:rgba(42,19,0,.18);font-size:14px;font-variant-numeric:tabular-nums}.klcm.off{opacity:.55}
 .klcombo.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .klbig{position:absolute;left:50%;top:50%;z-index:5;pointer-events:none;white-space:nowrap;font-size:34px;font-weight:900;color:#fff;text-shadow:0 0 8px #ffb938,0 0 26px #ff7a00,0 3px 0 #7a3d00;animation:klBig 1.4s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes klBig{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}36%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
 .klmeter{position:relative;z-index:2;padding:0 42px}
-.klauto{position:absolute;z-index:4;top:2px;right:30px;width:64px;height:64px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#6dffab;-webkit-tap-highlight-color:transparent;background:conic-gradient(#6dffab calc(var(--p,0)*360deg),rgba(255,255,255,.14) 0);box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .12s,box-shadow .2s}
+.klauto{position:absolute;z-index:4;top:2px;right:10px;width:64px;height:64px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#6dffab;-webkit-tap-highlight-color:transparent;background:conic-gradient(#6dffab calc(var(--p,0)*360deg),rgba(255,255,255,.14) 0);box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .12s,box-shadow .2s}
 .klauto:active{transform:scale(.94)}
 .klauto .kin{position:absolute;inset:4px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:radial-gradient(circle at 35% 30%,#2a3046,#12151d);border:1px solid #2a3044}
 .klauto .kai{width:26px;height:26px}
@@ -1677,7 +1706,7 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
 
 
 <div id="app">
- <div class="top"><div class="ver">v4.47</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
+ <div class="top"><div class="ver">v4.49</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
  <div id="evPill" aria-live="polite"></div>
  <div class="tabs"><button id="t1" class="on">Профиль</button><button id="t6">Улучшения</button><button id="t2">Мини игры</button><button id="t7">Номера</button><button id="t9">NFT</button></div>
  <main>
@@ -1802,7 +1831,7 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
     </div>
    </section>
  <section id="p6" class="hide">
-   <div class="tsum"><div class="ts" id="ts1"><span>Доход</span><b id="tsi">+100 ₽</b></div><div class="ts" id="ts2"><span>Интервал</span><b id="tsv">6 сек</b></div><div class="ts" id="ts3"><span>Бонус</span><b id="tsb">+0%</b></div></div>
+   <div class="tsum"><div class="ts" id="ts1"><span>Доход</span><b id="tsi">+100 ₽</b></div><div class="ts" id="ts2"><span>Интервал</span><b id="tsv">6 сек</b></div><div class="ts" id="ts3"><span>Общий бонус</span><b id="tsb">+0%</b></div></div>
    <div class="twrap" id="twrap"><canvas class="bgc" id="bgc"></canvas>
     <div class="tree" id="tree"><div class="tscale" id="tscale"><div class="tcanvas" id="tc"><svg class="tlines" id="tl" width="4200" height="4600" viewBox="0 0 4200 4600"></svg></div></div></div>
     <div class="tpanel" id="tp">
@@ -4063,7 +4092,7 @@ function ixCalc(){var B={inv:0,pod:0,luck:0,pass:0,podinc:0},act=[];
  }catch(e){return B}
  __ixB=B;__ixAct=act;return B}
 function ixB(){return __ixB||ixCalc()}
-function ixAfter(){try{plUpd();plLuckBadge()}catch(e){}setTimeout(function(){try{if(!plBusy)plRender()}catch(e){}},1200)}
+function ixAfter(){try{plUpd();plLuckBadge()}catch(e){}try{tsum()}catch(e){}setTimeout(function(){try{if(!plBusy)plRender()}catch(e){}},1200)}
 function plLuckBadge(){var el=document.getElementById('plluckv');if(!el)return;var v=plLuckBonus(),t='+'+String(Math.round(v*100)/100).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'%';
  var sub=document.getElementById('plluckm');if(sub)sub.textContent=plUltraArmed?'Ultra Roll x10 000':plLuckArmed?'Lucky Roll x100':'для редких номеров'+(window.__evLuck>1?' · ивент ×'+window.__evLuck:'');
  if(el.textContent!==t){el.textContent=t;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
@@ -4139,7 +4168,7 @@ function tbuild(){let h='';
  $('tl').innerHTML=p;_gvSig='';applyGodVis()}
 function tsum(){const set=(id,t)=>{const e=$(id);if(e.textContent!==t){e.textContent=t;const c=e.parentNode;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),600)}};
  let pc=0;owned.forEach(id=>pc+=(UP[id].pct||0));
- set('tsi','+'+fmt(income()));set('tsv',String(ivl()).replace('.',',')+' сек');set('tsb','+'+Math.round(pc*100)+'%')}
+ set('tsi','+'+fmt(income()));set('tsv',String(ivl()).replace('.',',')+' сек');set('tsb','+'+String(Math.round(pc*100+(ixB().pass||0))).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')+'%')}
 function trefresh(anim){
  UPK.forEach(id=>{const u=UP[id],st=tstate(id),e=document.querySelector('.nd[data-id="'+id+'"]'),prev=e.dataset.st;e.dataset.st=st;
   e.className='nd '+st+(u.ty==='divine'?' god':'')+(u.mega?' mega':'')+(id===selU?' sel':'')+(ghost(id)?' ghost':'');
@@ -4390,12 +4419,18 @@ var rbusy=false;
  const klw=n=>n===1?'клик':(n>=2&&n<=4?'клика':'кликов');
  /* v4.28: улучшения «Кликер I–III» добавляют рубли к каждому клику */
  function payNow(){let v=BASE_PAY;try{owned.forEach(id=>{const u=UP[id];if(u&&u.click)v+=u.click})}catch(e){}return v}
+ /* v4.32: комбо даёт множитель к клику. Между точками он растёт плавно, шагами по ×0.01; пропало комбо — пропал и бонус. Максимум ×2,5 на 100 000 */
+ const CMB=[[0,1],[100,1.1],[250,1.25],[500,1.4],[1000,1.5],[2500,1.65],[5000,1.85],[10000,1.95],[25000,2.1],[50000,2.25],[100000,2.5]];
+ function cmRaw(n){if(n<=0)return 1;if(n>=100000)return 2.5;for(let i=1;i<CMB.length;i++){if(n<=CMB[i][0]){const a=CMB[i-1],b=CMB[i];return a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0])}}return 2.5}
+ function cmMul(n){return Math.floor(cmRaw(n)*100+1e-6)/100}
+ let streak=0;
+ function payTotal(){return Math.max(1,Math.round(payNow()*cmMul(streak)))}
  const stage=$('klstage'),wrap=$('klwrap'),btn=$('klbtn'),face=$('klface'),cv=$('klfx'),g=cv.getContext('2d'),combo=$('klcombo'),msg=$('klmsg'),hint=$('klhint'),segs=[...$('klsegs').children];
  /* v4.26: темп — сколько ₽ в минуту выходит при текущей скорости кликов (по последним 5 секундам) */
  const RATE_WIN=5000,rateBox=$('klrate'),rateV=$('klrv'),rateC=$('klrc');let rec=[],recStart=0,rateT=0;
  function rate(){clearTimeout(rateT);const t=performance.now();while(rec.length&&t-rec[0]>=RATE_WIN)rec.shift();
   if(!rec.length){recStart=0;tween(0,0);rateBox.classList.remove('on');return}
-  const span=Math.max(1000,Math.min(RATE_WIN,t-recStart)),cps=rec.length*1000/span,pm=Math.round(cps*60)*payNow();
+  const span=Math.max(1000,Math.min(RATE_WIN,t-recStart)),cps=rec.length*1000/span,pm=Math.round(cps*60)*payTotal();
   tween(pm,Math.round(cps*10)/10);rateBox.classList.add('on');
   rateT=setTimeout(rate,250)}
  /* v4.27: цифры темпа плавно перетекают к новому значению за 0.2 с (ease-out) */
@@ -4406,10 +4441,10 @@ var rbusy=false;
   if(!twR)twR=requestAnimationFrame(twStep)}
  function twStep(now){const k=Math.min(1,Math.max(0,(now-twS)/TW_MS)),e=1-Math.pow(1-k,3);
   rvShow=rvFrom+(rvTo-rvFrom)*e;rcShow=rcFrom+(rcTo-rcFrom)*e;rateDraw();twR=k<1?requestAnimationFrame(twStep):0}
- let stat={n:0,s:0},hits=[],parts=[],raf=0,last=0,streak=0,comboT=0,meterT=0,noT=0,noSnd=0,saveT=0,W=0,H=0;
+ let stat={n:0,s:0},hits=[],parts=[],raf=0,last=0,comboT=0,meterT=0,noT=0,noSnd=0,saveT=0,W=0,H=0;
  try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.n>=0&&j.s>=0)stat={n:Math.floor(j.n),s:Math.floor(j.s)}}catch(e){}
  const lite=()=>{if(window.__optFx||window.__optTotal)return true;try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
- function paint(pop){const pv=payNow();$('klpay').textContent='+'+fmt(pv);btn.setAttribute('aria-label','Кликнуть и получить '+pv+' рублей');$('klcnt').textContent=stat.n.toLocaleString('ru-RU');$('klsum').textContent=fmt(stat.s);
+ function paint(pop){const pv=payTotal();$('klpay').textContent='+'+fmt(pv);btn.setAttribute('aria-label','Кликнуть и получить '+pv+' рублей');$('klcnt').textContent=stat.n.toLocaleString('ru-RU');$('klsum').textContent=fmt(stat.s);
   if(pop)['klcnt','klsum'].forEach(i=>{const e=$(i);e.classList.remove('klpop');void e.offsetWidth;e.classList.add('klpop')})}
  function prune(t){while(hits.length&&t-hits[0]>=1000)hits.shift()}
  function meter(){clearTimeout(meterT);const t=performance.now();prune(t);const n=hits.length,L=lim(),full=n>=L;
@@ -4442,9 +4477,20 @@ var rbusy=false;
   if(lite()||!btn.animate)return;
   const r=btn.getBoundingClientRect(),dx=x===null?0:Math.max(-1,Math.min(1,(x-r.left)/r.width*2-1)),dy=y===null?0:Math.max(-1,Math.min(1,(y-r.top)/r.height*2-1));
   btn.animate([{transform:'none'},{transform:'perspective(520px) rotateX('+(-dy*13)+'deg) rotateY('+(dx*13)+'deg) scale(.91)',offset:.25},{transform:'scale(1.07,1.04)',offset:.6},{transform:'scale(.985)',offset:.82},{transform:'none'}],{duration:260,easing:'ease-out'})}
+ const cmNum=document.createElement('span'),cmBon=document.createElement('b');cmBon.className='klcm off';combo.textContent='';combo.append(cmNum,cmBon);
+ const cmFmt=v=>'×'+v.toFixed(2).replace('.',',');
+ let mShow=1,mFrom=1,mTo=1,mS=0,mR=0;
+ function mDraw(){cmBon.textContent=cmFmt(mShow);cmBon.classList.toggle('off',mShow<1.005)}
+ function mStep(now){const k=Math.min(1,Math.max(0,(now-mS)/280)),e=1-Math.pow(1-k,3);mShow=mFrom+(mTo-mFrom)*e;mDraw();mR=k<1?requestAnimationFrame(mStep):0}
+ function mSet(v){if(v===mTo)return;const up=v>mTo;mFrom=mShow;mTo=v;mS=performance.now();
+  if(lite()||document.hidden){if(mR){cancelAnimationFrame(mR);mR=0}mShow=v;mDraw();return}
+  if(up&&cmBon.animate)cmBon.animate([{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});
+  if(!mR)mR=requestAnimationFrame(mStep)}
+ mDraw();
  function heat(){clearTimeout(comboT);streak++;try{window.__achClk&&__achClk('c',streak)}catch(e){}$('klcard').style.setProperty('--heat',Math.min(1,streak/30).toFixed(2));
-  if(streak>=5){combo.textContent='🔥 Серия '+streak;combo.classList.add('on')}
-  comboT=setTimeout(()=>{streak=0;combo.classList.remove('on');$('klcard').style.setProperty('--heat','0')},850)}
+  mSet(cmMul(streak));
+  if(streak>=5){cmNum.textContent='🔥 Серия '+streak.toLocaleString('ru-RU');combo.classList.add('on')}
+  comboT=setTimeout(()=>{streak=0;mSet(1);paint(false);combo.classList.remove('on');$('klcard').style.setProperty('--heat','0')},850)}
  function deny(){wrap.classList.remove('klno');void wrap.offsetWidth;wrap.classList.add('klno');clearTimeout(noT);noT=setTimeout(()=>wrap.classList.remove('klno'),330);
   const t=performance.now();if(t-noSnd>700){noSnd=t;try{SFX.deny()}catch(e){}}}
  function click(cx,cy){
@@ -4452,10 +4498,10 @@ var rbusy=false;
   if(hits.length>=lim()){deny();meter();return}
   hits.push(t);wrap.classList.remove('klno');
   if(!rec.length)recStart=t;rec.push(t);rate();
-  const pay=payNow();money+=pay;stat.n++;stat.s+=pay;try{window.__achClk&&__achClk('n',stat.n)}catch(e){}showMoney(260);paint(true);meter();
+  heat();const pay=payTotal();money+=pay;stat.n++;stat.s+=pay;try{window.__achClk&&__achClk('n',stat.n)}catch(e){}showMoney(260);paint(true);meter();
   if(!saveT)saveT=setTimeout(()=>{saveT=0;try{localStorage.setItem(KEY,JSON.stringify(stat))}catch(e){}try{save()}catch(e){}},700);
   const sr=stage.getBoundingClientRect(),br=btn.getBoundingClientRect(),x=(cx===null?br.left+br.width/2:cx)-sr.left,y=(cy===null?br.top+br.height/2:cy)-sr.top;
-  press(cx,cy);heat();floatTxt(x,y,pay);
+  press(cx,cy);floatTxt(x,y,pay);
   try{SFX.clicker(streak)}catch(e){}
   try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
   if(!lite())burst(x,y,3+Math.min(4,Math.floor(streak/8)),8,1);
@@ -4482,7 +4528,7 @@ var rbusy=false;
   if(hits.length>=lim()){meter();return false}
   hits.push(t);wrap.classList.remove('klno');
   if(!rec.length)recStart=t;rec.push(t);rate();
-  const pay=payNow();money+=pay;stat.n++;stat.s+=pay;try{window.__achClk&&__achClk('n',stat.n)}catch(e){}showMoney(260);paint(true);meter();
+  const pay=payTotal();money+=pay;stat.n++;stat.s+=pay;try{window.__achClk&&__achClk('n',stat.n)}catch(e){}showMoney(260);paint(true);meter();
   if(!saveT)saveT=setTimeout(()=>{saveT=0;try{localStorage.setItem(KEY,JSON.stringify(stat))}catch(e){}try{save()}catch(e){}},700);
   const sr=stage.getBoundingClientRect(),br=btn.getBoundingClientRect(),x=br.left+br.width/2-sr.left,y=br.top+br.height/2-sr.top;
   press(null,null);floatTxt(x,y,pay);
@@ -8847,9 +8893,9 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
   window.plReveal=function(items){try{var a=Array.isArray(items)?items:[items],fresh2=[],was=(ixB(),__ixAct.slice());a.forEach(function(it){if(add(it,true))fresh2.push(it)});if(fresh2.length){sv();dot();setTimeout(function(){toast(fresh2)},1300);var nw=__ixAct.filter(function(x){return was.indexOf(x)<0});if(nw.length)setTimeout(function(){toastTxt('\uD83C\uDF81 Бонус открыт: '+bt(IXBON[nw[0]])+(nw.length>1?' (+ещё '+(nw.length-1)+')':''))},4100)}}catch(e){}return o.apply(this,arguments)}})();
   function nf(v){return String(v).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
  function pl(n,a,b,c){var m=n%100,d=n%10;return m>10&&m<20?c:d===1?a:d>1&&d<5?b:c}
- function bt(b){var v=nf(b.v);return b.k==='inv'?'+'+v+' '+pl(b.v,'слот','слота','слотов')+' инвентаря':b.k==='pod'?'+'+v+' '+pl(b.v,'место','места','мест')+' в подиуме':b.k==='luck'?'+'+v+'% удачи для редких номеров':b.k==='pass'?'+'+v+'% к пассивному заработку':'+'+v+'% к заработку на подиуме'}
+ function bt(b){var v=nf(b.v);return b.k==='inv'?'+'+v+' '+pl(b.v,'слот','слота','слотов')+' инвентаря':b.k==='pod'?'+'+v+' '+pl(b.v,'место','места','мест')+' в подиуме':b.k==='luck'?'+'+v+'% удачи для редких номеров':b.k==='pass'?'+'+v+'% к общему бонусу':'+'+v+'% к заработку на подиуме'}
  var BI={inv:'\uD83C\uDF92',pod:'\uD83C\uDFC6',luck:'\uD83C\uDF40',pass:'\uD83D\uDCB0',podinc:'\uD83D\uDCC8'};
- function totals(){var B=ixB(),a=[];if(B.inv)a.push(BI.inv+' +'+nf(B.inv)+' '+pl(B.inv,'слот','слота','слотов'));if(B.pod)a.push(BI.pod+' +'+nf(B.pod)+' '+pl(B.pod,'место','места','мест')+' подиума');if(B.luck)a.push(BI.luck+' +'+nf(B.luck)+'% удачи');if(B.pass)a.push(BI.pass+' +'+nf(B.pass)+'% пассивный');if(B.podinc)a.push(BI.podinc+' +'+nf(B.podinc)+'% подиум');return a}
+ function totals(){var B=ixB(),a=[];if(B.inv)a.push(BI.inv+' +'+nf(B.inv)+' '+pl(B.inv,'слот','слота','слотов'));if(B.pod)a.push(BI.pod+' +'+nf(B.pod)+' '+pl(B.pod,'место','места','мест')+' подиума');if(B.luck)a.push(BI.luck+' +'+nf(B.luck)+'% удачи');if(B.pass)a.push(BI.pass+' +'+nf(B.pass)+'% общий бонус');if(B.podinc)a.push(BI.podinc+' +'+nf(B.podinc)+'% подиум');return a}
  function render(){
   ixB();var list=sorted().slice(0,N),total=list.length,got=0,seen=Object.assign({},ix.n),h='';
   PLT.forEach(function(_,T){list.forEach(function(c){if(ix.c[c.id+':'+T])got++})});
