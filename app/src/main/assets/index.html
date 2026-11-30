@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="452"><title>Upgrader v4.49</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="453"><title>Upgrader v4.49</title>
 <script>
 /* v4.49: защита от нескольких вкладок. Раньше каждая вкладка держала свои деньги в памяти и перезаписывала сохранение,
    из-за чего траты/выигрыши из другой вкладки терялись или «воскресали». Теперь сохранять может только вкладка-владелец:
@@ -2187,7 +2187,7 @@ html.opt-fx .dqpt2{display:none!important}
 (function(){var q=0;try{var o=JSON.parse(localStorage.getItem('dep_shd')||'null');if(o&&o.on)q=(o.lv===0||o.lv===2)?o.lv+1:2}catch(e){}window.__shdQ=q;
 window.__dpr=function(cap){var r=window.devicePixelRatio||1,b=Math.min(cap,r),k=window.__shdQ|0;return k?Math.max(b,[0,2.5,3,4][k]):b}})();
 </script>
-<script>window.__hv=function(fn,ms,resume){setInterval(function(){if(!document.hidden)fn()},ms);if(resume)document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(fn,300+Math.random()*700)})};</script>
+<script>window.__act=Date.now();['pointerdown','keydown','touchstart','wheel'].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},{capture:true,passive:true})});/* трафик: если игрок 3 минуты ничего не нажимал, опрашиваем сервер в 4 раза реже */window.__hv=function(fn,ms,resume){var last=0;setInterval(function(){if(document.hidden)return;var n=Date.now();if(n-window.__act>180000&&n-last<ms*4-500)return;last=n;fn()},ms);if(resume)document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(fn,300+Math.random()*700)})};</script>
 <script>
 /* ===== v2.8: звуковой движок (WebAudio). Всё синтезируется на лету — внешних файлов нет ===== */
 (function(){
@@ -5561,6 +5561,7 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
  /* все запросы к базе идут через api(): добавляет токен */
  async function api(path,o){
   var t=await tokenFetch();
+  if(o&&o.method==='PATCH')path+=(path.indexOf('?')<0?'?':'&')+'print=silent';
   return fetch(CHAT_URL+path+(path.indexOf('?')<0?'?':'&')+'auth='+encodeURIComponent(t),o||{});
  }
  async function getJ(path){var r=await api(path);if(!r.ok)throw r.status;return r.json()}
@@ -5621,7 +5622,7 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
    }
   }catch(e){}
   thumb(function(a){
-   var p={n:nick(),m:fmt(money),t:txt('tonv'),w:txt('bw'),c:txt('bc'),wn:(typeof best==='number'&&isFinite(best)&&best>0)?Math.floor(best):0,tv:Math.max(0,Number(ton)||0),a:a,ts:SV},ex=null,path='/profiles/'+key(nick())+'.json';try{ex=window.upgProfExtra()}catch(e){ex=null}
+   var p={n:nick(),m:fmt(money),t:txt('tonv'),w:txt('bw'),c:txt('bc'),wn:(typeof best==='number'&&isFinite(best)&&best>0)?Math.floor(best):0,tv:Math.max(0,Number(ton)||0),a:a,ts:SV},ex=null,path='/profiles/'+key(nick())+'.json?print=silent';try{ex=window.upgProfExtra()}catch(e){ex=null}
     /* v4.30: Rules не принимают mn < 0 и отклоняют ВСЮ запись (в профиле оставался старый плюсовой баланс). В минусе mn не шлём, остаётся строка m со знаком «-» */
     var _mv=Math.floor(Number(money)||0);if(_mv>=0)p.mn=_mv;
    /* если не удалось собрать оформление вообще, профиль не трогаем: иначе он перезапишется голой версией без оформления */
@@ -5696,7 +5697,7 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
     if(tk!==pvTok)return;
     var ok=typeof v==='number';pill(ok&&(Date.now()+skew-v)<PRES_ON,ok?v:0);
    }).catch(function(){if(tk===pvTok&&!stEl.firstChild)stEl.classList.remove('on')}).then(function(){
-    if(tk===pvTok&&g('pvpage').classList.contains('show'))presT=setTimeout(loop,8000);
+    if(tk===pvTok&&g('pvpage').classList.contains('show'))presT=setTimeout(loop,30000);
    });
   })();
  }
@@ -5783,7 +5784,7 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
  function rname(n,ts){var c=rnC[key(n)];if(c&&typeof ts==='number')for(var i=0;i<c.l.length;i++)if(c.l[i].ts>ts)return c.l[i].n;return n}
  function rnSync(data){
   var need=[];
-  Object.keys(data||{}).forEach(function(id){var m=data[id];if(!m||typeof m.n!=='string')return;var k=key(m.n.slice(0,20));if((!rnC[k]||Date.now()-rnC[k].ts>60000)&&need.indexOf(k)<0)need.push(k)});
+  Object.keys(data||{}).forEach(function(id){var m=data[id];if(!m||typeof m.n!=='string')return;var k=key(m.n.slice(0,20));if((!rnC[k]||Date.now()-rnC[k].ts>600000)&&need.indexOf(k)<0)need.push(k)});
   need.slice(0,20).forEach(function(k){
    rnC[k]=rnC[k]||{ts:0,l:[]};rnC[k].ts=Date.now();
    getJ('/rn/'+k+'.json').then(function(v){
@@ -5818,7 +5819,7 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
   function lvSync(){var need=[],me=nick();
    list.querySelectorAll('.lvslot').forEach(function(sp){var n=sp.dataset.n,k=key(n),l=(n===me)?lvOf(tonBought):(lvC[k]?lvC[k].l:1);
     if(sp.dataset.l!==String(l)){sp.dataset.l=l;sp.innerHTML=lvBadge(l,22)}
-    if(n!==me&&(!lvC[k]||Date.now()-lvC[k].ts>60000)&&need.indexOf(k)<0)need.push(k)});
+    if(n!==me&&(!lvC[k]||Date.now()-lvC[k].ts>600000)&&need.indexOf(k)<0)need.push(k)});
    need.slice(0,15).forEach(function(k){lvC[k]=lvC[k]||{l:1,ts:0};lvC[k].ts=Date.now();
     getJ('/profiles/'+k+'/p/tb.json').then(function(v){if(typeof v==='number'&&v>=0){lvC[k].l=lvOf(v);lvSync()}}).catch(function(){})});}
   list.onclick=function(e){var c=e.target.closest?e.target.closest('.cm'):null;if(c&&c.dataset.n)showProfile(c.dataset.n)};
@@ -5826,7 +5827,7 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
  /* храним только 75 последних сообщений: старые удаляем (раз в минуту, не больше 50 за раз) */
  var lastClean=0;
  function cleanOld(){
-  var n=Date.now();if(n-lastClean<60000)return;lastClean=n;
+  var n=Date.now();if(n-lastClean<300000)return;lastClean=n;
   getJ('/chat.json?shallow=true').then(function(d){
    var ids=Object.keys(d||{}).sort();if(ids.length<=75)return;
    var old=ids.slice(0,ids.length-75).filter(function(id){return /^[0-9]{13}/.test(id)&&+id.slice(0,13)<Date.now()-900000}).slice(0,50);
@@ -5839,14 +5840,14 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
  function load(full){
   if(!ready()){st.textContent=authOk()?'Сервер не настроен':'Сервер не настроен (нет API-ключа)';return}
   /* трафик: после первой загрузки тянем только новые сообщения (startAt), полный список — раз в 30 сек */
-  var inc=!full&&lastKey&&lastData&&(++pollN%10!==0);
+  var inc=!full&&lastKey&&lastData&&(++pollN%24!==0);
   getJ('/chat.json?orderBy='+encodeURIComponent('"$key"')+(inc?'&startAt='+encodeURIComponent('"'+lastKey+'"'):'&limitToLast=75'))
    .then(function(d){
     if(inc){var mg=Object.assign({},lastData,d||{}),ks=Object.keys(mg).sort();if(ks.length>75)ks.slice(0,ks.length-75).forEach(function(x){delete mg[x]});d=mg}
     render(d);st.textContent='';cleanOld()})
    .catch(function(){st.textContent='Нет связи с сервером'});
  }
- function open(){if(document.body.classList.contains('xcopen'))return;mod.classList.add('show');badge(false);load(true);pushProfile(false);clearInterval(timer);timer=setInterval(function(){load()},3000)}
+ function open(){if(document.body.classList.contains('xcopen'))return;mod.classList.add('show');badge(false);load(true);pushProfile(false);clearInterval(timer);timer=setInterval(function(){if(!document.hidden)load()},5000)}
  function close(){pvClose();mod.classList.remove('show');clearInterval(timer);timer=null}
  function send(){
   var t=inp.value.trim();
@@ -5876,7 +5877,7 @@ function pollNew(){
   if(k>seenK){if(m&&m.n===nick())seenSet(k);else badge(true)}
  }).catch(function(){});
 }
-setInterval(pollNew,8000);
+__hv(pollNew,30000,0);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pollNew()});
 setTimeout(pollNew,2500);
 g('chatX').onclick=close;btn.onclick=send;
@@ -6528,7 +6529,7 @@ g('chatX').onclick=close;btn.onclick=send;
    ids.forEach(function(id){api('/warnings/'+k+'/'+id+'.json',{method:'DELETE'}).catch(function(){})});
   }catch(e){}finally{warnPolling=false}
  }
- __hv(pollWarn,6000,1);
+ __hv(pollWarn,60000,1);
  setTimeout(pollWarn,3500);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)pollWarn()});
  var premPolling=false;
@@ -6557,11 +6558,11 @@ g('chatX').onclick=close;btn.onclick=send;
    ids.forEach(function(id){if(keep[id])return;api('/gifts/'+k+'/'+id+'.json',{method:'DELETE'}).catch(function(){})});
   }catch(e){}finally{premPolling=false}
  }
- __hv(pollPrem,5000,0);
+ __hv(pollPrem,60000,0);
  window.addEventListener('depcloud',function(){setTimeout(pollWarn,200);setTimeout(pollPrem,400);setTimeout(pollInbox,600)});
  setTimeout(pollPrem,3000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)pollPrem()});
- __hv(pollInbox,4000,1);
+ __hv(pollInbox,15000,1);
  setTimeout(pollInbox,2500);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)pollInbox()});
 })();
@@ -6734,7 +6735,7 @@ html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!importa
  'use strict';
  if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
  var meta=document.querySelector('meta[name="app-ver"]'),V=meta?+meta.content:0;if(!V)return;
- var EVERY=60000,GAP=20000,tag='',last=0,checking=false,found=0,calm=0,loop=0,lastKey=0;
+ var EVERY=300000,GAP=20000,tag='',last=0,checking=false,found=0,calm=0,loop=0,lastKey=0;
  function url(){var u=new URL(location.href);u.hash='';u.searchParams.set('_chk',Date.now());return u.href}
  function tagOf(r){var a=r.headers.get('etag')||'',b=r.headers.get('last-modified')||'';return a||b?a+'|'+b:''}
  /* читаем только начало страницы, остальное не скачиваем */
@@ -8415,7 +8416,7 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
    }
   }catch(e){}finally{inBusy=false}
  }
- __hv(pollIn,3000,1);setTimeout(pollIn,2500);
+ __hv(pollIn,8000,1);setTimeout(pollIn,2500);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)pollIn()});
 
  /* ---------- окно трейда ---------- */
@@ -10911,7 +10912,7 @@ function renderMk(){
 var mkN=0;
 async function loadMk(light){try{await syncMarket(!!light&&(++mkN%5!==0))}catch(e){if(!mk.loaded)mk.err=(e===401||e===403)?'Нет доступа к маркету. Нужны Rules для /nftp/market':'Нет связи с сервером'}renderMk()}
 async function openMk(){sfx('tap');mk.on=true;mk.tab='all';renderMk();showOv('nftMkOv');
- clearInterval(mk.tm);mk.tm=setInterval(function(){if(mk.on&&!document.hidden&&!mk.busy&&!st.upping&&!$('nftDet').classList.contains('show')&&!$('mkSheet').classList.contains('show'))loadMk(true)},12000);
+ clearInterval(mk.tm);mk.tm=setInterval(function(){if(mk.on&&!document.hidden&&!mk.busy&&!st.upping&&!$('nftDet').classList.contains('show')&&!$('mkSheet').classList.contains('show'))loadMk(true)},30000);
  await loadMk()}
 function closeMk(){mk.on=false;clearInterval(mk.tm);closeOv('nftMkOv');$('mkSheet').classList.remove('show');renderInv()}
 function mkWire(){
@@ -11049,7 +11050,7 @@ function showSold(got,tot){
 }
 setTimeout(function(){claimSales()},4000);
 window.addEventListener('depcloud',function(){setTimeout(claimSales,900)});
-setInterval(function(){if(!document.hidden)claimSales()},30000);
+__hv(claimSales,90000,0);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(claimSales,800)});
 
 /* ---------- Вход / выход со вкладки ---------- */
@@ -11060,7 +11061,7 @@ function enter(){
  COLS.forEach(function(C){msg(C,'')});
  syncAll().then(function(){renderPage();COLS.forEach(function(C){if(st.no[C.id])msg(C,'Нет доступа к /'+C.root+': добавь Rules в Firebase','bad')})}).catch(function(e){all(e===401||e===403?'Нет доступа к /nftp: добавь Rules в Firebase':'Не удалось загрузить данные с сервера')});
  clearInterval(st.tp);clearInterval(st.tb);
- st.tp=setInterval(function(){if(!st.on||document.hidden||st.buying||st.upping)return;syncCount().then(renderPage).catch(function(){})},7000);
+ st.tp=setInterval(function(){if(!st.on||document.hidden||st.buying||st.upping)return;syncCount().then(renderPage).catch(function(){})},30000);
  st.tb=setInterval(function(){if(st.on&&!document.hidden)try{renderPage()}catch(e){}},1000);
 }
 function leave(){st.on=false;clearInterval(st.tp);clearInterval(st.tb)}
@@ -11155,11 +11156,11 @@ var b9=$('t9');if(b9)b9.onclick=function(){window.tab(9)};
  /* топ-10 с кэшем (30 с): им же пользуются баннеры мест в профилях */
  var cache=null,cacheT=0,pend=null;
  function topList(force){
-  if(!force&&cache&&Date.now()-cacheT<180000)return Promise.resolve(cache);
+  if(!force&&cache&&Date.now()-cacheT<600000)return Promise.resolve(cache);
   if(pend)return pend;
   var api=S()&&S().getJ;if(!api)return Promise.reject('off');
   pend=api('/profiles.json?orderBy='+encodeURIComponent('"p/mn"')+'&limitToLast=10')
-   .catch(function(){return api('/profiles.json')})
+   
    .then(function(d){cache=rows(d);cacheT=Date.now();pend=null;return cache},function(e){pend=null;throw e});
   return pend;
  }
@@ -11466,8 +11467,8 @@ async function pushSave(force,ka){
  if(noRules||!held||SW||ROG)return false;
  var s=snap();try{if(JSON.parse(s).__o!==D.A.uid)return false}catch(e){return false}if(!force&&s===lastSnap)return true;
  var d=await enc(s);if(d.length>1900000)return false;
- var r=await raw(dbu('/saves/'+D.A.uid,await D.tokenFetch()),{method:'PUT',keepalive:!!ka&&d.length<60000,body:JSON.stringify({d:d,ts:SV,s:SID})});
- if(r&&r.ok){var j=await r.json();lastSnap=s;if(j&&j.ts)ls('dep_sts_'+D.A.uid,String(j.ts));return true}
+ var u=D.A.uid,tk=await D.tokenFetch(),r=await raw(dbu('/saves/'+u,tk)+'&print=silent',{method:'PUT',keepalive:!!ka&&d.length<60000,body:JSON.stringify({d:d,ts:SV,s:SID})});
+ if(r&&r.ok){lastSnap=s;/* читаем только время записи, а не всё сохранение */var q=await raw(dbu('/saves/'+u+'/ts',tk));if(q&&q.ok){try{var ts=await q.json();if(ts)ls('dep_sts_'+u,String(ts))}catch(e){}}return true}
  return false;
 }
 async function applySave(uid,sv,rt,names){
@@ -11481,7 +11482,7 @@ async function applySave(uid,sv,rt,names){
 /* ---------- блокировка сессии (проверяется правилами базы) ---------- */
 async function acquire(tok,uid){
  var u=dbu('/sessions/'+uid,tok);
- var r=await raw(u,{method:'PUT',body:JSON.stringify({sid:SID,ts:SV})});
+ var r=await raw(u+'&print=silent',{method:'PUT',body:JSON.stringify({sid:SID,ts:SV})});
  if(!r)return'net';if(r.ok)return'ok';
  if(r.status===401||r.status===403){
   var g=await raw(u);
@@ -11490,8 +11491,8 @@ async function acquire(tok,uid){
  }
  return'net';
 }
-function release(tok,uid,ka){raw(dbu('/sessions/'+uid,tok),{method:'PUT',keepalive:!!ka,body:JSON.stringify({sid:SID,ts:0})})}
-function attempt(tok,uid){return raw(dbu('/attempts/'+uid,tok),{method:'PUT',body:JSON.stringify(SV)})}
+function release(tok,uid,ka){raw(dbu('/sessions/'+uid,tok)+'&print=silent',{method:'PUT',keepalive:!!ka,body:JSON.stringify({sid:SID,ts:0})})}
+function attempt(tok,uid){return raw(dbu('/attempts/'+uid,tok)+'&print=silent',{method:'PUT',body:JSON.stringify(SV)})}
 /* ключ владельца: правила базы пускают к записи только того, кто знает ключ (когда включён режим чтения) */
 var keyTaken={};
 async function ensureKey(){
@@ -11503,7 +11504,7 @@ async function ensureKey(){
  return false}
 async function lease(){
  try{if(actIdx()<0||!held||ROG)return;var k=ownKey(D.A.uid);if(!k)return;
-  await raw(dbu('/ownp2/'+D.A.uid,await D.tokenFetch()),{method:'PUT',body:JSON.stringify({k:k,sid:SID,ts:SV})})}catch(e){}}
+  await raw(dbu('/ownp2/'+D.A.uid,await D.tokenFetch())+'&print=silent',{method:'PUT',body:JSON.stringify({k:k,sid:SID,ts:SV})})}catch(e){}}
 
 /* ---------- UI: кнопка ---------- */
 var top=document.querySelector('.top');
@@ -11616,7 +11617,7 @@ async function refreshStatus(){
   saveAccs();paintFlags();
  }finally{stRun=false}
 }
-function startSt(){refreshStatus();clearInterval(stT);stT=setInterval(function(){if(ov.classList.contains('show')&&!document.hidden)refreshStatus()},8000)}
+function startSt(){refreshStatus();clearInterval(stT);stT=setInterval(function(){if(ov.classList.contains('show')&&!document.hidden)refreshStatus()},30000)}
 async function refreshOthers(){
  var ai=actIdx();
  for(var i=0;i<accs.length;i++){
@@ -11894,7 +11895,7 @@ function openSettings(){
   var kb2=el('button','aclink','Я владелец — подтвердить');kb2.type='button';
   kb2.onclick=async function(){var K=ki.value.trim();if(!/^[A-Za-z0-9]{24}$/.test(K)){err.textContent='Ключ состоит из 24 символов';shake();return}
    kb2.disabled=true;err.textContent='';
-   try{var tk=await D.tokenFetch();await acquire(tk,D.A.uid);var r=await _fetch(dbu('/ownp2/'+D.A.uid,tk),{method:'PUT',body:JSON.stringify({k:K,sid:SID,ts:SV})});
+   try{var tk=await D.tokenFetch();await acquire(tk,D.A.uid);var r=await _fetch(dbu('/ownp2/'+D.A.uid,tk)+'&print=silent',{method:'PUT',body:JSON.stringify({k:K,sid:SID,ts:SV})});
     if(r&&r.ok){ownSet(D.A.uid,K);var i2=actIdx();if(i2>=0){delete accs[i2].g;saveAccs()}
      await _fetch(dbu('/access2/'+D.A.uid,tk),{method:'PUT',body:JSON.stringify({o:SID,ro:!!(ACC&&ACC.ro)})});location.reload();return}
     err.textContent='Неверный ключ (или аккаунт сейчас открыт на другом устройстве)';shake()}catch(e){err.textContent='Нет связи с сервером'}
@@ -12159,7 +12160,8 @@ window.addEventListener('pageshow',function(e){if(e.persisted){beat();pollAtt()}
   if(held)await lease();
   if(held){try{await raw(dbu('/members/'+D.A.uid+'/'+SID,await D.tokenFetch()),{method:'PUT',body:JSON.stringify(SV)})}catch(e){}}
   if(held){
-   var r=await raw(dbu('/saves/'+D.A.uid,await D.tokenFetch()));
+   var r=null,q=await raw(dbu('/saves/'+D.A.uid+'/ts',await D.tokenFetch())),qv=null;if(q&&q.ok){try{qv=await q.json()}catch(e){}}
+   if(typeof qv==='number'&&qv<=(+ls('dep_sts_'+D.A.uid)||0))lastSnap='';else r=await raw(dbu('/saves/'+D.A.uid,await D.tokenFetch()));
    if(r&&r.ok){
     var sv=await r.json(),lts=+ls('dep_sts_'+D.A.uid)||0;
     if(sv&&sv.d&&sv.ts>lts&&sv.s!==SID){try{await applySave(D.A.uid,sv);location.reload();return}catch(e){SW=false}}
@@ -12173,7 +12175,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted){beat();pollAtt()}
   if(w)setTimeout(function(){toast('👋 Вы вошли как «'+w+'»')},700);
  }catch(e){}
  try{D.cloudDone&&D.cloudDone()}catch(e){}
- splOff();if(na)showErr('Вам был создан новый аккаунт. Прогресс начинается заново.',{title:'Новый аккаунт',ok:1});setInterval(beat,TTL_HB);setInterval(function(){if(!document.hidden)pollAtt()},3000);setInterval(function(){if(!document.hidden){pollMem();refreshAccess()}},5000);if(held)setTimeout(pollMem,1200);setTimeout(memTouch,7000);
+ splOff();if(na)showErr('Вам был создан новый аккаунт. Прогресс начинается заново.',{title:'Новый аккаунт',ok:1});setInterval(beat,TTL_HB);__hv(pollAtt,30000,0);__hv(pollMem,60000,0);__hv(refreshAccess,20000,0);if(held)setTimeout(pollMem,1200);setTimeout(memTouch,7000);
 })();
 })();
 </script>
@@ -13479,7 +13481,7 @@ async function pollIn(){
 }
 function remember(id){var a=ls('btl_ids')||[];if(a.indexOf(id)<0)a.push(id);ls('btl_ids',a.slice(-20))}
 function forget(id){ls('btl_ids',(ls('btl_ids')||[]).filter(function(x){return x!==id}))}
-setInterval(pollIn,3500);setTimeout(pollIn,3000);
+__hv(pollIn,8000,0);setTimeout(pollIn,3000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pollIn()});
 
 /* ---------- окно батла ---------- */
