@@ -9609,6 +9609,9 @@ roll();
 .cr-slot .ng{width:100%;height:100%;border-radius:0}
 .cr-slot b.crn{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 4px #000}
 .cr-x{position:absolute;left:6px;top:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:15px;line-height:1;padding:0;z-index:3}
+.cr-slot[data-i="1"] .cr-x,.cr-slot[data-i="3"] .cr-x{left:auto;right:6px}
+.cr-hb{display:flex;gap:8px;align-items:center}.hbtn.cr-pct{font-size:17px;font-weight:900;line-height:1}
+#crGo{margin:0 0 12px}
 .cr-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32%;aspect-ratio:1;border-radius:24px;background:linear-gradient(135deg,#2b1c5a,#150f30);border:2px solid #8f7bff;display:grid;place-items:center;font-size:44px;font-weight:900;color:#fff;box-shadow:0 0 0 6px var(--bg,#0b0e16),0 8px 30px rgba(120,80,255,.5);z-index:2}
 .cr-mid.spin{animation:crSh .22s linear infinite}
 .cr-mid.bad{border-color:#ff5468;background:linear-gradient(135deg,#4a1220,#220812)}
@@ -10229,7 +10232,8 @@ function build(){
  d.innerHTML='<div class="hfull nft-ov" id="nftInvOv" aria-hidden="true"><div class="hfh"><div><h3>Инвентарь</h3><div class="plcount" id="nftInvC"></div></div><button class="hbtn" id="nftInvX" aria-label="Закрыть">'+X_ICO+'</button></div><div class="nft-itabs"><button type="button" id="nftTabN" class="on">NFT</button><button type="button" id="nftTabG">Подарки</button></div><div class="nft-wrap"><div class="nft-grid" id="nftGrid"></div></div></div>'+
  '<div class="hfull nft-ov det" id="nftDet" aria-hidden="true"><div class="hfh"><div><h3 id="nftDetT"></h3></div><button class="hbtn" id="nftDetM" aria-label="Меню" aria-haspopup="true" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><button class="hbtn" id="nftDetX" aria-label="Закрыть">'+X_ICO+'</button><div class="nft-pinm" id="nftPinM"><button type="button" id="nftPinI"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></svg><span><b>Закрепить</b><small></small></span></button><button type="button" id="nftBurnI" class="burn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg><span><b>Удалить NFT</b><small>Сжечь навсегда</small></span></button></div></div><div class="nft-wrap" id="nftDetB"></div>'+
  '<div class="nft-sheet" id="nftSheet"><div class="sb"><h3 id="nftShT"></h3><p id="nftShP"></p><div class="bt"><button type="button" class="no" id="nftNo">Отмена</button><button type="button" class="yes" id="nftYes">Улучшить</button></div></div></div><div class="nft-sheet" id="nftBurn"><div class="sb"><h3>Удалить NFT?</h3><p>NFT сгорит навсегда. Вернуть его нельзя. Место в лимите 100 не освободится, номер не вернётся.</p><div class="bt"><button type="button" class="no" id="nftBurnN">Отмена</button><button type="button" class="yes burn" id="nftBurnY" disabled>Удалить (3)</button></div></div></div></div>'+
- '<div class="hfull nft-ov" id="nftCrOv" aria-hidden="true"><div class="hfh"><div><h3>Крафт</h3><div class="plcount">Объедини NFT, чтобы получить лучший</div></div><button class="hbtn" id="nftCrX" aria-label="Закрыть">'+X_ICO+'</button></div><div class="cr-wrap"><div class="cr-types" id="crTypes"></div><div class="cr-board" id="crBoard"></div><div class="cr-ch" id="crCh"></div><div class="cr-bon" id="crBon"></div><p class="cr-hint">Каждый NFT добавляет +20% к шансу. Успех: номер выпадает случайно из номеров выбранных NFT (у каждого равный шанс), этот NFT получает метку Crafted, остальные пропадают. Скрафченный NFT повторно в крафт не положить, но его можно продать на маркете. В одном крафте участвуют NFT только одной коллекции. Неудача: пропадают все. Каждый NFT сгорает по очереди и заполняет зелёную шкалу в центре (максимум 100% ÷ число NFT на каждый). Если у выбранных NFT совпадают фон или узор, скрафченный может получить его: 1 шт. +6%, 2 шт. +16%, 3 шт. +30%, 4 шт. 100%.</p><div id="crRes"></div><button type="button" class="nft-up" id="crGo">Крафтить</button></div></div>'+
+ '<div class="hfull nft-ov" id="nftCrOv" aria-hidden="true"><div class="hfh"><div><h3>Крафт</h3><div class="plcount">Объедини NFT, чтобы получить лучший</div></div><div class="cr-hb"><button type="button" class="hbtn cr-pct" id="nftCrPct" aria-label="Шансы">%</button><button class="hbtn" id="nftCrX" aria-label="Закрыть">'+X_ICO+'</button></div></div><div class="cr-wrap"><div class="cr-types" id="crTypes"></div><div class="cr-board" id="crBoard"></div><button type="button" class="nft-up" id="crGo">Крафтить</button><div class="cr-ch" id="crCh"></div><div id="crRes"></div></div></div>'+
+ '<div class="hfull nft-ov" id="nftCrInfo" aria-hidden="true" style="z-index:94"><div class="hfh"><div><h3>Шансы крафта</h3><div class="plcount">Номер, фон и узор</div></div><button class="hbtn" id="nftCrInfoX" aria-label="Закрыть">'+X_ICO+'</button></div><div class="cr-wrap"><div class="cr-bon" id="crBon"></div><p class="cr-hint">Каждый NFT добавляет +20% к шансу. Успех: номер выпадает случайно из номеров выбранных NFT (у каждого равный шанс), этот NFT получает метку Crafted, остальные пропадают. Скрафченный NFT повторно в крафт не положить, но его можно продать на маркете. В одном крафте участвуют NFT только одной коллекции. Неудача: пропадают все. Каждый NFT сгорает по очереди и заполняет зелёную шкалу в центре (максимум 100% ÷ число NFT на каждый). Если у выбранных NFT совпадают фон или узор, скрафченный может получить его: 1 шт. +6%, 2 шт. +16%, 3 шт. +30%, 4 шт. 100%.</p></div></div>'+
  '<div class="hfull nft-ov" id="nftCrPick" aria-hidden="true" style="z-index:94"><div class="hfh"><div><h3>Выбери NFT</h3><div class="plcount" id="crPickC"></div></div><button class="hbtn" id="nftCrPickX" aria-label="Закрыть">'+X_ICO+'</button></div><div class="nft-wrap"><div class="nft-grid" id="crPickG"></div></div></div>'+
  '<div class="nft-toast" id="nftToast"></div>'+MK_HTML;
  while(d.firstChild)document.body.appendChild(d.firstChild);
@@ -10242,7 +10246,7 @@ function build(){
   if(!r.ok){var t=r.err==='max'?'Максимум '+P.max+' закреплённых NFT. Сначала открепи другой':r.err==='blk'?'В блоке профиля уже 20 NFT. Убери один через «+»':'Закрепить можно только улучшенный NFT',b=$('nftPinI');b.classList.add('err');b.querySelector('small').textContent=t;toast(t);sfx('deny');if(navigator.vibrate)navigator.vibrate(60);return}
   sfx('tap');pinMenu(false);toast(r.pinned?'NFT закреплён':'NFT откреплён');renderInv();renderPage()};
  $('nftDet').addEventListener('click',function(e){if(!e.target.closest('#nftPinM,#nftDetM'))pinMenu(false)});
- $('nftCrBtn').onclick=openCr;$('nftCrX').onclick=function(){if(!cr.busy)closeOv('nftCrOv')};$('nftCrPickX').onclick=function(){closeOv('nftCrPick')};$('crGo').onclick=doCraft;
+ $('nftCrBtn').onclick=openCr;$('nftCrX').onclick=function(){if(!cr.busy){closeOv('nftCrInfo');closeOv('nftCrOv')}};$('nftCrPct').onclick=function(){sfx('tap');showOv('nftCrInfo')};$('nftCrInfoX').onclick=function(){closeOv('nftCrInfo')};$('nftCrPickX').onclick=function(){closeOv('nftCrPick')};$('crGo').onclick=doCraft;
  $('crBoard').onclick=onCrBoard;$('crTypes').onclick=function(e){var b=e.target.closest('[data-t]');if(!b||cr.busy)return;if(cr.type===b.dataset.t)return;cr.type=b.dataset.t;cr.sel=[0,0,0,0];$('crRes').innerHTML='';sfx('tap');renderCr()};$('crPickG').onclick=onCrPick;
  $('nftTabN').onclick=function(){if(invTab!=='n'){sfx('tap');invTab='n';renderInv()}};
  $('nftTabG').onclick=function(){if(invTab!=='g'){sfx('tap');invTab='g';renderInv()}};
@@ -10422,7 +10426,7 @@ function renderCr(keep){
  var mid=$('crMid');
  var keepM=(keep&&$('crMid'))?$('crMid'):null;$('crBoard').className='cr-board'+(cr.intro?' intro':'');$('crBoard').innerHTML=h+(keepM?'':'<div class="cr-mid" id="crMid"><span class="crfw"><i class="crfill" id="crFill"></i></span><span class="crq" id="crQ">?</span></div>');if(keepM)$('crBoard').appendChild(keepM);
  if(cr.intro){cr.intro=false}cr.popI=-1;
- $('crBon').innerHTML=crBonHtml();
+ $('crBon').innerHTML=crBonHtml()||'<p class="cr-hint">Добавь NFT в крафт, и здесь появятся шансы номера, фона и узора</p>';
  $('crCh').innerHTML='Шанс успеха: <i>'+crChance()+'%</i> · NFT: '+crCount()+' / 4';
  var g=$('crGo');g.disabled=cr.busy||crCount()<1;g.textContent=cr.busy?'Крафтим…':(crCount()<1?'Добавь минимум 1 NFT':'Крафтить');
 }
@@ -10440,7 +10444,7 @@ function onCrPick(e){var b=e.target.closest('[data-s]');if(!b||cr.pos<0)return;v
 /* скрафченный NFT может получить фон/узор от выбранных (хранится в /nftp/crafted/{номер}) */
 function crOv(o){var c=o&&o.n&&st.cr[gk(o)];if(c&&typeof c==='object'){if(c.b!=null&&BD[c.b|0])o.b=c.b|0;if(c.p!=null&&PT[c.p|0])o.p=c.p|0;if(c.m!=null&&c.m>=CRM0&&colOf(o.s).md[c.m|0])o.m=c.m|0;if(c.q>=1&&c.q<=4)o.q=c.q|0}return o}
 function isCr(it){return !!(it&&it.n&&(it.cr||it.m>=CRM0))}
-function upLine(it){if(!it||!it.n)return '';var r=st.up&&st.up[gk(it)],pr=r&&+r.pr>0?+r.pr:upPricePast(colOf(it.s),r&&typeof r.t==='number'?r.t:0);return '<p class="nft-upd">'+(pr>0?'Улучшен за '+priceTxt(pr)+' TON':'Улучшен за бесплатно')+'</p>'}
+function upLine(it){if(!it||!it.n||isCr(it))return '';var r=st.up&&st.up[gk(it)],pr=r&&+r.pr>0?+r.pr:upPricePast(colOf(it.s),r&&typeof r.t==='number'?r.t:0);return '<p class="nft-upd">'+(pr>0?'Улучшен за '+priceTxt(pr)+' TON':'Улучшен за бесплатно')+'</p>'}
 function subHtml(it){return !it.n?'Лимитированный подарок':isCr(it)?'<span class="nft-crd" style="margin-left:0">Crafted</span>':esc(mdOf(it).n)}
 var REELN=[];
 var CRT={1:6,2:16,3:30,4:100};
@@ -10483,6 +10487,7 @@ async function craftReveal(orig,fin,nums){
   REELN=(nums&&nums.length?nums:[fin.n]).slice().sort(function(a,b){return a-b});
   $('nftDetT').textContent=C.n;var h2=document.querySelector('#nftDetB .nft-dt h2');if(h2)h2.innerHTML=C.n+' <em>#?</em>';
   var sp=document.querySelector('#nftDetB .nft-dt p');if(sp)sp.innerHTML='<span class="nft-crd" style="margin-left:0">Crafted</span>';
+   [].forEach.call(document.querySelectorAll('#nftDetB .nft-upd'),function(x){x.remove()});
   /* нейтральный вид до прокрутки: не показываем модель, фон и узор победившего NFT (иначе видно, какой номер выпал) */
   stage.style.setProperty('--c1',DEF.c1);stage.style.setProperty('--c2',DEF.c2);
   [].forEach.call(stage.querySelectorAll('.np'),function(x){x.remove()});
