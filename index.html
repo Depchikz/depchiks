@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="462"><title>Upgrader v4.49</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="466"><title>Upgrader v4.49</title>
 <script>
 /* v4.49: защита от нескольких вкладок. Раньше каждая вкладка держала свои деньги в памяти и перезаписывала сохранение,
    из-за чего траты/выигрыши из другой вкладки терялись или «воскресали». Теперь сохранять может только вкладка-владелец:
@@ -1706,7 +1706,7 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
 
 
 <div id="app">
- <div class="top"><div class="ver">v4.62</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="tgbtn" aria-label="Telegram" data-ro-ok></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
+ <div class="top"><div class="ver">v4.66</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="tgbtn" aria-label="Telegram" data-ro-ok></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
  <div id="evPill" aria-live="polite"></div>
  <style id="dtg-css">
 .top #tgbtn{display:none!important}
@@ -5677,7 +5677,7 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
       Запись раз в 10 сек (ещё правило), поэтому повтор делаем не раньше чем через 10.5 сек */
    var over=function(o){return(Array.isArray(o.fx)&&o.fx.some(function(v){return v>16}))||o.f5>16||o.f6>16},
     clamp=function(o){var c=Object.assign({},o);if(Array.isArray(c.fx))c.fx=c.fx.map(function(v){return v>16?0:v});if(c.f5>16)c.f5=0;if(c.f6>16)c.f6=0;return c},
-    badAt=0;try{badAt=+localStorage.getItem('upg_fx17bad')||0}catch(e){}
+    badAt=0;try{badAt=+localStorage.getItem('upg_fx17bad2')||0}catch(e){}
    var useClamp=over(ex)&&badAt&&Date.now()-badAt<3600000;
     var isT=function(x){return +(x&&x.s!==undefined?x.s:x)>100},
      hasT=function(o){return(!!o.nf&&isT(o.nf))||(Array.isArray(o.ni)&&o.ni.some(isT))||(Array.isArray(o.pn)&&o.pn.some(isT))},
@@ -5692,7 +5692,7 @@ body.xcopen #chatFab{opacity:.35;filter:grayscale(1) brightness(.6);pointer-even
      if(r.ok)return;
      var fxTry=over(ex)&&!useClamp;
      return (fxTry?later(clamp(ex)):(hasT(ex)?later(first):Promise.resolve(r))).then(function(r2){
-      if(r2.ok){if(fxTry){try{localStorage.setItem('upg_fx17bad',String(Date.now()))}catch(e){}note('Сервер пока не принимает стиль «Ангел» в профиле: обновите правила базы. Другие видят обычный стиль')}return}
+      if(r2.ok){if(fxTry){try{localStorage.setItem('upg_fx17bad2',String(Date.now()))}catch(e){}note('Сервер пока не принимает стиль «Ангел» в профиле: обновите правила базы. Другие видят обычный стиль')}return}
       if(!hasT(ex))return;
       var b0=over(ex)?clamp(ex):ex,dropT=function(){return later(noT(b0)).then(function(r4){if(r4.ok)note('Сервер пока не принимает '+(hasS(ex)?'Teddy Bear и Snoop Dog':'Teddy Bear')+' в профиле: обнови Rules профиля. Другие игроки его там не увидят')})};
       if(!hasS(ex))return dropT();
@@ -11985,7 +11985,7 @@ function openSettings(){
  var err=el('div','acerr');dlgB.appendChild(err);
  var ak=ownKey(D.A.uid);
  if(!guest&&ak){var kcp=el('button','aclink','🔑 Скопировать ключ владельца');kcp.type='button';
-  kcp.onclick=function(){try{navigator.clipboard.writeText(ak);toast('Ключ скопирован. Храни его в тайне')}catch(e){toast('Не удалось скопировать',true)}};
+  kcp.onclick=function(){var okc=function(){toast('Ключ скопирован. Храни его в тайне')},badc=function(){toast('Не удалось скопировать',true)};try{navigator.clipboard.writeText(ak).then(okc,badc)}catch(e){badc()}};
   kcp.style.cssText='display:block;margin:0 auto 6px';var kh=el('small','','Ключ нужен, чтобы подтвердить владельца на новом устройстве. Никому его не показывай.');kh.style.cssText='display:block;margin-bottom:12px;opacity:.7;text-align:center';
   dlgB.appendChild(kcp);dlgB.appendChild(kh)}
  if(guest){var ki=el('input');ki.type='text';ki.maxLength=24;ki.placeholder='Ключ владельца';ki.autocomplete='off';ki.style.cssText='width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:#12151d;color:var(--tx);margin:8px 0';
@@ -14160,9 +14160,11 @@ var live=null,at=0,busyF=null,err='';
 /* ---- приглашение засчитывается, когда у приглашённого есть 2 часа в игре ----
    Если они уже есть в момент перехода по ссылке — засчитываем сразу, иначе когда наиграет.
    Время на сервере копит каждый игрок, только до 2 часов (запись раз в 5 минут), правила не дают накрутить быстрее реального.
-   До UNTIL переносим и часы, наигранные раньше (счётчик из настроек); то же число стоит в Rules (ptime).
+   Защита от накрутки: часы копятся в узле ptime2 (t0 — время создания записи, ставит сервер). Правила базы не дают поднять s быстрее реального времени
+   с t0, чаще раза в 4 минуты и выше 2 часов; ok в refs тоже ставится только при s>=2ч (см. firebase-rules-ptime.json).
+   Часы, наигранные раньше, больше не переносим: счётчик в браузере можно подделать.
    Приглашения, сделанные до FROM, засчитаны как раньше. */
-var NEED=7200,STEP=300,FROM=Date.UTC(2026,11,1,21),UNTIL=Date.UTC(2026,11,31,21),HK='upg_ptime_v1';
+var NEED=7200,STEP=300,FROM=Date.UTC(2026,11,1,21),HK='upg_ptime_v2';
 var hs=null,hOk=false,hBusy=false,hNext=0,hFails=0,hLast=Date.now(),hSaved=0;
 function counted(e){return !!e&&(e.ok===true||(typeof e.t==='number'&&e.t<FROM))}
 function hLoad(){var s=null;try{s=JSON.parse(localStorage.getItem(HK)||'null')}catch(e){}
@@ -14171,12 +14173,12 @@ function hStore(){if(!hs||hs.u!==uid())return;try{localStorage.setItem(HK,JSON.s
 async function put(p,v){var r=await D().api(p+'.json',{method:'PUT',body:JSON.stringify(v)});if(!r.ok)throw r.status}
 function hWait(sec){hNext=Date.now()+sec*1000}
 function playedSec(){try{return Math.floor((window.__playMs?window.__playMs():0)/1000)||0}catch(e){return 0}}
-/* сверяет время на сервере (и переносит наигранное раньше); возвращает секунды на сервере */
+/* сверяет время на сервере; возвращает секунды на сервере */
+async function hMake(me){await put('/ptime2/'+me,{s:0,t0:D().SV,ts:D().SV})}
 async function hSync(me){
- var c=await get('/ptime/'+me),have=c?+c.s||0:-1,old=Date.now()<UNTIL?Math.min(NEED,playedSec()):0,moved=false;
- if(old>0&&old>have){try{await put('/ptime/'+me,{s:old,ts:D().SV});have=old;moved=true}catch(e){if(e!==401&&e!==403)throw e}}
- if(have<0){await put('/ptime/'+me,{s:0,ts:D().SV});have=0;moved=true}
- if(hs&&hs.u===me){hs.s=have;if(moved){hs.p=0;hWait(STEP+3)}hStore()}
+ var c=await get('/ptime2/'+me),have=c?+c.s||0:-1,made=false;
+ if(have<0){await hMake(me);have=0;made=true}
+ if(hs&&hs.u===me){hs.s=have;if(made){hs.p=0;hWait(STEP+3)}hStore()}
  return have;
 }
 /* один раз за запуск, пока нет 2 часов */
@@ -14189,10 +14191,10 @@ async function hStart(me){
  hOk=true;
 }
 async function hSend(me){
- var c=await get('/ptime/'+me);
- if(!c){await put('/ptime/'+me,{s:0,ts:D().SV});hs.s=0;hWait(STEP+3);return}
+ var c=await get('/ptime2/'+me);
+ if(!c){await hMake(me);hs.s=0;hs.p=0;hWait(STEP+3);return}
  var have=+c.s||0,add=Math.max(0,Math.min(Math.floor(hs.p),STEP,NEED-have));
- if(add){await put('/ptime/'+me,{s:have+add,ts:D().SV});have+=add;hs.p=Math.max(0,hs.p-add)}
+ if(add){var r=await D().api('/ptime2/'+me+'.json',{method:'PATCH',body:JSON.stringify({s:have+add,ts:D().SV})});if(!r.ok)throw r.status;have+=add;hs.p=Math.max(0,hs.p-add)}
  if(me!==uid()||!hs)return;
  hs.s=have;hStore();
  if(have<NEED)hWait(Math.min(STEP,NEED-have)+3);else hNext=0;
@@ -14250,9 +14252,9 @@ function waitText(){
  if(!live||live.u!==uid()||!live.wait.length)return'';
  var out=[],others=[];
  live.wait.forEach(function(w){
-  if(hs&&hs.u===uid()&&w.id===hs.inv){var m=Math.max(1,Math.ceil((NEED-hs.s-hs.p)/60));out.push('⏳ Приглашение от @'+w.n+' засчитается, когда вы проведёте в игре 2h. Осталось '+m+' мин.')}
+  if(hs&&hs.u===uid()&&w.id===hs.inv){var m=Math.max(1,Math.ceil((NEED-hs.s-hs.p)/60));out.push('⏳ Приглашение от @'+w.n+' засчитается, когда вы проведёте в игре 2 часа. Осталось '+m+' мин.')}
   else others.push('@'+w.n)});
- if(others.length)out.push('⏳ Ждём, пока наиграют 2h: '+others.slice(0,12).join(', ')+(others.length>12?' и ещё '+(others.length-12):''));
+ if(others.length)out.push('⏳ Ждём, пока наиграют 2 часа: '+others.slice(0,12).join(', ')+(others.length>12?' и ещё '+(others.length-12):''));
  return out.join('\n');
 }
 function badge(){var e=$('rfCnt');if(e)e.textContent='Приглашено '+shown()+'/'+MAX}
@@ -14302,7 +14304,7 @@ async function consume(){
   b['refs/'+me+'/'+inv]={n:invN,t:d.SV};
   if(full)b['refs/'+inv+'/'+me].ok=b['refs/'+me+'/'+inv].ok=true;
   var w=await d.api('/.json',{method:'PATCH',body:JSON.stringify(b)});
-  if(w.ok){dropPending();var st=hLoad();st.done=full?1:0;st.inv=inv;if(full)st.s=NEED;try{localStorage.setItem(HK,JSON.stringify(st))}catch(e){}hs=null;myInv={u:me,id:inv};if(busyF)await busyF;at=0;await refresh(0);toast(full?'🤝 Приглашение засчитано! +1 вам и @'+invN:'🤝 Приглашение принято! Засчитается вам и @'+invN+', когда вы наиграете 2h')}
+  if(w.ok){dropPending();var st=hLoad();st.done=full?1:0;st.inv=inv;if(full)st.s=NEED;try{localStorage.setItem(HK,JSON.stringify(st))}catch(e){}hs=null;myInv={u:me,id:inv};if(busyF)await busyF;at=0;await refresh(0);toast(full?'🤝 Приглашение засчитано! +1 вам и @'+invN:'🤝 Приглашение принято! Засчитается вам и @'+invN+', когда вы наиграете 2 часа')}
   else if((w.status===401||w.status===403)&&++tries>=3){dropPending();toast('Ссылка не засчиталась: она устарела или уже использована')}
  }catch(e){}finally{using=false}
 }
