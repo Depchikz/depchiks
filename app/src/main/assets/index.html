@@ -12334,33 +12334,37 @@ async function retryCloud(){if(cloudOk||!held||SW||ROG)return;try{var tk=await D
 .mnt:active .mnic.cu{filter:brightness(1.12)}
 </style>
 <style id="rfCss">
-.rfb{grid-column:1/-1;justify-self:stretch;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;height:208px;padding:20px 18px;border:0;border-radius:28px;cursor:pointer;text-align:left;color:#fff;font-family:inherit;background:linear-gradient(125deg,#8a5bff,#d046d8,#ff6a8f,#8a5bff);background-size:300% 300%;box-shadow:0 16px 30px -12px rgba(208,70,216,.85),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -7px 14px rgba(0,0,0,.2);animation:rfFlow 7s ease-in-out infinite;transition:transform .18s cubic-bezier(.2,1.6,.4,1),filter .18s;-webkit-tap-highlight-color:transparent}
+.rfb{grid-column:1/-1;justify-self:stretch;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;height:208px;padding:20px 18px;border:0;border-radius:28px;cursor:pointer;text-align:left;color:#fff;font-family:inherit;background:linear-gradient(125deg,#8a5bff,#d046d8,#ff6a8f,#8a5bff);background-size:300% 300%;box-shadow:0 16px 30px -12px rgba(208,70,216,.85),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -7px 14px rgba(0,0,0,.2);animation:rfbDrift 10s ease-in-out infinite;transition:transform .2s cubic-bezier(.2,1.4,.4,1),filter .2s;-webkit-tap-highlight-color:transparent}
 .rfb::before{content:"";position:absolute;z-index:0;left:8px;right:8px;top:5px;height:42%;border-radius:23px 23px 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.04));pointer-events:none}
-.rfb::after{content:"";position:absolute;z-index:2;top:-30%;bottom:-30%;left:-45%;width:26%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:rfShine 3.4s ease-in-out infinite;pointer-events:none}
-.rfb:active{transform:scale(.96);filter:brightness(1.12)}
+.rfb::after{content:"";position:absolute;z-index:2;top:-30%;bottom:-30%;left:0;width:22%;transform:translateX(-220%) skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);animation:rfbShine 5s cubic-bezier(.4,0,.2,1) 1s infinite;pointer-events:none}
+.rfb:active{transform:scale(.97);filter:brightness(1.08)}
 .rfb:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .rftx{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-shadow:0 2px 6px rgba(50,0,70,.45)}
 .rftx b{font-size:clamp(21px,6.6vw,28px);font-weight:900;line-height:1.1}
 .rftx span{font-size:13px;font-weight:700;line-height:1.35;opacity:.95}
-.rftx em{font-style:normal;font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;padding:6px 13px;border-radius:20px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);animation:rfBadge 2s ease-in-out infinite}
+.rftx em{font-style:normal;font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;padding:6px 13px;border-radius:20px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .rfart{position:relative;z-index:1;flex:none;width:34%;max-width:130px;aspect-ratio:1;display:grid;place-items:center}
-.rfart::before,.rfart::after{content:"";position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:rfRing 2.6s ease-out infinite}
-.rfart::after{animation-delay:1.3s}
-.rfart svg{position:relative;width:82%;height:82%;filter:drop-shadow(0 7px 8px rgba(50,0,70,.4));animation:rfFloat 2.8s ease-in-out infinite}
-.rfs{position:absolute;z-index:1;width:var(--s);height:var(--s);left:var(--x);top:var(--y);background:#fff;pointer-events:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:rfTwinkle 2.2s ease-in-out var(--d) infinite;opacity:0}
-.rfrip{position:absolute;z-index:3;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;animation:rfRip .7s ease-out forwards}
-.mngrid.an .rfb{animation:rfIn .7s cubic-bezier(.2,1.35,.4,1) both,rfFlow 7s ease-in-out infinite}
-.rfb.out{animation:rfPop .5s cubic-bezier(.3,1.5,.5,1),rfFlow 7s ease-in-out infinite}
-@keyframes rfIn{0%{opacity:0;transform:translateY(34px) scale(.8) rotateX(-35deg)}100%{opacity:1;transform:none}}
-@keyframes rfPop{35%{transform:scale(1.035)}70%{transform:scale(.985)}}
-@keyframes rfFlow{50%{background-position:100% 100%}}
-@keyframes rfShine{0%{left:-45%}55%,100%{left:135%}}
-@keyframes rfFloat{50%{transform:translateY(-8px) rotate(4deg)}}
-@keyframes rfRing{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-@keyframes rfTwinkle{50%{opacity:.95;transform:scale(1.15) rotate(45deg)}}
-@keyframes rfBadge{50%{transform:scale(1.07)}}
-@keyframes rfRip{to{transform:scale(18);opacity:0}}
-@media (prefers-reduced-motion:reduce){.rfb,.rfb *,.rfb::after{animation:none!important}.rfrip{display:none}}
+.rfart::before{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,0) 66%);animation:rfbGlow 3.6s ease-in-out infinite}
+.rfart::after{content:none}
+.rfart svg{position:relative;width:82%;height:82%;filter:drop-shadow(0 7px 8px rgba(50,0,70,.4));animation:rfbFloat 3.6s ease-in-out infinite}
+.rfs{position:absolute;z-index:1;width:var(--s);height:var(--s);left:var(--x);top:var(--y);background:#fff;pointer-events:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:rfbTwinkle 3.2s ease-in-out var(--d) infinite;opacity:0}
+.rfs:nth-child(n+5){display:none}
+.rfrip{position:absolute;z-index:3;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(255,255,255,.4);pointer-events:none;animation:rfbRip .6s ease-out forwards}
+.mngrid.an .rfb{animation:rfbIn .6s cubic-bezier(.22,1,.36,1) both,rfbDrift 10s ease-in-out infinite}
+.mngrid.an .rftx{animation:rfbRise .55s .12s cubic-bezier(.22,1,.36,1) both}
+.mngrid.an .rfart{animation:rfbArt .6s .2s cubic-bezier(.3,1.35,.5,1) both}
+.rfb.out{animation:rfbPress .42s cubic-bezier(.3,1.4,.5,1),rfbDrift 10s ease-in-out infinite}
+@keyframes rfbIn{0%{opacity:0;transform:translateY(26px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes rfbRise{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes rfbArt{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+@keyframes rfbPress{35%{transform:scale(1.03)}100%{transform:none}}
+@keyframes rfbDrift{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
+@keyframes rfbShine{0%{transform:translateX(-220%) skewX(-20deg)}35%,100%{transform:translateX(560%) skewX(-20deg)}}
+@keyframes rfbFloat{50%{transform:translateY(-5px)}}
+@keyframes rfbGlow{0%,100%{transform:scale(.88);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+@keyframes rfbTwinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+@keyframes rfbRip{to{transform:scale(14);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rfb,.rfb *,.rfb::after,.rfart::before{animation:none!important}.rfrip{display:none}}
 </style>
 <script id="mnJs">
 (function(){
@@ -12450,7 +12454,7 @@ async function retryCloud(){if(cloudOk||!held||SW||ROG)return;try{var tk=await D
   RF.classList.remove('out');void RF.offsetWidth;RF.classList.add('out');
   setTimeout(function(){if(window.__ref)window.__ref.open()},220);
  };
- RF.addEventListener('animationend',function(e){if(e.animationName==='rfPop')RF.classList.remove('out')});
+ RF.addEventListener('animationend',function(e){if(e.target===RF&&e.animationName==='rfbPress')RF.classList.remove('out')});
  function build(){
  var g=document.getElementById('mngrid');g.innerHTML='';var ix=0;
   list().forEach(function(b){
@@ -14059,8 +14063,8 @@ html.opt-total:not(.opt-lv0) .pfx[data-fx="17"]::after,html.opt-prof :is(#p1,#pr
   <p class="rfhint" id="rfState"></p>
  </div>
 </div>
-<div id="rfPop" role="dialog" aria-modal="true" aria-label="Оформление блоков"><div class="rfpop-b">
- <div class="rfhd"><h3>Оформление блоков</h3><button type="button" class="rfx" id="rfPopX" aria-label="Закрыть">×</button></div>
+<div id="rfPop" role="dialog" aria-modal="true" aria-label="Оформление"><div class="rfpop-b">
+ <div class="rfhd"><h3>Оформление</h3><button type="button" class="rfx" id="rfPopX" aria-label="Закрыть">×</button></div>
  <div class="rfcard" id="rfPopBody"></div>
 </div></div></div>
 <div id="rfToast" role="status"></div>
@@ -14072,7 +14076,7 @@ var R=[
  {n:1,k:'t',i:'t1',v:200,s:'+200',u:'билетиков',t:'+200 билетиков'},
  {n:2,k:'u',i:'u1',v:3,s:'×3',u:'Ultra Roll',t:'×3 Ultra Roll в инвентарь'},
  {n:3,k:'t',i:'t2',v:500,s:'+500',u:'билетиков',t:'+500 билетиков'},
- {n:5,k:'a',i:'a',s:'Оформление',u:'блоков',t:'Оформление блоков'},
+ {n:5,k:'a',i:'a',s:'Оформление',u:'',t:'Оформление'},
  {n:8,k:'t',i:'t3',v:1200,s:'+1 200',u:'билетиков',t:'+1 200 билетиков'},
  {n:10,k:'u',i:'u2',v:20,s:'×20',u:'Ultra Roll',t:'×20 Ultra Roll в инвентарь'},
  {n:12,k:'t',i:'t4',v:2000,s:'+2 000',u:'билетиков',t:'+2 000 билетиков'}
