@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="470"><title>Upgrader v4.50</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="471"><title>Upgrader v4.50</title>
 <script>
 /* v4.49: защита от нескольких вкладок. Раньше каждая вкладка держала свои деньги в памяти и перезаписывала сохранение,
    из-за чего траты/выигрыши из другой вкладки терялись или «воскресали». Теперь сохранять может только вкладка-владелец:
@@ -1706,7 +1706,7 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
 
 
 <div id="app">
- <div class="top"><div class="ver">v4.69</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="tgbtn" aria-label="Telegram" data-ro-ok></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
+ <div class="top"><div class="ver">v4.70</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="tgbtn" aria-label="Telegram" data-ro-ok></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
  <div id="evPill" aria-live="polite"></div>
  <style id="dtg-css">
 .top #tgbtn{display:none!important}
@@ -14465,39 +14465,90 @@ var boots=0,first=false;
 })();
 </script>
 <script>
-/* ===== AdminConsole: local admin menu (opens with DevTools / F12 / ` / adminConsole()) ===== */
+/* ===== AdminConsole v2: много разделов, кнопок и настроек. Открытие: карточка «Консоль игры» в админ-панели (Настройки → Коды), F12 / ` / adminConsole() ===== */
 (function(){
 'use strict';
-/* true = только аккаунты из /admins (проверка сервером через __admCheck). Поставь false, чтобы консоль работала у всех (например при локальном тесте). */
+/* true = только аккаунты из /admins (проверка сервером через __admCheck). false = у всех (для локального теста). */
 var firstAnim=true,REQUIRE_ADMIN=true, LS='adm_console_v1', MAXLOG=300;
-var ov=window.__admOv||(window.__admOv={}), log=[], isAdm=!REQUIRE_ADMIN, restored=false, shown=false, host=null, root=null, cur='clicker', base={};
+var ov=window.__admOv||(window.__admOv={}), log=[], isAdm=!REQUIRE_ADMIN, restored=false, shown=false, host=null, root=null, cur='clicker', base={}, fab=null;
 
 function persist(){try{localStorage.setItem(LS,JSON.stringify({ov:ov,log:log}))}catch(e){}}
 function restore(){if(restored)return;restored=true;try{var s=JSON.parse(localStorage.getItem(LS)||'null');if(s){if(s.ov)Object.keys(s.ov).forEach(function(k){if(typeof s.ov[k]==='number')ov[k]=s.ov[k]});if(Array.isArray(s.log))log=s.log.slice(-MAXLOG)}}catch(e){}refreshGame()}
 
 /* ---- хуки в игру ---- */
-var o_income=window.income,o_ivl=window.ivl,o_pod=window.plPodInc;
-if(typeof o_income==='function')window.income=function(){return ov.incomePerTick!=null?ov.incomePerTick:o_income.apply(this,arguments)};
-if(typeof o_ivl==='function')window.ivl=function(){return ov.tickSeconds!=null?ov.tickSeconds:o_ivl.apply(this,arguments)};
-if(typeof o_pod==='function')window.plPodInc=function(){return ov.podiumIncome!=null?ov.podiumIncome:o_pod.apply(this,arguments)};
-function refreshGame(){try{window.klShow&&window.klShow()}catch(e){}try{showMoney(600)}catch(e){}}
+function has(k){return ov[k]!=null}
+function dv(k,d){return ov[k]!=null?ov[k]:d}
+function hook(name,fn){var o=window[name];if(typeof o!=='function')return;window[name]=function(){var a=arguments,self=this;return fn(function(){return o.apply(self,a)},a)}}
+hook('income',function(o){var v=has('incomePerTick')?ov.incomePerTick:o();if(has('incomeMult'))v*=ov.incomeMult;if(has('incomeAdd'))v+=ov.incomeAdd;return Math.max(0,Math.round(v))});
+hook('ivl',function(o){return has('tickSeconds')?ov.tickSeconds:o()});
+hook('plPodInc',function(o){var v=has('podiumIncome')?ov.podiumIncome:o();if(has('podiumMult'))v*=ov.podiumMult;return Math.max(0,Math.round(v))});
+hook('plCost',function(o){var v=o();if(has('rollCost'))v=Math.max(1,Math.round(ov.rollCost*(typeof plQty==='number'?plQty:1)));if(has('rollCostMult'))v=Math.max(1,Math.round(v*ov.rollCostMult));return v});
+hook('plLuckBonus',function(o){return has('luckBonus')?ov.luckBonus:o()});
+hook('plSpeedBonus',function(o){return has('rollSpeedBonus')?ov.rollSpeedBonus:o()});
+hook('plMaxQty',function(o){return has('maxRollQty')?ov.maxRollQty:o()});
+hook('SF',function(o){return has('animSpeed')?ov.animSpeed:o()});
+hook('evGameBonus',function(o,a){var r=o();if(has('winBonusPct')){try{var b=Math.floor((Number(a[0])||0)*ov.winBonusPct/100);if(b>0){money+=b;try{pfloat(b)}catch(e){}r=(r||0)+b}}catch(e){}}return r});
+hook('premBonus',function(o,a){if(!has('premiumBonusPct'))return o();try{if(!fxHasPrem())return 0;var b=Math.floor((Number(a[0])||0)*ov.premiumBonusPct/100);if(!(b>0))return 0;money+=b;premBonusFx(b);return b}catch(e){return 0}});
+hook('xcPrice',function(o){if(has('tonPrice'))return Math.max(1,Math.round(ov.tonPrice));var v=o();return has('tonPriceMult')?Math.max(1,Math.round(v*ov.tonPriceMult)):v});
+hook('plPickTier',function(o){var any=false;for(var i=0;i<8;i++)if(has('tierMul'+i))any=true;if(!any)return o();
+  var luck=plLuckBonus()/100,lm=plLuckNow?100:1,um=plUltraNow,
+  w=PLT.map(function(x,i){return x.p*(i>=2?(1+luck)*(window.__evLuck||1)*(um?1e4*Math.pow(10,Math.min(i,6)-2):lm):1)*dv('tierMul'+i,1)}),
+  sum=w.reduce(function(a,b){return a+b},0);if(!(sum>0))return o();
+  var r=Math.random()*sum,i=0;for(;i<w.length-1&&r>=w[i];i++)r-=w[i];return i});
+/* значения ивента: подменяем свойства window.__ev* через геттер, игра продолжает их перезаписывать */
+['Luck','Speed','Price','Game','Pass'].forEach(function(n){var p='__ev'+n,k='ev'+n,store=window[p];try{Object.defineProperty(window,p,{configurable:true,enumerable:true,get:function(){return has(k)?ov[k]:store},set:function(v){store=v}})}catch(e){}});
+function refreshGame(){try{window.klShow&&window.klShow()}catch(e){}try{showMoney(600)}catch(e){}try{plQtyUi()}catch(e){}try{plUpd()}catch(e){}try{plLuckBadge()}catch(e){}try{tsum()}catch(e){}try{tonUpd()}catch(e){}}
 
-/* ---- описание объектов и «кода» справа ---- */
+/* ---- помощники ---- */
+function fmtN(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2}).replace(/,/g,' ')}
+function refreshUpg(){try{trefresh(false)}catch(e){}try{plRender()}catch(e){}try{plUpd()}catch(e){}try{save()}catch(e){}}
+
+/* ---- описание разделов и «кода» справа ---- */
 var KL=function(){return window.__admKl||null};
+var upKeys=[];try{UPK.slice().sort(function(a,b){return a-b}).forEach(function(id){var u=UP[id];upKeys.push({k:'up_'+id,d:(u.n||'')+' · '+fmtN(u.c)+' ₽ · 1 = куплено',min:0,max:1,int:1,once:1,get:function(){return owned.has(id)?1:0},set:function(v){if(v)owned.add(id);else owned.delete(id)}})})}catch(e){}
+var tierKeys=[];try{PLT.forEach(function(t,i){tierKeys.push({k:'tierMul'+i,d:t.n+' · множитель шанса (база '+(t.p*100).toPrecision(3)+'%)',min:0,max:1e9,get:function(){return dv('tierMul'+i,1)}})})}catch(e){}
 var OBJ=[
  {id:'clicker',name:'Clicker',ico:'◉',sub:'mini-game',keys:[
   {k:'clickReward',d:'₽ per click (before combo bonus)',min:0,max:9e15,get:function(){return KL()?KL().pay():0}},
   {k:'maxClicksPerSec',d:'click rate limit (game default max: 8)',min:1,max:200,int:1,get:function(){return KL()?KL().lim():0}},
   {k:'autoClickEveryMs',d:'autoclicker interval, ms (needs the Autoclicker upgrade)',min:20,max:3600000,int:1,get:function(){return KL()?KL().aMs():0}}]},
- {id:'balance',name:'Balance',ico:'₽',sub:'player money',keys:[
-  {k:'balance',d:'sets your money once — Reset does NOT revert it',min:-9e15,max:9e15,once:1,get:function(){return Math.floor(typeof money==='number'?money:0)}}]},
- {id:'passive',name:'Passive income',ico:'⟳',sub:'upgrades tab',keys:[
-  {k:'incomePerTick',d:'₽ per payout',min:0,max:9e15,int:1,get:function(){return typeof income==='function'?income():0}},
+ {id:'balance',name:'Balance',ico:'₽',sub:'money, TON',keys:[
+  {k:'balance',d:'sets your money once — Reset does NOT revert it',min:-9e15,max:9e15,once:1,get:function(){return Math.floor(typeof money==='number'?money:0)}},
+  {k:'ton',d:'sets your TON once',min:0,max:1e12,once:1,get:function(){return typeof ton==='number'?ton:0},set:function(v){ton=Math.round(v*100)/100;try{tonUpd()}catch(e){}try{save()}catch(e){}}}]},
+ {id:'tickets',name:'Tickets & Rolls',ico:'🎟',sub:'tickets, Super / Ultra Roll',keys:[
+  {k:'tickets',d:'tickets in the shop, sets once',min:0,max:1e9,int:1,once:1,get:function(){return window.__shopGet?window.__shopGet():0},set:function(v){if(window.__shopGive)window.__shopGive(Math.floor(v)-window.__shopGet())}},
+  {k:'luckyRolls',d:'Super (Lucky) Rolls in stock, sets once (max 9 999)',min:0,max:9999,int:1,once:1,get:function(){return typeof plLucky==='number'?plLucky:0},set:function(v){plLucky=Math.floor(v);try{plLuckUi()}catch(e){}try{save()}catch(e){}}},
+  {k:'ultraRolls',d:'Ultra Rolls in stock, sets once (max 9 999)',min:0,max:9999,int:1,once:1,get:function(){return typeof plUltra==='number'?plUltra:0},set:function(v){plUltra=Math.floor(v);try{plUltraUi()}catch(e){}try{save()}catch(e){}}}]},
+ {id:'passive',name:'Passive income',ico:'⟳',sub:'upgrades tab, podium',keys:[
+  {k:'incomePerTick',d:'₽ per payout (replaces the calculated value)',min:0,max:9e15,int:1,get:function(){return typeof income==='function'?income():0}},
   {k:'tickSeconds',d:'seconds between payouts',min:1,max:86400,int:1,get:function(){return typeof ivl==='function'?ivl():0}},
-  {k:'podiumIncome',d:'₽ per podium payout (every 60 s)',min:0,max:9e15,int:1,get:function(){return typeof plPodInc==='function'?plPodInc():0}}]}
+  {k:'podiumIncome',d:'₽ per podium payout (every 60 s)',min:0,max:9e15,int:1,get:function(){return typeof plPodInc==='function'?plPodInc():0}},
+  {k:'incomeMult',d:'multiplier for passive income (1 = normal)',min:0,max:1e9,get:function(){return dv('incomeMult',1)}},
+  {k:'incomeAdd',d:'flat ₽ added to every payout',min:-9e15,max:9e15,int:1,get:function(){return dv('incomeAdd',0)}},
+  {k:'podiumMult',d:'multiplier for podium income (1 = normal)',min:0,max:1e9,get:function(){return dv('podiumMult',1)}}]},
+ {id:'rolls',name:'Numbers (rolls)',ico:'№',sub:'price, luck, speed',keys:[
+  {k:'rollCost',d:'₽ for ONE roll (ignores event discount)',min:1,max:9e15,int:1,get:function(){return Math.round(plCost()/((typeof plQty==='number'&&plQty)||1))}},
+  {k:'rollCostMult',d:'multiplier for the roll price (1 = normal)',min:0.0001,max:1e6,get:function(){return dv('rollCostMult',1)}},
+  {k:'luckBonus',d:'total luck bonus, % (replaces upgrades + index)',min:0,max:1e9,get:function(){return plLuckBonus()}},
+  {k:'rollSpeedBonus',d:'roll animation speed bonus, %',min:0,max:1e6,get:function(){return plSpeedBonus()}},
+  {k:'maxRollQty',d:'max numbers per roll (1–4)',min:1,max:4,int:1,get:function(){return plMaxQty()}},
+  {k:'animSpeed',d:'global animation speed factor (1 = normal, 5 = fast mode)',min:0.25,max:50,get:function(){return SF()}}]},
+ {id:'rarity',name:'Rarity chances',ico:'✦',sub:'chance multipliers',keys:tierKeys},
+ {id:'event',name:'Event bonuses',ico:'★',sub:'current event values',keys:[
+  {k:'evLuck',d:'luck multiplier for rare numbers (1 = no event)',min:0.01,max:1e9,get:function(){return Number(window.__evLuck)||1}},
+  {k:'evSpeed',d:'roll speed multiplier',min:0.1,max:1000,get:function(){return Number(window.__evSpeed)||1}},
+  {k:'evPrice',d:'roll price multiplier (0.7 = −30%)',min:0.01,max:1000,get:function(){return Number(window.__evPrice)||1}},
+  {k:'evGame',d:'extra win share in mini-games (0.05 = +5%)',min:0,max:1000,get:function(){return Number(window.__evGame)||0}},
+  {k:'evPass',d:'passive income and podium multiplier',min:0,max:1e9,get:function(){return Number(window.__evPass)||1}}]},
+ {id:'games',name:'Mini-games',ico:'♠',sub:'win bonuses',keys:[
+  {k:'winBonusPct',d:'extra % of every mini-game payout (0 = off)',min:0,max:100000,get:function(){return dv('winBonusPct',0)}},
+  {k:'premiumBonusPct',d:'PREMIUM bonus, % of payouts (game default: 5)',min:0,max:100000,get:function(){return dv('premiumBonusPct',5)}}]},
+ {id:'ton',name:'TON exchange',ico:'◈',sub:'price of TON',keys:[
+  {k:'tonPrice',d:'fixed ₽ for 1 TON (replaces the chart)',min:1,max:1e12,int:1,get:function(){try{return xcPrice(Math.floor(xcNow()/XC.TICK))}catch(e){return 0}}},
+  {k:'tonPriceMult',d:'multiplier for the chart price (1 = normal)',min:0.0001,max:1e6,get:function(){return dv('tonPriceMult',1)}}]},
+ {id:'upgrades',name:'Upgrades',ico:'▲',sub:'owned upgrades (1 / 0)',keys:upKeys,after:refreshUpg}
 ];
 function objById(id){for(var i=0;i<OBJ.length;i++)if(OBJ[i].id===id)return OBJ[i];return null}
-function fmtN(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2}).replace(/,/g,' ')}
 
 function codeFor(o){
   var w=0;o.keys.forEach(function(s){w=Math.max(w,s.k.length)});
@@ -14529,9 +14580,10 @@ function parse(o,text){
 
 /* ---- действия + история ---- */
 function addLog(e){e.t=Date.now();log.push(e);if(log.length>MAXLOG)log.splice(0,log.length-MAXLOG);persist();srvLog(e)}
-/* v4.50: каждое действие консоли пишется и в серверную «Историю действий админов» (узел adminLog, тип console) */
+/* каждое действие консоли пишется и в серверную «Историю действий админов» (узел adminLog, тип console) */
 function srvLog(e){try{if(typeof window.__admLog!=='function')return;var o;
   if(e.type==='reset'){if(!e.n)return;o={t:'console',to:'reset',d:e.n,r:('Сброс консоли: '+e.k).slice(0,120)}}
+  else if(e.type==='action'){o={t:'console',to:String(e.k).slice(0,20),d:1,r:(e.o+' · '+e.k+(e.msg?': '+e.msg:'')).slice(0,120)}}
   else{var a=Number(e.a),b=Number(e.b);if(!isFinite(b))return;o={t:'console',to:String(e.k).slice(0,20),d:b,r:(e.o+' · '+e.k+': '+fmtN(isFinite(a)?a:0)+' → '+fmtN(b)+(e.type==='set once'?' (разово)':'')).slice(0,120)}}
   window.__admLog(o)}catch(_){}}
 function applyObj(o,text){
@@ -14539,10 +14591,11 @@ function applyObj(o,text){
   var n=0;
   o.keys.forEach(function(s){
     if(!(s.k in p.vals))return;var v=p.vals[s.k],b=base[s.k];if(v===b)return;
-    if(s.once){try{money=v;try{save()}catch(e){}}catch(e){return}}
+    if(s.once){try{if(s.set)s.set(v);else{money=v;try{save()}catch(e){}}}catch(e){return}}
     else ov[s.k]=v;
     addLog({o:o.name,k:s.k,a:b,b:v,type:s.once?'set once':'set'});n++;
   });
+  if(n&&o.after)try{o.after()}catch(e){}
   persist();refreshGame();
   return n?{ok:true,msg:'Applied '+n+' change'+(n>1?'s':'')+' — saved to history'}:{ok:true,msg:'No changes'};
 }
@@ -14563,14 +14616,14 @@ var CSS=''
 +'.dot{width:9px;height:9px;border-radius:50%;background:#00e0a0;box-shadow:0 0 0 0 rgba(0,224,160,.6);animation:pl 2s infinite}'
 +'@keyframes pl{70%{box-shadow:0 0 0 8px rgba(0,224,160,0)}100%{box-shadow:0 0 0 0 rgba(0,224,160,0)}}'
 +'.sp{flex:1}'
-+'button{font:inherit;color:inherit;cursor:pointer;border:1px solid #2a3147;background:#141927;border-radius:10px;padding:8px 14px;transition:transform .12s,background .15s,border-color .15s}'
++'button{font:inherit;color:inherit;cursor:pointer;border:1px solid #2a3147;background:#141927;border-radius:10px;padding:8px 14px;transition:transform .12s,background .15s,border-color .15s;touch-action:manipulation}'
 +'button:hover{background:#1b2236;border-color:#3a4466}button:active{transform:scale(.95)}'
 +'.rst{color:#ff8a9a;border-color:#4a2530;background:#1c121a}.rst:hover{background:#2a1620;border-color:#7a3445}'
 +'.x{width:38px;height:38px;padding:0;font-size:20px;line-height:1;display:grid;place-items:center;border-radius:50%}'
 +'.main{flex:1;min-height:0;display:flex}'
 +'.side{width:250px;flex:none;padding:16px 12px;border-right:1px solid #1d2231;display:flex;flex-direction:column;gap:6px;overflow:auto}'
 +'.cap{font:700 11px ui-sans-serif,system-ui;letter-spacing:.12em;text-transform:uppercase;color:#6c7694;margin:4px 8px 6px}'
-+'.it{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;background:transparent;border-color:transparent;opacity:0;transform:translateX(-14px);animation:itIn .45s cubic-bezier(.2,1,.3,1) forwards}'
++'.it{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;background:transparent;border-color:transparent;opacity:0;transform:translateX(-14px);animation:itIn .45s cubic-bezier(.2,1,.3,1) forwards;flex:none}'
 +'@keyframes itIn{to{opacity:1;transform:none}}'
 +'.it:hover{background:#121726}.it.on{background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(0,224,160,.12));border-color:#3b4570}'
 +'.ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:#1a2033;color:#a9b8ff;font-size:16px}'
@@ -14578,7 +14631,7 @@ var CSS=''
 +'.it b{display:block;font-weight:700}.it small{display:block;color:#6c7694;font-size:12px}'
 +'.bg{margin-left:auto;background:#222a42;color:#a9b8ff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}'
 +'.pane{flex:1;min-width:0;display:flex;flex-direction:column;padding:18px 22px;gap:12px;overflow:hidden}'
-+'.ph{display:flex;align-items:center;gap:12px}.ph h2{margin:0;font-size:20px}.ph span{color:#6c7694}'
++'.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ph h2{margin:0;font-size:20px}.ph span{color:#6c7694}'
 +'.ed{position:relative;flex:1;min-height:180px;border:1px solid #232a40;border-radius:14px;background:#0d111b;overflow:hidden;display:flex;animation:pIn .45s cubic-bezier(.2,1,.3,1)}'
 +'@keyframes pIn{from{opacity:0;transform:translateY(10px)}}'
 +'.gut,.pre,.ta{font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px 0;margin:0;tab-size:2}'
@@ -14589,17 +14642,17 @@ var CSS=''
 +'.ta{background:transparent;color:transparent;caret-color:#fff;border:0;outline:0;resize:none}'
 +'.ta::selection{background:rgba(124,92,255,.4)}'
 +'.c{color:#59627f}.k{color:#b69cff}.n{color:#ffb86b}.e{color:#7a86a8}.m{color:#00e0a0}'
-+'.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}'
++'.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:none}'
 +'.go{background:linear-gradient(135deg,#7c5cff,#5b8cff);border-color:transparent;color:#fff;font-weight:700;padding:10px 22px}.go:hover{filter:brightness(1.12);background:linear-gradient(135deg,#7c5cff,#5b8cff)}'
 +'.st{white-space:pre-wrap;font-size:13px;color:#00e0a0}.st.bad{color:#ff7b8c}'
 +'.hist{flex:1;min-height:0;overflow:auto;border:1px solid #232a40;border-radius:14px;background:#0d111b;animation:pIn .45s cubic-bezier(.2,1,.3,1)}'
 +'.row{display:grid;grid-template-columns:150px 1fr auto;gap:14px;padding:11px 16px;border-bottom:1px solid #161c2c;align-items:center}'
 +'.row:last-child{border:0}.t{color:#6c7694;font:12.5px ui-monospace,Menlo,Consolas,monospace}'
 +'.w b{color:#cfd6ee}.w span{color:#6c7694}.tag{font:700 11px ui-sans-serif,system-ui;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:#1a2033;color:#a9b8ff;margin-right:8px}'
-+'.tag.r{background:#2a1620;color:#ff8a9a}.tag.o{background:#2b2412;color:#ffc766}'
++'.tag.r{background:#2a1620;color:#ff8a9a}.tag.o{background:#2b2412;color:#ffc766}.tag.a{background:#10201b;color:#6df0b8}'
 +'.ch{font:13px ui-monospace,Menlo,Consolas,monospace;color:#cfd6ee;white-space:nowrap}.ch i{color:#6c7694;font-style:normal;margin:0 6px}.ch u{text-decoration:none;color:#00e0a0}'
 +'.empty{padding:40px;text-align:center;color:#6c7694}'
-+'@media(max-width:760px){.main{flex-direction:column}.side{width:auto;flex-direction:row;border-right:0;border-bottom:1px solid #1d2231;padding:10px;overflow-x:auto}.cap{display:none}.it{width:auto;flex:none;padding:8px 12px}.it small{display:none}.pane{padding:12px}.row{grid-template-columns:1fr;gap:4px}.top{padding:10px 12px}}'
++'@media(max-width:760px){.side{width:128px;padding:10px 5px;gap:4px}.cap{display:none}.it{padding:8px 5px;gap:6px}.ic{width:28px;height:28px;border-radius:8px;font-size:14px}.it b{font-size:11.5px;line-height:1.2;word-break:normal;overflow-wrap:normal}.it small{display:none}.bg{padding:0 6px;font-size:11px}.pane{padding:12px;gap:10px}.row{grid-template-columns:1fr;gap:4px}.top{padding:10px 12px}.ed{min-height:140px}.ch{white-space:normal}.ph h2{font-size:17px}}'
 +'@media(prefers-reduced-motion:reduce){.ov,.it,.ed,.hist,.dot{transition:none;animation:none;opacity:1;transform:none;filter:none}}';
 
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
@@ -14613,33 +14666,36 @@ function hl(text){
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function pad(n){return n<10?'0'+n:''+n}
 function ts(t){var d=new Date(t);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+function setSt(t,bad){var s=root.querySelector('.st');if(s){s.className='st'+(bad?' bad':'');s.textContent=t}}
 
 function render(){
   var side=root.querySelector('.side'),pane=root.querySelector('.pane');
+  var keepSide=side.scrollLeft,keepSideY=side.scrollTop;
   side.textContent='';pane.textContent='';
   side.appendChild(el('div','cap','Objects'));
   var all=OBJ.concat([{id:'history',name:'Admin history',ico:'☰',sub:'all actions'}]);
   all.forEach(function(o,i){
-    var b=el('button','it'+(o.id===cur?' on':''));if(firstAnim)b.style.animationDelay=(.05+i*.06)+'s';else b.style.animation='none',b.style.opacity=1,b.style.transform='none';
+    var b=el('button','it'+(o.id===cur?' on':''));if(firstAnim)b.style.animationDelay=(.05+Math.min(i,10)*.05)+'s';else b.style.animation='none',b.style.opacity=1,b.style.transform='none';
     var ic=el('span','ic',o.ico),tx=el('span');tx.appendChild(el('b',null,o.name));tx.appendChild(el('small',null,o.sub));
     b.appendChild(ic);b.appendChild(tx);
     if(o.id==='history'&&log.length)b.appendChild(el('span','bg',String(log.length)));
     b.onclick=function(){cur=o.id;render()};side.appendChild(b);
     if(i===OBJ.length-1)side.appendChild(el('div','cap','Log'));
   });
+  side.scrollLeft=keepSide;side.scrollTop=keepSideY;
   firstAnim=false;
   if(cur==='history')return renderHist(pane);
   var o=objById(cur)||OBJ[0];
   var ph=el('div','ph');ph.appendChild(el('h2',null,o.name));ph.appendChild(el('span',null,o.sub));pane.appendChild(ph);
+  if(!o.keys.length){var bar0=el('div','bar');bar0.appendChild(el('div','st'));pane.appendChild(bar0);return}
   var ed=el('div','ed'),gut=el('div','gut'),code=el('div','code'),pre=el('pre','pre'),ta=el('textarea','ta');
   ta.spellcheck=false;ta.autocapitalize='off';ta.setAttribute('autocomplete','off');ta.value=codeFor(o);
   function sync(){pre.innerHTML=hl(ta.value);var n=ta.value.split('\n').length,g='';for(var i=1;i<=n;i++)g+=i+'\n';gut.textContent=g;pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft;gut.scrollTop=ta.scrollTop}
   ta.addEventListener('input',sync);ta.addEventListener('scroll',function(){pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft;gut.scrollTop=ta.scrollTop});
   code.appendChild(pre);code.appendChild(ta);ed.appendChild(gut);ed.appendChild(code);pane.appendChild(ed);sync();
   var bar=el('div','bar'),go=el('button','go','Apply'),st=el('div','st');bar.appendChild(go);bar.appendChild(st);pane.appendChild(bar);
-  function run(){var r=applyObj(o,ta.value);if(!r.ok){st.className='st bad';st.textContent=r.msg;return}render();var s=root.querySelector('.st');s.className='st';s.textContent=r.msg}
+  function run(){var r=applyObj(o,ta.value);if(!r.ok){st.className='st bad';st.textContent=r.msg;return}render();setSt(r.msg)}
   go.onclick=run;ta.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}});
-  setTimeout(function(){try{ta.focus({preventScroll:true})}catch(e){}},420);
 }
 function renderHist(pane){
   var ph=el('div','ph');ph.appendChild(el('h2',null,'Admin history'));ph.appendChild(el('span',null,log.length+' action'+(log.length===1?'':'s')));
@@ -14651,6 +14707,7 @@ function renderHist(pane){
     var r=el('div','row'),w=el('div','w'),ch=el('div','ch');
     r.appendChild(el('div','t',ts(e.t)));
     if(e.type==='reset'){w.appendChild(el('span','tag r','Reset'));w.appendChild(el('b',null,e.o));w.appendChild(el('span',null,'  '+(e.n?'cleared: '+e.k:'nothing was modified')));}
+    else if(e.type==='action'){w.appendChild(el('span','tag a','Action'));w.appendChild(el('b',null,e.o));w.appendChild(el('span',null,'  ·  '+e.k));ch.appendChild(el('u',null,e.msg||''))}
     else{w.appendChild(el('span','tag'+(e.type==='set once'?' o':''),e.type==='set once'?'Set once':'Changed'));w.appendChild(el('b',null,e.o));w.appendChild(el('span',null,'  ·  '+e.k));
       ch.appendChild(document.createTextNode(fmtN(e.a)));ch.appendChild(el('i',null,'→'));ch.appendChild(el('u',null,fmtN(e.b)))}
     r.appendChild(w);r.appendChild(ch);box.appendChild(r);
@@ -14666,29 +14723,37 @@ function build(){
   root.innerHTML='<div class="top"><div class="logo"><span class="dot"></span>AdminConsole</div><div class="sp"></div><button class="rst" type="button">Reset</button><button class="x" type="button" aria-label="Close">✕</button></div><div class="main"><div class="side"></div><div class="pane"></div></div>';
   sh.appendChild(root);
   root.querySelector('.x').onclick=close;
-  root.querySelector('.rst').onclick=function(){var n=resetAll();render();var s=root.querySelector('.st');if(s){s.className='st';s.textContent=n?'Reset: '+n+' modified value'+(n>1?'s':'')+' restored to game defaults':'Nothing to reset'}};
+  root.querySelector('.rst').onclick=function(){var n=resetAll();render();setSt(n?'Reset: '+n+' modified value'+(n>1?'s':'')+' restored to game defaults':'Nothing to reset')};
   ['keydown','keyup','keypress'].forEach(function(t){host.addEventListener(t,function(e){e.stopPropagation();if(t==='keydown'&&e.key==='Escape')close()})});
   ['pointerdown','click','wheel','touchstart'].forEach(function(t){host.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
 }
 function show(){
   if(shown)return;shown=true;if(!host)build();firstAnim=true;
   render();document.body.appendChild(host);document.documentElement.style.overflow='hidden';
+  if(fab)fab.style.display='none';
   void root.offsetWidth;requestAnimationFrame(function(){root.classList.add('in')});
 }
 function close(){
   if(!shown)return;shown=false;root.classList.remove('in');
-  setTimeout(function(){if(!shown&&host.parentNode)host.parentNode.removeChild(host);document.documentElement.style.overflow=''},380);
+  setTimeout(function(){if(!shown&&host.parentNode)host.parentNode.removeChild(host);document.documentElement.style.overflow='';if(fab)fab.style.display=''},380);
 }
-function tryOpen(){
+function showFab(){}
+function tryOpen(loud){
   if(shown)return;
-  if(isAdm){restore();show();return}
+  if(isAdm){restore();showFab();show();return}
   var p;try{p=window.__admCheck?window.__admCheck():false}catch(e){p=false}
   Promise.resolve(p).then(function(ok){
-    if(ok){isAdm=true;restore();show()}
-    else try{console.warn('[AdminConsole] access denied: sign in with an admin account first.')}catch(e){}
+    if(ok){isAdm=true;restore();showFab();show()}
+    else{try{console.warn('[AdminConsole] access denied: sign in with an admin account first.')}catch(e){}if(loud){try{alert('Нет прав админа: войдите в аккаунт админа (и дождитесь загрузки игры).')}catch(e){}}}
   });
 }
-window.adminConsole=tryOpen;
+window.adminConsole=function(){tryOpen(false)};
+
+/* карточка «Консоль игры» в админ-панели (Настройки → Коды) */
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('[data-soon="console"]'):null;if(!b)return;
+  e.preventDefault();e.stopPropagation();tryOpen(true);
+},true);
 
 /* ---- когда открывать: открыл консоль браузера / F12 / ` ---- */
 var wasDev=false;
@@ -14703,9 +14768,9 @@ document.addEventListener('keydown',function(e){
 },true);
 /* ловушка: сработает, когда в браузере откроют вкладку Console (Chrome/Edge/Firefox) */
 try{var trap=new Error('AdminConsole');var fired=0;Object.defineProperty(trap,'stack',{get:function(){if(!fired){fired=1;setTimeout(function(){fired=0},3000);tryOpen()}return''}});console.log('%cAdminConsole','color:#7c5cff;font:700 14px monospace','— type adminConsole() to open',trap)}catch(e){}
-/* если уже был админом в прошлый раз — вернуть сохранённые значения сразу после входа */
-if(!REQUIRE_ADMIN)restore();
-else{var tries=0,iv=setInterval(function(){if(++tries>5||isAdm){clearInterval(iv);return}try{Promise.resolve(window.__admCheck&&window.__admCheck()).then(function(ok){if(ok&&!isAdm){isAdm=true;restore()}})}catch(e){}},8000)}
+/* проверяем админа после входа: как только права подтвердились, возвращаем значения и показываем кнопку ⚙ */
+if(!REQUIRE_ADMIN){restore();showFab()}
+else{var tries=0,iv=setInterval(function(){if(isAdm||++tries>60){clearInterval(iv);return}try{Promise.resolve(window.__admCheck&&window.__admCheck()).then(function(ok){if(ok&&!isAdm){isAdm=true;restore();showFab()}})}catch(e){}},3000)}
 })();
 
 </script>
