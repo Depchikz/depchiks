@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="471"><title>Upgrader v4.50</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="480"><title>Upgrader v4.50</title>
 <script>
 /* v4.49: защита от нескольких вкладок. Раньше каждая вкладка держала свои деньги в памяти и перезаписывала сохранение,
    из-за чего траты/выигрыши из другой вкладки терялись или «воскресали». Теперь сохранять может только вкладка-владелец:
@@ -1706,7 +1706,7 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
 
 
 <div id="app">
- <div class="top"><div class="ver">v4.70</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="tgbtn" aria-label="Telegram" data-ro-ok></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
+ <div class="top"><div class="ver">v4.79</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="tgbtn" aria-label="Telegram" data-ro-ok></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
  <div id="evPill" aria-live="polite"></div>
  <style id="dtg-css">
 .top #tgbtn{display:none!important}
@@ -1880,13 +1880,14 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
    <div class="card plcard" id="plcard">
     <div class="plflash" id="plflash"></div>
     <div class="plhead"><button type="button" class="plcost plcsel" id="plcsel"><span id="plcflag"></span> <span id="plcname">Россия</span> · <b id="plcostval">10 000 ₽</b> <i>▾</i></button><div class="plbtns"><button class="plbagbtn hide" id="plautobtn" aria-label="Авто-продажа" title="Авто-продажа"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="8"/><path d="M13.6 9.4c-.5-.8-1.4-1.2-2.6-1.2-1.6 0-2.6.9-2.6 2 0 3 5.4 1.2 5.4 4.2 0 1.2-1.2 2-2.8 2-1.2 0-2.2-.5-2.8-1.4M11 6.5v1.7M11 15.8v1.7"/><path d="M19 3l3 3-3 3M22 6h-5"/></svg><span class="plbadge" id="plautob">0</span></button><button class="plbagbtn" id="plpodbtn" aria-label="Подиум" title="Подиум"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 16h12M8 16V9h8v7M10 9V5h4v4M3 21h18"/><path d="M12 2.5l1 1.5-1 1.5L11 4z"/></svg><span class="plbadge" id="plpodb">0/1</span></button><button class="plbagbtn" id="plbagbtn" aria-label="Рюкзак"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5V6a3 3 0 0 1 6 0v.5"/><rect x="4.5" y="6.5" width="15" height="15" rx="5"/><path d="M8.5 15h7M9 11.5h6"/></svg><span class="plbadge" id="plbadge">0/10</span></button></div></div>
+    <div class="plchw"><button type="button" class="plchb" id="plchb">Шансы выпадения <i>›</i></button></div>
     <div class="plluck z" id="plluck"><span class="plluckic">&#x1F340;</span><span class="plluckt"><small>Твоя удача</small><em id="plluckm">для редких номеров</em></span><b id="plluckv">+0%</b></div><div class="lkrow" id="lkrow"><button type="button" class="plbagbtn lkbtn" id="lkbtn" aria-label="Lucky Roll" title="Lucky Roll"><svg class="lkic" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".55" stop-color="#ffc933"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs><g fill="url(#lkg)"><circle cx="8.6" cy="8.6" r="4.3"/><circle cx="15.4" cy="8.6" r="4.3"/><circle cx="8.6" cy="15.4" r="4.3"/><circle cx="15.4" cy="15.4" r="4.3"/></g><path d="M12 12.5c.4 3.4 1.7 6 4 8" fill="none" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/></svg><span class="plbadge" id="lkb">0</span></button><button type="button" class="plbagbtn lkbtn ulbtn" id="ulbtn" aria-label="Ultra Roll" title="Ultra Roll"><svg class="lkic" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ulg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6a"/><stop offset=".25" stop-color="#ffb020"/><stop offset=".45" stop-color="#ffe14d"/><stop offset=".65" stop-color="#3ddc84"/><stop offset=".85" stop-color="#4da6ff"/><stop offset="1" stop-color="#b46bff"/></linearGradient></defs><g fill="url(#ulg)"><circle cx="8.6" cy="8.6" r="4.3"/><circle cx="15.4" cy="8.6" r="4.3"/><circle cx="8.6" cy="15.4" r="4.3"/><circle cx="15.4" cy="15.4" r="4.3"/></g><path d="M12 12.5c.4 3.4 1.7 6 4 8" fill="none" stroke="#7a5cff" stroke-width="1.8" stroke-linecap="round"/></svg><span class="plbadge" id="ulb">0</span></button></div>
      <div class="plstage" id="plstage"><div class="plate t-1" id="plplate"><div class="plg"><i class="plc"></i><i class="plc"></i></div><div class="plg"><i class="plc"></i><i class="plc"></i><i class="plc"></i><i class="plc"></i></div><div class="plg"><i class="plc"></i><i class="plc"></i></div><div class="plr"><em></em><em></em><em></em><small>RUS</small></div></div></div>
     <div class="plinfo" id="plinfo"><div class="plhint">Нажми «Крутить», чтобы выбить номер</div></div>
     <div class="plqty" aria-label="Количество номеров за одну крутку"><button type="button" class="active" data-plqty="1" aria-pressed="true">x1</button><button type="button" data-plqty="2" disabled aria-label="x2 закрыто">x2 <span class="lock">🔒</span></button><button type="button" data-plqty="3" disabled aria-label="x3 закрыто">x3 <span class="lock">🔒</span></button><button type="button" data-plqty="4" disabled aria-label="x4 закрыто">x4 <span class="lock">🔒</span></button><button type="button" class="plarbtn hide" id="plarbtn" aria-pressed="false" aria-label="Авто-ролл">Авто-ролл</button></div>
     <button class="go" id="plgo">Крутить · 10 000 ₽</button>
     <div id="plmsg"></div>
-    <div class="plchw"><button type="button" class="plchb" id="plchb">Шансы выпадения <i>›</i></button></div>
+    
    </div>
   </section>
   <section id="p9" class="hide"></section>
@@ -14774,3 +14775,360 @@ else{var tries=0,iv=setInterval(function(){if(isAdm||++tries>60){clearInterval(i
 })();
 
 </script>
+
+<style id="lgCss">/* v4.71: жидкое стекло */
+:root{--lg-bg:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 45%,rgba(255,255,255,.07));
+--lg-line:rgba(255,255,255,.16);
+--lg-edge:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 18px rgba(255,255,255,.045);
+--lg-blur:blur(14px) saturate(180%)}
+body{background:radial-gradient(70% 38% at 12% 34%,rgba(76,140,255,.30),transparent 70%),radial-gradient(70% 36% at 95% 58%,rgba(179,107,255,.26),transparent 70%),radial-gradient(80% 40% at 25% 96%,rgba(61,220,132,.22),transparent 70%),radial-gradient(60% 30% at 60% 0%,rgba(61,220,160,.18),transparent 70%),#0d1018}
+
+/* переключатель разделов: стеклянная капсула с перетекающей каплей */
+#app .tabs{position:relative;gap:2px;margin:0 10px 12px;padding:5px;border-radius:999px;background:var(--lg-bg);border:1px solid var(--lg-line);box-shadow:var(--lg-edge),0 10px 28px rgba(0,0,0,.35);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+#app .tabs button{z-index:1;border-radius:999px;background:transparent;border-color:transparent;box-shadow:none;color:#c3c9dc;transform:none}
+#app .tabs button.on{background:transparent;border-color:transparent;box-shadow:none;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+#app .tabs button:active{transform:scale(.94)}
+#lgDrop{position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(130,255,188,.55),rgba(61,220,132,.26) 55%,rgba(61,220,132,.46));border:1px solid rgba(190,255,220,.55);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -3px 8px rgba(255,255,255,.18),0 4px 18px rgba(61,220,132,.45);transition:transform .45s cubic-bezier(.3,1.35,.5,1),width .45s cubic-bezier(.3,1.35,.5,1)}
+
+/* профиль, карточки, плашки, окна */
+.card,#app .evp{background:var(--lg-bg);border-color:var(--lg-line);box-shadow:var(--lg-edge),0 12px 30px rgba(0,0,0,.32)}
+.card{border-radius:24px}
+#app .evp{border-radius:22px;border-color:color-mix(in srgb,var(--ec) 55%,transparent)}
+.card:hover{border-color:rgba(255,255,255,.26)}
+.box,.dtg-box{background:linear-gradient(160deg,rgba(70,80,112,.86),rgba(24,29,45,.9));border-color:var(--lg-line);border-radius:26px;box-shadow:var(--lg-edge),0 24px 60px rgba(0,0,0,.55)}
+.modal{background:rgba(5,7,12,.55);-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}
+
+/* баланс, кнопки, поля */
+#bal,#app .mnbtn,.mnx,.hbtn,.abe,.nfba,.back,.quick button,.achx,.topx,.bpx,.trx{background:var(--lg-bg);border-color:var(--lg-line);box-shadow:var(--lg-edge),0 6px 16px rgba(0,0,0,.28)}
+.abe,.nfba,.achx,.topx,.bpx,.trx{border:1px solid var(--lg-line)}
+#bal{border-radius:999px;padding:10px 26px}
+#app .mnbtn,.mnx,.hbtn,.abe,.back,.achx,.topx,.bpx,.trx{border-radius:999px}
+#bal,#app .mnbtn{-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+.box button{border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(255,255,255,.12)}
+.box input{border-radius:16px;background:rgba(0,0,0,.28);border-color:var(--lg-line)}
+#chatFab{background:linear-gradient(180deg,rgba(130,255,188,.6),rgba(61,220,132,.34));border:1px solid rgba(190,255,220,.6);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),0 8px 22px rgba(0,0,0,.4);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+
+/* меню и его иконки */
+#mnov{background:radial-gradient(75% 40% at 10% 12%,rgba(86,120,255,.38),transparent 70%),radial-gradient(70% 38% at 100% 42%,rgba(214,80,210,.30),transparent 70%),radial-gradient(80% 40% at 15% 80%,rgba(40,200,150,.28),transparent 70%),#0c0f18}
+#mnov .mnic{background:var(--lg-bg);border:1px solid var(--lg-line);border-radius:22px;box-shadow:var(--lg-edge),0 8px 18px rgba(0,0,0,.3)}
+#mnov .mnic.cu{border:1px solid rgba(255,255,255,.42);background:linear-gradient(150deg,color-mix(in srgb,var(--c1) 62%,transparent),color-mix(in srgb,var(--c2) 34%,transparent));box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -2px 3px rgba(255,255,255,.28),inset 0 0 16px color-mix(in srgb,var(--c1) 55%,transparent),0 10px 20px -8px var(--c2)}
+#mnov .mnic.cu::before{inset:2px 5px auto;height:44%;border-radius:18px 18px 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.03))}
+/* сводка, кнопки номеров и NFT */
+.tsum .ts,#plcsel,#app .plqty button:not(.active),#plchb,.nft-btns button,#app #plgo{background-image:var(--lg-bg);border-color:var(--lg-line);box-shadow:var(--lg-edge),0 6px 16px rgba(0,0,0,.26);border-radius:18px}
+.tsum .ts,#app .plqty button:not(.active){background-color:transparent}
+#app .plqty button.active,#app .back{border-radius:999px}
+#app .nft-btns .nft-cr{border-color:rgba(190,130,255,.55)}
+#app .nft-btns .nft-inv{border-color:rgba(120,170,255,.5)}
+</style>
+<script id="lgJs">(function(){var t=document.querySelector('#app .tabs');if(!t)return;var d=document.createElement('span');d.id='lgDrop';d.setAttribute('aria-hidden','true');t.appendChild(d)})();</script>
+<style id="lg2Css">/* v4.72: жидкое стекло 2.0 — грани, блики, новые места */
+:root{
+--lg-rim:inset 1px 1.5px 0 -.5px rgba(255,255,255,.72),inset -1px -1.5px 0 -.5px rgba(255,255,255,.38),inset 0 0 0 .5px rgba(255,255,255,.12),inset 0 10px 22px -12px rgba(255,255,255,.30),inset 0 -12px 24px -16px rgba(130,205,255,.55);
+--lg-edge:var(--lg-rim);
+--lg-line:rgba(255,255,255,.10);
+--lg-bg:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.025) 42%,rgba(255,255,255,.015) 62%,rgba(255,255,255,.09));
+--lg-blur:blur(18px) saturate(200%) brightness(1.08);
+--lg-panel:linear-gradient(160deg,rgba(76,88,124,.70),rgba(22,27,43,.82) 45%,rgba(26,30,50,.78))}
+
+/* блик, который идёт за пальцем */
+.card,#app .evp,#app .tabs,.tsum .ts,#bal,.mg,.mnic,.achrow,.dqc,.clkpan,.ixsum,.ixsec,.shtab,.rfcard,.box{--lx:50%;--ly:-40%;--la:0}
+.lg-lit{--la:.22!important}
+.card:not(.nft-gift):not(.rfblk),#app .evp.wait,#app .tabs,.tsum .ts,#bal,#app .mg,.achrow,.dqc,.clkpan,.ixsum,.ixsec,#app .rfcard{background-image:radial-gradient(160px circle at var(--lx) var(--ly),rgba(255,255,255,var(--la)),transparent 70%),var(--lg-bg)}
+
+/* мини-игры, строки списков, плитки */
+#app .mg,.achrow,.dqc,.clkpan,.clkrw,.ixsum,.ixsec,#app .rfcard,.bpc,.dlc:not(.sel),.shtab,.dlcalb,.shpr,#playTotal,#premInfo,.game-setting-row,.dqtm,.ixbn,.ixc{border-color:var(--lg-line);box-shadow:var(--lg-rim),0 8px 20px rgba(0,0,0,.24)}
+#app .mg,.achrow,.dqc,.clkpan,.ixsum,.ixsec{border-radius:24px}
+.clkrw,.bpc.empty,.dlc:not(.sel),.shtab:not(.on),.dlcalb,.shpr,.dqtm{background-image:var(--lg-bg);background-color:transparent;border-radius:18px}
+.ixc,.ixbn{border-radius:14px}
+.achic,.dqi,.ixtico,.med,.mdhi{box-shadow:var(--lg-rim),0 6px 14px rgba(0,0,0,.3)}
+
+/* подарки NFT, реферальный баннер, цветные кнопки: только стеклянные грани */
+.card.nft-gift,.card.rfblk,#rfBtn,#app .go,#mo,#sendBtn,#xbuy,#xsell,.dqg,.shgo,#dlClaim,.ixtab,.fmt-choice,.xchips button,#wipe,.nftInv,.nfbc:not(:empty){box-shadow:var(--lg-rim),0 8px 20px rgba(0,0,0,.28)}
+#mo,#sendBtn,#xbuy,#xsell,.dqg,.shgo,#dlClaim,.ixtab,.xchips button,#wipe{border-radius:999px}
+#xbuy,#xsell{border-radius:22px}
+
+/* окна и панели */
+.box,.dtg-box,#topBox,#achBox,#bpBox,#dlBox,.dqm,.shstub,.shmain,#app .tabs{border-radius:30px}
+.box,.dtg-box{background:var(--lg-panel);box-shadow:var(--lg-rim),0 30px 70px rgba(0,0,0,.55)}
+#topBox,#achBox,#bpBox,#dlBox,.dqm,.shstub,.shmain{background-image:var(--lg-panel)!important;background-color:transparent!important;box-shadow:var(--lg-rim),0 30px 70px rgba(0,0,0,.55)!important}
+#app .tabs{border-radius:999px;box-shadow:var(--lg-rim),0 12px 32px rgba(0,0,0,.4)}
+#topOv,#achOv,#bpOv,#dlOv,#dqOv,#shopOv,.modal{-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%)}
+
+/* полноэкранные страницы: цветной свет под стеклом */
+#ixov,#clkov,#xch{background-color:#0d1018!important;background-image:radial-gradient(75% 36% at 8% 18%,rgba(76,140,255,.28),transparent 70%),radial-gradient(70% 36% at 100% 52%,rgba(190,100,255,.24),transparent 70%),radial-gradient(80% 36% at 20% 92%,rgba(50,215,140,.22),transparent 70%)!important}
+.xhead,.xtrade,.xchart{background:var(--lg-bg);box-shadow:var(--lg-rim)}
+.xchart,.xtrade{border-radius:26px}
+#xin,.box input{box-shadow:inset 0 2px 8px rgba(0,0,0,.4),inset 0 -1px 0 rgba(255,255,255,.24);border-radius:18px}
+.xchips button,.ixtab:not(.on),.fmt-choice:not(.active){background:var(--lg-bg);border-color:var(--lg-line)}
+#shToast{box-shadow:var(--lg-rim),0 10px 26px rgba(0,0,0,.45);border-radius:999px;-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+
+/* кнопки вдавливаются, как капля */
+.mg,.mnt .mnic,.shtab,.hbtn,#bal{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+#app .mg:active,.mnt:active .mnic,.shtab:active{transform:scale(.93)}
+
+/* капля вкладок */
+#app .tabs{touch-action:pan-y}
+#lgDrop{background:radial-gradient(60% 45% at 50% 8%,rgba(255,255,255,.55),transparent 75%),linear-gradient(180deg,rgba(130,255,190,.34),rgba(61,220,132,.12) 55%,rgba(110,200,255,.34));border:0;box-shadow:var(--lg-rim),inset 3px 0 6px -3px rgba(255,120,200,.8),inset -3px 0 6px -3px rgba(90,200,255,.9),0 4px 20px rgba(61,220,132,.45)}
+#lgDrop.drag{transition:none;scale:1.1 1.16}
+
+/* режим оптимизации и системная настройка прозрачности: без размытия */
+html.opt-total *,html.opt-fx #app .tabs,html.opt-fx #chatFab,html.opt-fx .modal{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (prefers-reduced-transparency:reduce){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (prefers-reduced-motion:reduce){#lgDrop{transition:none}}
+</style>
+<script id="lg2Js">/* v4.72: блики за пальцем и перетаскиваемая капля */
+(function(){
+var S='.card,.evp,.tabs,.tsum .ts,#bal,.mg,.achrow,.dqc,.clkpan,.ixsum,.ixsec,.rfcard',lit=null;
+function off(){if(lit){lit.classList.remove('lg-lit');lit=null}}
+function light(e){var el=e.target.closest&&e.target.closest(S);if(el!==lit){off();lit=el;if(el)el.classList.add('lg-lit')}if(el){var r=el.getBoundingClientRect();el.style.setProperty('--lx',(e.clientX-r.left)+'px');el.style.setProperty('--ly',(e.clientY-r.top)+'px')}}
+addEventListener('pointerdown',light,{passive:true});
+addEventListener('pointermove',function(e){if(lit||e.pointerType==='mouse')light(e)},{passive:true});
+['pointerup','pointercancel','scroll'].forEach(function(n){addEventListener(n,off,{passive:true,capture:true})});
+
+var t=document.querySelector('#app .tabs'),d=document.getElementById('lgDrop');if(!t||!d)return;
+var x0=null,drag=false;
+t.addEventListener('pointerdown',function(e){x0=e.clientX;drag=false});
+addEventListener('pointermove',function(e){if(x0===null)return;if(!drag&&Math.abs(e.clientX-x0)<10)return;drag=true;d.classList.add('drag');var r=t.getBoundingClientRect(),x=Math.max(2,Math.min(r.width-d.offsetWidth-2,e.clientX-r.left-d.offsetWidth/2));d.style.transform='translateX('+x+'px)'});
+function end(e){if(x0===null)return;x0=null;if(!drag)return;drag=false;d.classList.remove('drag');
+var bs=[].filter.call(t.querySelectorAll('button'),function(b){return b.offsetWidth}),best=null,m=1e9;
+bs.forEach(function(b){var r=b.getBoundingClientRect(),k=Math.abs(e.clientX-r.left-r.width/2);if(k<m){m=k;best=b}});
+var cur=t.querySelector('button.on');if(e.type==='pointerup'&&best&&best!==cur)best.click();
+if(window.__lgFlow)window.__lgFlow()}
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+})();
+</script>
+<style id="lg3Css">/* v4.73: живое стекло — плавные превращения */
+#lgAura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#lgAura i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;will-change:transform;animation:lgDrift 19s ease-in-out infinite alternate}
+#lgAura i:nth-child(1){left:-40vmax;top:-5vmax;background:radial-gradient(closest-side,rgba(60,135,255,.34),transparent)}
+#lgAura i:nth-child(2){right:-45vmax;top:28%;background:radial-gradient(closest-side,rgba(190,95,255,.30),transparent);animation-duration:23s;animation-delay:-8s}
+#lgAura i:nth-child(3){left:-20vmax;bottom:-40vmax;background:radial-gradient(closest-side,rgba(45,225,140,.28),transparent);animation-duration:27s;animation-delay:-15s}
+@keyframes lgDrift{50%{transform:translate(18vmax,9vmax) scale(1.18)}to{transform:translate(7vmax,-13vmax) scale(.9)}}
+
+/* радужный отблеск, медленно обегающий грань */
+@property --lg-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+#app .tabs::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--lg-a),transparent 0 12%,rgba(130,215,255,.95) 20%,#fff 24%,rgba(255,150,215,.8) 29%,transparent 38% 62%,rgba(150,255,200,.8) 73%,transparent 84%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lgSpin 6s linear infinite}
+@keyframes lgSpin{to{--lg-a:360deg}}
+
+#lgDrop{transition:none}
+#lgDrop.drag{transition:scale .25s cubic-bezier(.3,1.6,.5,1)}
+.card,#app .mg,.achrow,.dqc,.clkpan,.tsum .ts,#app .evp{transition:box-shadow .4s ease,border-color .4s ease,scale .5s cubic-bezier(.3,1.8,.5,1)}
+.xchips button,.ixtab,.fmt-choice,.shtab,.plqty button,.quick button{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease,scale .45s cubic-bezier(.3,1.8,.5,1)}
+
+html.opt-fx #lgAura i,html.opt-total #lgAura i,html.opt-fx #app .tabs::before,html.opt-total #app .tabs::before,html.nf #lgAura i,html.nf #app .tabs::before{animation:none}
+@media (prefers-reduced-motion:reduce){#lgAura i,#app .tabs::before{animation:none}}
+</style>
+<script id="lg3Js">/* v4.73: капля перетекает, окна раскрываются из точки нажатия, кнопки пружинят */
+(function(){
+var H=document.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)');
+function calm(){return rm.matches||H.classList.contains('opt-fx')||H.classList.contains('opt-total')||!document.body.animate}
+var a=document.createElement('div');a.id='lgAura';a.setAttribute('aria-hidden','true');a.innerHTML='<i></i><i></i><i></i>';document.body.insertBefore(a,document.body.firstChild);
+
+/* капля: передний край уходит первым, задний догоняет */
+var t=document.querySelector('#app .tabs'),d=document.getElementById('lgDrop');
+if(t&&d){var prev=null,anim=null;
+ var flow=function(){var b=t.querySelector('button.on');if(!b||!b.offsetWidth){prev=null;return}
+  var n={x:b.offsetLeft,w:b.offsetWidth};
+  if(prev&&prev.x===n.x&&prev.w===n.w)return;
+  var o=prev;
+  if(o){var dr=d.getBoundingClientRect(),tr=t.getBoundingClientRect();if(dr.width)o={x:dr.left-tr.left-t.clientLeft,w:dr.width}}
+  prev=n;if(anim)anim.cancel();
+  d.style.width=n.w+'px';d.style.transform='translateX('+n.x+'px)';
+  if(!o||rm.matches||!d.animate||d.classList.contains('drag'))return;
+  if(calm()){anim=d.animate([{transform:'translateX('+o.x+'px)',width:o.w+'px'},{transform:'translateX('+n.x+'px)',width:n.w+'px'}],{duration:320,easing:'ease-in-out'});return}
+  var l=Math.min(o.x,n.x),r=Math.max(o.x+o.w,n.x+n.w),right=n.x>o.x,k=function(x,w,sy,off){return{transform:'translateX('+x+'px)',width:w+'px',scale:'1 '+sy,offset:off}};
+  anim=d.animate([k(o.x,o.w,1,0),k(right?l+(n.x-o.x)*.12:l,(r-l)*.88,.78,.38),k(right?n.x+5:n.x-1,n.w-4,1.14,.68),k(n.x-2,n.w+4,.95,.85),k(n.x,n.w,1,1)],{duration:620,easing:'cubic-bezier(.4,0,.25,1)'})};
+ new MutationObserver(flow).observe(t,{subtree:true,attributes:true,attributeFilter:['class','style']});
+ addEventListener('resize',flow);window.__lgFlow=function(){prev={x:-1,w:-1};flow()};flow();
+}
+
+var px=innerWidth/2,py=innerHeight/2;
+addEventListener('pointerdown',function(e){px=e.clientX;py=e.clientY},{capture:true,passive:true});
+
+/* окна: открываются из нажатой кнопки; закрываются в неё, только если она сейчас видна */
+var W={md:'.box',topOv:'#topBox',achOv:'#achBox',bpOv:'#bpBox',dlOv:'#dlBox',dqOv:'.dqm',shopOv:'.shpc',mnov:null,ixov:null,clkov:null,xch:null};
+var seen=new WeakMap(),tap=null,tapAt=0;
+addEventListener('pointerdown',function(e){if(!e.isTrusted)return;/* игра сама имитирует нажатия на скрытые кнопки */tap=e.target.closest&&e.target.closest('button,.mnt,.mg,[role=button]');tapAt=Date.now()},{capture:true,passive:true});
+function target(el){if(el.classList.contains('modal'))return el.querySelector('.box');var q=W[el.id];return q?el.querySelector(q):el}
+/* центр кнопки, если её реально видно на экране, иначе null */
+function spot(a){if(!a||!a.isConnected)return null;var m=a.querySelector('.mnic')||a,r=m.getBoundingClientRect();if(!r.width||!r.height)return null;
+ var x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);return h&&(h===m||m.contains(h)||a.contains(h))?{x:x,y:y,w:r.width,h:r.height}:null}
+/* состояние «свёрнуто»: в кнопку или, если её нет, мягко на месте */
+function small(p,o){var r=p.getBoundingClientRect();if(!r.width)return null;
+ if(!o)return{translate:'0px 14px',scale:'0.92 0.92'};
+ var k=Math.max(.04,Math.min(.16,o.w/r.width));
+ return{translate:(o.x-r.left-r.width/2)+'px '+(o.y-r.top-r.height/2)+'px',scale:k+' '+k}}
+var FULL={translate:'0px 0px',scale:'1 1'};
+/* на время движения: без размытия и чужих анимаций, чтобы не было рывков */
+function calmDown(el){el.setAttribute('data-lg-anim','');document.documentElement.classList.add('lg-moving')}
+function wake(el){el.removeAttribute('data-lg-anim');if(!document.querySelector('[data-lg-anim]'))document.documentElement.classList.remove('lg-moving')}
+function stop(el){var s=seen.get(el);if(s&&s.end){var f=s.end;s.end=null;f()}}
+/* эффект «джинна»: окно изгибается воронкой и всасывается в кнопку */
+var N=12,DUR=400,KEYS=30;
+function cl(v){return v<0?0:v>1?1:v}
+function smooth(v){v=cl(v);return v*v*(3-2*v)}
+function makeGhost(el,p){
+ var all=p.getElementsByTagName('*');if(all.length>2500)return null;
+ var r=p.getBoundingClientRect();if(r.width<40||r.height<40)return null;
+ /* один раз замеряем всё окно */
+ var info=new Map();[p].concat([].slice.call(all)).forEach(function(n){var b=n.getBoundingClientRect();info.set(n,{t:b.top,b:b.bottom,w:n.offsetWidth,h:n.offsetHeight,st:n.scrollTop,sl:n.scrollLeft,html:n instanceof HTMLElement})});
+ var scrolls=[],canv=[];
+ function copy(n,y0,y1){
+  if(/^(IFRAME|VIDEO|AUDIO|SCRIPT|STYLE)$/.test(n.nodeName))return null;
+  var d=info.get(n),c=n.cloneNode(false);
+  if(n!==p&&d.html&&d.w&&d.h&&(d.b<y0||d.t>y1)){/* вне полосы: пустая коробка того же размера */
+   var q=c.style;q.setProperty('width',d.w+'px','important');q.setProperty('height',d.h+'px','important');q.setProperty('min-height','0','important');q.setProperty('box-sizing','border-box','important');q.setProperty('visibility','hidden','important');return c}
+  if(d.st||d.sl)scrolls.push([c,d.st,d.sl]);
+  if(n.nodeName==='CANVAS')canv.push([c,n]);
+  for(var k=n.firstChild;k;k=k.nextSibling){if(k.nodeType===1){var x=copy(k,y0,y1);if(x)c.appendChild(x)}else if(k.nodeType===3)c.appendChild(k.cloneNode())}
+  return c;
+ }
+ var root=document.createElement('div');root.className='lgGhost';root.setAttribute('aria-hidden','true');
+ var shade=document.createElement('div');shade.className='lgShade';if(p!==el)shade.style.background=getComputedStyle(el).backgroundColor;root.appendChild(shade);
+ var h=r.height/N,strips=[],cs=getComputedStyle(p),disp=cs.display,radius=cs.borderRadius;
+ for(var i=0;i<N;i++){
+  var s=document.createElement('div');s.className='lgStrip';s.style.cssText='width:'+r.width+'px;height:'+(h+.4)+'px';
+  var inner=document.createElement('div');inner.style.cssText='position:absolute;left:0;top:'+(-i*h)+'px;width:'+r.width+'px;height:'+r.height+'px';
+  var node=copy(p,r.top+i*h-6,r.top+(i+1)*h+6);
+  [['position','relative'],['left','0'],['top','0'],['right','auto'],['bottom','auto'],['margin','0'],['width',r.width+'px'],['height',r.height+'px'],['max-width','none'],['max-height','none'],['min-height','0'],['box-sizing','border-box'],['transform','none'],['translate','none'],['scale','none'],['opacity','1'],['visibility','visible'],['display',disp],['border-radius',radius]].forEach(function(a){node.style.setProperty(a[0],a[1],'important')});
+  /* пустые копии родителей, чтобы стили окна сохранились */
+  var a=p.parentElement;
+  while(p!==el&&a){var w=a.cloneNode(false);w.style.cssText='display:contents!important';w.appendChild(node);node=w;if(a===el)break;a=a.parentElement}
+  inner.appendChild(node);s.appendChild(inner);root.appendChild(s);strips.push(s);
+ }
+ document.body.appendChild(root);
+ scrolls.forEach(function(x){x[0].scrollTop=x[1];x[0].scrollLeft=x[2]});
+ canv.forEach(function(x){try{x[0].getContext('2d').drawImage(x[1],0,0)}catch(e){}});
+ return{root:root,shade:shade,strips:strips,r:r,h:h};
+}
+/* t: 0 — окно целиком, 1 — всосано в кнопку */
+function pose(g,o,t){
+ var r=g.r,ty=o.y,tw=Math.max(10,o.w*.55),max=Math.max(Math.abs(r.top-ty),Math.abs(r.bottom-ty))||1,bend=smooth(t/.5),pts=[],out=[];
+ /* кнопка «под» окном: воронка идёт к ближнему краю, а не перетягивает середину */
+ var inside=ty>r.top&&ty<r.bottom,edge=ty-r.top<r.bottom-ty?r.top:r.bottom;
+ for(var j=0;j<=N;j++){
+  var y=r.top+r.height*j/N,d=cl(inside?Math.abs(y-edge)/r.height:Math.abs(y-ty)/max),m=smooth((t-.1-.26*d)/.64),f=bend*Math.pow(1-d,1.5);f=f+(1-f)*m;
+  var ny=y+(ty-y)*m;if(j&&ny<pts[j-1].y)ny=pts[j-1].y;
+  pts.push({y:ny,l:r.left+(o.x-tw/2-r.left)*f,w:r.width+(tw-r.width)*f});
+ }
+ for(var i=0;i<N;i++){
+  var A=pts[i],B=pts[i+1],H=g.h,H2=Math.max(.5,B.y-A.y),k=A.w/B.w,
+   a=A.w/r.width,b=(B.l*k-A.l)/H,e=((B.y+.4*H2/H)*k-(A.y))/H,q=(k-1)/H;
+  out.push('matrix3d('+[a,0,0,0, b,e,0,q, 0,0,1,0, A.l,A.y,0,1].join(',')+')');
+ }
+ return out;
+}
+/* все кадры считаются заранее, дальше анимацию ведёт видеочип без участия кода */
+function genie(g,o,from,to,done){
+ var keys=[],fade=[],dim=[],i,k;for(i=0;i<N;i++)keys.push([]);
+ for(k=0;k<=KEYS;k++){var u=k/KEYS,e=u*u*(3-2*u)*.5+u*.5,t=from+(to-from)*e,m=pose(g,o,t);
+  for(i=0;i<N;i++)keys[i].push({transform:m[i]});
+  fade.push({opacity:1-smooth((t-.84)/.16)});dim.push({opacity:1-smooth(t/.8)})}
+ var opt={duration:DUR,easing:'linear',fill:'both'},list=[],dead=false;
+ g.strips.forEach(function(s,n){s.style.transform=keys[n][0].transform;list.push(s.animate(keys[n],opt),s.animate(fade,opt))});
+ list.push(g.shade.animate(dim,opt));
+ list[0].onfinish=function(){if(!dead)done()};
+ return function(){dead=true;list.forEach(function(a){a.cancel()});g.root.remove()};
+}
+function light(){return !H.classList.contains('opt-fx')&&!H.classList.contains('opt-total')}
+
+function open(el,s){var p=target(el);s.anchor=null;
+ if(el.id==='mnov')s.anchor=document.getElementById('mnbtn');else if(Date.now()-tapAt<900)s.anchor=tap;
+ if(!p||rm.matches||!p.animate)return;
+ /* откуда: сама кнопка могла уже скрыться под окном, поэтому берём её положение */
+ var a=s.anchor,m=a&&(a.querySelector('.mnic')||a),r=m&&m.getBoundingClientRect(),o=r&&r.width?{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width}:null;
+ p.style.setProperty('transition','none');
+ if(p.getAnimations)p.getAnimations().forEach(function(n){try{n.finish()}catch(e){}});
+ s.tf=getComputedStyle(p).transform;
+ if(o&&light()){var g=makeGhost(el,p);
+  if(g){var prevOp=el.style.getPropertyValue('opacity'),prevPr=el.style.getPropertyPriority('opacity');
+   el.style.setProperty('opacity','0','important');calmDown(el);
+   var kill=genie(g,o,1,0,function(){stop(el)});
+   s.end=function(){kill();el.style.setProperty('opacity',prevOp,prevPr);if(!prevOp)el.style.removeProperty('opacity');p.style.removeProperty('transition');wake(el)};return}}
+ var f=small(p,o);if(!f){p.style.removeProperty('transition');return}
+ calmDown(el);
+ var mv=p.animate([f,FULL],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}),fade=p.animate([{opacity:0},{opacity:1}],{duration:180,easing:'linear'});
+ var done=function(){mv.cancel();fade.cancel();p.style.removeProperty('transition');wake(el)};
+ s.end=done;mv.onfinish=function(){stop(el)}}
+function close(el,s){
+ if(rm.matches||!el.animate)return;
+ /* из меню выбрали пункт: меню не должно сжиматься поверх открывшегося окна */
+ if(el.id==='mnov'&&tap&&Date.now()-tapAt<900&&tap.closest('.mnt,.rfb'))return;
+ var p=target(el);if(!p)return;
+ var old=el.getAttribute('style'),oldP=p.getAttribute('style');
+ [['display',s.display],['visibility','visible'],['opacity','1'],['pointer-events','none'],['transition','none'],['animation','none']].forEach(function(a){el.style.setProperty(a[0],a[1],'important')});
+ calmDown(el);
+ if(p!==el){p.style.setProperty('transition','none','important');p.style.setProperty('animation','none','important');p.style.setProperty('opacity','1','important');p.style.setProperty('visibility','visible','important')}
+ p.style.setProperty('transform',s.tf||'none','important');
+ var list=[];
+ function restore(){list.forEach(function(a){a.cancel()});var q=p===el?[[el,old]]:[[el,old],[p,oldP]];
+  /* сначала прячем без переходов, иначе игра проиграла бы своё закрытие второй раз */
+  q.forEach(function(x){x[0].setAttribute('style',(x[1]?x[1]+';':'')+'transition:none!important')});
+  q.forEach(function(x){getComputedStyle(x[0]).opacity;getComputedStyle(x[0]).visibility});
+  q.forEach(function(x){if(x[1]===null)x[0].removeAttribute('style');else x[0].setAttribute('style',x[1])});wake(el)}
+ /* меню могло пересобрать свои кнопки: ищем ту же по подписи */
+ var a=s.anchor;if(a&&!a.isConnected&&a.classList.contains('mnt'))a=[].filter.call(document.querySelectorAll('#mngrid .mnt'),function(b){return b.textContent===s.anchor.textContent})[0];
+ var o=spot(a);
+ if(o&&light()){var g=makeGhost(el,p);
+  if(g){el.style.setProperty('opacity','0','important');var kill=genie(g,o,0,1,function(){stop(el)});s.end=function(){kill();restore()};return}}
+ var f=small(p,o);if(!f){restore();return}
+ var t=o?360:260,main=p.animate([FULL,f],{duration:t,easing:o?'cubic-bezier(.5,0,.2,1)':'ease-in',fill:'forwards'});
+ list.push(main,p.animate(o?[{opacity:1},{opacity:1,offset:.6},{opacity:0}]:[{opacity:1},{opacity:0}],{duration:t,fill:'forwards'}));
+ if(p!==el){var bg=getComputedStyle(el).backgroundColor;list.push(el.animate([{backgroundColor:bg},{backgroundColor:'rgba(0,0,0,0)'}],{duration:t,fill:'forwards'}))}
+ s.end=restore;main.onfinish=function(){stop(el)}}
+function check(el){var s=seen.get(el);if(!s)return;
+ /* у части окон своё «out» перед закрытием: считаем это уже закрытием */
+ var v=el.classList.contains('show')&&!el.classList.contains('out');if(v===s.v)return;stop(el);s.v=v;
+ if(v){s.display=getComputedStyle(el).display;open(el,s)}else close(el,s)}
+function isWin(el){return el.nodeType===1&&(Object.prototype.hasOwnProperty.call(W,el.id)||el.classList.contains('modal'))}
+var mo=new MutationObserver(function(list){var q=new Set();list.forEach(function(m){if(m.type==='childList')[].forEach.call(m.addedNodes,function(n){if(isWin(n)&&!seen.has(n)){add(n,false);q.add(n)}});else q.add(m.target)});q.forEach(check)});
+function add(el,v){seen.set(el,{v:v,display:v?getComputedStyle(el).display:'flex',anchor:null});mo.observe(el,{attributes:true,attributeFilter:['class','style']})}
+function scan(){[].forEach.call(document.body.children,function(el){if(isWin(el)&&!seen.has(el))add(el,el.classList.contains('show'))})}
+mo.observe(document.body,{childList:true});scan();addEventListener('load',scan);
+
+/* разделы: блоки всплывают по очереди */
+[].forEach.call(document.querySelectorAll('#app main>section'),function(s){var was=s.classList.contains('hide');
+ new MutationObserver(function(){var h=s.classList.contains('hide');if(was&&!h&&!calm())[].slice.call(s.children,0,8).forEach(function(c,i){if(c.offsetWidth)c.animate([{opacity:0,translate:'0 22px',scale:'.94'},{opacity:1,translate:'0 0',scale:'1'}],{duration:480,delay:i*55,easing:'cubic-bezier(.2,1.25,.35,1)',fill:'backwards'})});was=h}).observe(s,{attributes:true,attributeFilter:['class']})});
+
+/* желе после нажатия */
+var down=null,x=0,y=0;
+addEventListener('pointerdown',function(e){down=e.target.closest&&e.target.closest('button:not(:disabled):not(.tabs button),.mg,#bal');x=e.clientX;y=e.clientY},{passive:true});
+addEventListener('pointercancel',function(){down=null},{passive:true});
+addEventListener('pointerup',function(e){var b=down;down=null;if(!b||calm()||Math.hypot(e.clientX-x,e.clientY-y)>10)return;
+ var big=b.offsetWidth>200,s=big?.4:1;
+ b.animate([{scale:1-.08*s+' '+(1-.08*s)},{scale:1+.07*s+' '+(1-.05*s),offset:.35},{scale:1-.03*s+' '+(1+.035*s),offset:.65},{scale:'1 1'}],{duration:460,easing:'ease-out'})},{passive:true});
+})();
+</script>
+<style id="lg4Css">/* v4.74: зелёная капля переплывает к выбранной вкладке */
+#lgDrop{background:radial-gradient(60% 45% at 50% 8%,rgba(255,255,255,.6),transparent 75%),linear-gradient(180deg,rgba(105,255,170,.72),rgba(45,210,120,.45) 55%,rgba(80,245,160,.7));box-shadow:var(--lg-rim),0 4px 22px rgba(61,220,132,.6)}
+#app .tabs button{transition:color .45s ease,scale .3s ease}
+</style>
+<style id="lg5Css">/* v4.76: плавное сворачивание окон и компактные «Номера» */
+[data-lg-anim]{will-change:transform}
+[data-lg-anim],[data-lg-anim] *,[data-lg-anim] *::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none}
+#mnov[data-lg-anim]{border-radius:32px}
+html.lg-moving #lgAura i,html.lg-moving #app .tabs::before{animation-play-state:paused}
+#p7 #plcard{padding:12px 14px}
+#p7 .plchw{margin:0 0 6px}
+#p7 .plchb{padding:7px 12px}
+#p7 #plluck{margin:0 0 7px;padding:6px 13px}
+#p7 #lkrow{margin:0 0 6px}
+#p7 .lkbtn{height:42px;min-height:0}
+#p7 #plstage{padding:8px 0 4px}
+#p7 #plinfo{padding:2px 0 0}
+#p7 .plhint{padding-top:8px}
+#p7 .plqty{margin-top:6px}
+#p7 #plgo{margin-top:9px;padding:12px}
+#p7 #plmsg{margin-top:5px;min-height:16px}
+</style>
+<style id="lg6Css">/* v4.77: «джинн» */
+.lgGhost{position:fixed;inset:0;z-index:100001;pointer-events:none;overflow:hidden}
+.lgShade{position:absolute;inset:0}
+.lgStrip{position:absolute!important;left:0;top:0;overflow:hidden;transform-origin:0 0;will-change:transform,opacity;contain:layout paint style}
+.lgGhost svg,.lgGhost svg *,.lgGhost .mnic{filter:none!important}
+.lgGhost .mnic,.lgGhost .mnic::before{box-shadow:inset 0 1px 1px rgba(255,255,255,.7)!important}
+.lgGhost .mnb,.lgGhost .mnbd{box-shadow:none!important}
+html.lg-moving #app *{animation-play-state:paused!important}
+.lgGhost *,.lgGhost *::before,.lgGhost *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important}
+.lgGhost .box,.lgGhost .dqm,.lgGhost #topBox,.lgGhost #achBox,.lgGhost #bpBox,.lgGhost #dlBox{background-color:#1b2134!important;box-shadow:var(--lg-rim)!important}
+</style>
