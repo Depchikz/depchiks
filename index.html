@@ -3278,7 +3278,7 @@ function upgProfView(p,name){pvFx();const prem=Array.isArray(p.bg)&&p.bg.include
  const wrap=document.createElement('div');wrap.className='pvw';
  const mk=(src,fi)=>{const c=src.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));const e=fxK(fi);c.querySelector('.bgfx').className='bgfx s'+e;c.dataset.fx=e;if(!c.querySelector('.fxo')){const o=document.createElement('div');o.className='fxo';c.insertBefore(o,c.children[1])}return c};
  const c1=mk($('pc1'),0);c1.classList.add('pvpc1');
- {const pe=c1.querySelector('.pidn');if(pe)pe.textContent=(Number.isInteger(p.id)&&p.id>0)?'id:'+p.id:'id:N'}
+ {const pe=c1.querySelector('.pidn');if(pe)pe.textContent='id:N'}
   const nk=c1.querySelector('.nick');nk.className='nick';nk.removeAttribute('style');nk.textContent=String(p.n||name).slice(0,20);
  const nc=Number.isInteger(p.nc)?p.nc:-1;if(nc>=0&&NICK_COLORS[nc]&&(NICK_COLORS[nc][3]||prem)){const c=NICK_COLORS[nc];nk.classList.add('nickfx');if(c[3]){nk.classList.add('flat');nk.style.backgroundImage='none';nk.style.webkitTextFillColor=c[1]}else nk.style.backgroundImage=c[1];nk.style.setProperty('--ng',c[2])}
  const nm=Number.isInteger(p.nm)?p.nm:-1,mm=NM[nm],me=c1.querySelector('.nmedal');me.innerHTML='';me.removeAttribute('style');me.className='nmedal';const nf=nickSnap(p.nf),NN=window.__nft,nfh=(nf&&NN)?NN.mini(nf):'';
@@ -3345,7 +3345,7 @@ var verifiedPublicSelf=false;
 var ceoPublicSelf=false;
 var ownerPublicSelf=false;
 var acctNoSelf=0;
-function renderAcctNo(){var e=document.getElementById('pidn');if(e)e.textContent=acctNoSelf>0?'id:'+acctNoSelf:'id:N'}
+function renderAcctNo(){var e=document.getElementById('pidn');if(e)e.textContent='id:N'}
 var helperPublicSelf=false;
 /* ===== Серверные часы: срок PREMIUM не зависит от времени на устройстве ===== */
 var TC=(function(){
