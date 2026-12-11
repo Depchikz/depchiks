@@ -2439,6 +2439,7 @@ const $=id=>document.getElementById(id);
 let compactMoneyMode=false;try{compactMoneyMode=localStorage.getItem('upg_numfmt_v1')==='letters'}catch(e){}
 const compactNum=(value,fixed=false)=>{let n=Number(value)||0,sign=n<0?'-':'',a=Math.abs(n);if(!compactMoneyMode)return sign+(fixed?a.toFixed(2):a.toLocaleString('ru-RU',{maximumFractionDigits:2}));if(a<1000)return sign+(fixed?a.toFixed(2):a.toLocaleString('ru-RU',{maximumFractionDigits:2}));const units=[['K',1e3],['M',1e6],['B',1e9],['T',1e12],['Qa',1e15],['Qi',1e18]];let i=0;while(i<units.length-1&&a>=units[i+1][1])i++;let v=a/units[i][1];if(v>=999.995&&i<units.length-1){i++;v=a/units[i][1]}return sign+v.toFixed(2)+units[i][0]};
 const fmt=n=>compactNum(Math.floor(Number(n)||0))+' ₽';
+function dispNum(n){return compactNum(Math.round(Number(n)||0))}
 const fullNumFmt=n=>{let v=Math.floor(Number(n)||0),sign=v<0?'-':'';return sign+String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
 /* Множитель не сокращаем до K/M/B: разделяем тысячи пробелом. */
 const multFmt=n=>{let v=Number(n);if(!Number.isFinite(v))v=0;let sign=v<0?'-':'';let a=Math.abs(v),parts=a.toFixed(2).replace(/0+$/,'').replace(/\.$/,'').split('.');parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return sign+parts[0]+(parts[1]?'.'+parts[1]:'')};
@@ -2980,7 +2981,7 @@ const lvOffOf=l=>Math.min(XC_FEE,lvSum(l,2))/10;   /* скидка уровня 
 const xcNet=(a,p)=>{const g=Math.floor(a*p);return g-Math.ceil(g*Math.round(lvFeeNow()*10)/1000)};
 const lvBuyLim=()=>lvLimOf(lvOf(tonBought));
 const lvFmt=n=>compactNum(Math.floor(n+1e-9));
-const lvInt=n=>Math.round(n).toLocaleString('ru-RU');
+const lvInt=n=>compactNum(Math.round(n));
 const lvPct=n=>String(Math.round(n*10)/10).replace('.',',')+'%';
 /* ----- значки: уровни 1–4 круг, 5–8 квадрат, 9–12 ромб, 13–16 щит, 17–20 шестиугольник, 21–24 пламя, 25–28 кристалл, 29–32 звезда, 33–36 корона, 37–40 драконий герб; внутри каждой формы значок становится богаче ----- */
 const lvStar=(n,R,r,cx,cy)=>{let p=[];for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,k=i%2?r:R;p.push((cx+Math.cos(a)*k).toFixed(2)+','+(cy+Math.sin(a)*k).toFixed(2))}return p.join(' ')};
@@ -4555,7 +4556,7 @@ var rbusy=false;
  try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.n>=0&&j.s>=0)stat={n:Math.floor(j.n),s:Math.floor(j.s)}}catch(e){}
  const lite=()=>{if(window.__optFx||window.__optTotal)return true;try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
  let popT=0;
- function paint(pop){const pv=payTotal();$('klpay').textContent='+'+fmt(pv);btn.setAttribute('aria-label','Кликнуть и получить '+pv+' рублей');$('klcnt').textContent=stat.n.toLocaleString('ru-RU');$('klsum').textContent=fmt(stat.s);
+ function paint(pop){const pv=payTotal();$('klpay').textContent='+'+fmt(pv);btn.setAttribute('aria-label','Кликнуть и получить '+pv+' рублей');$('klcnt').textContent=compactNum(stat.n);$('klsum').textContent=fmt(stat.s);
   if(pop){const tn=performance.now();if(tn-popT>140){popT=tn;['klcnt','klsum'].forEach(i=>{const e=$(i);e.classList.remove('klpop');void e.offsetWidth;e.classList.add('klpop')})}}}
  function prune(t){while(hits.length&&t-hits[0]>=1000)hits.shift()}
  function meter(){clearTimeout(meterT);const t=performance.now();prune(t);const n=hits.length,L=lim(),full=n>=L;
@@ -4601,7 +4602,7 @@ var rbusy=false;
  mDraw();
  function heat(){clearTimeout(comboT);streak++;try{window.__achClk&&__achClk('c',streak)}catch(e){}$('klcard').style.setProperty('--heat',Math.min(1,streak/30).toFixed(2));
   mSet(cmMul(streak));
-  if(streak>=5){cmNum.textContent='🔥 Серия '+streak.toLocaleString('ru-RU');combo.classList.add('on')}
+  if(streak>=5){cmNum.textContent='🔥 Серия '+compactNum(streak);combo.classList.add('on')}
   comboT=setTimeout(()=>{streak=0;mSet(1);paint(false);combo.classList.remove('on');$('klcard').style.setProperty('--heat','0')},850)}
  function deny(){wrap.classList.remove('klno');void wrap.offsetWidth;wrap.classList.add('klno');clearTimeout(noT);noT=setTimeout(()=>wrap.classList.remove('klno'),330);
   const t=performance.now();if(t-noSnd>700){noSnd=t;try{SFX.deny()}catch(e){}}}
@@ -4617,7 +4618,7 @@ var rbusy=false;
   try{SFX.clicker(streak)}catch(e){}
   try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
   if(!lite())burst(x,y,3+Math.min(4,Math.floor(streak/8)),8,1);
-  if(stat.n%100===0){const e=document.createElement('div');e.className='klbig';e.textContent=stat.n.toLocaleString('ru-RU')+' кликов!';stage.appendChild(e);setTimeout(()=>e.remove(),1400);
+  if(stat.n%100===0){const e=document.createElement('div');e.className='klbig';e.textContent=compactNum(stat.n)+' кликов!';stage.appendChild(e);setTimeout(()=>e.remove(),1400);
    try{SFX.cash(8)}catch(e2){}if(!lite()){burst(W/2,H/2,34,40,1.25)}}}
  /* только настоящие нажатия: мышь, палец, Enter / пробел (удержание клавиши не повторяет клик) */
  btn.addEventListener('pointerdown',e=>{if(!e.isTrusted||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();click(e.clientX,e.clientY)});
@@ -4647,7 +4648,7 @@ var rbusy=false;
   if(aMs()>=1000||aN%4===0)try{SFX.clicker(0)}catch(e){}
   aN++;
   if(!lite()&&aMs()>=600)burst(x,y,2,5,.8);
-  if(stat.n%100===0){const e=document.createElement('div');e.className='klbig';e.textContent=stat.n.toLocaleString('ru-RU')+' кликов!';stage.appendChild(e);setTimeout(()=>e.remove(),1400);
+  if(stat.n%100===0){const e=document.createElement('div');e.className='klbig';e.textContent=compactNum(stat.n)+' кликов!';stage.appendChild(e);setTimeout(()=>e.remove(),1400);
    try{SFX.cash(8)}catch(e2){}if(!lite()){burst(W/2,H/2,34,40,1.25)}}
   return true}
  /* работает только пока «Кликер» открыт и вкладка видна: вышел из мини-игры — автоклик остановился */
@@ -4827,7 +4828,7 @@ function plHints(item){const p=item.p,T=item.t,h=[0,0,0,0,0,0,0,0];if(T<1)return
  const order=[0,1,2,3,4,5,6,7].sort((a,b)=>w[b]-w[a]);
  const lv=[null,[1,1],[2,1,1],[3,2,2,1],[4,4,3,3,2,1],[5,5,5,4,4,3,3,3],[6,6,6,6,6,6,6,6],[7,7,7,7,7,7,7,7]][T];
  lv.forEach((x,k)=>{h[order[k]]=x});return h}
-function plChStr(c){const s=(Math.round(c*10)/10).toFixed(1).replace(/\.0$/,''),a=s.split('.');a[0]=a[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return '1 в '+a.join('.')}
+function plChStr(c){if(typeof compactMoneyMode!=='undefined'&&compactMoneyMode&&c>=1000)return '1 в '+compactNum(Math.round(c));const s=(Math.round(c*10)/10).toFixed(1).replace(/\.0$/,''),a=s.split('.');a[0]=a[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return '1 в '+a.join('.')}
 function plStagePlates(){return Array.from($('plstage').querySelectorAll('.plate'))}
 function plSlots(plate){return Array.prototype.slice.call((plate||$('plplate')).querySelectorAll('.plc'))}
 function plPrep(count=1){const stage=$('plstage'),base=$('plplate');stage.classList.toggle('multi',count>1);$('plcard').classList.remove('sxmode');stage.querySelectorAll('.plate').forEach((el,i)=>{if(i>0)el.remove()});
@@ -6821,7 +6822,7 @@ g('chatX').onclick=close;btn.onclick=send;
 
 /* v2.7: шансы выпадения номеров */
 (function(){
- function fm(n){if(n<10)return (Math.round(n*100)/100).toString();if(n<100)return (Math.round(n*10)/10).toString().replace(/\.0$/,'');return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+ function fm(n){if(n<10)return (Math.round(n*100)/100).toString();if(n<100)return (Math.round(n*10)/10).toString().replace(/\.0$/,'');return typeof compactNum==='function'?compactNum(Math.round(n)):Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
  function chances(luckPct,md,ev){const l=luckPct/100,w=PLT.map((x,i)=>x.p*(i>=2?(1+l)*(ev||1)*(md===2?1e4*Math.pow(10,Math.min(i,6)-2):md===1?100:1):1)),sum=w.reduce((a,b)=>a+b,0);return w.map(x=>sum/x)}
  function draw(){
   const box=document.getElementById('plchl');if(!box)return;
@@ -7746,7 +7747,7 @@ html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!importa
  function winStart(){return Math.min(Math.floor((curDay()-1)/7)*7+1,24)}
 
  /* ---- форматирование ---- */
- function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
+ function num(n){return typeof compactNum==='function'?compactNum(Math.round(Number(n)||0)):String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
  function short(n){return n>=1e6?(n/1e6)+'M':n>=1e3?(n/1e3)+'K':String(n)}
  function pl(n,a,b,c){var m=n%100,k=n%10;return(m>=11&&m<=14)?c:(k===1?a:(k>=2&&k<=4?b:c))}
  function kind(r){if(r.p)return{c:'p',ic:ICO_P,v:PS[r.p],x:r.t?'+'+short(r.t):''};if(r.t)return{c:'t',ic:ICO_T,v:short(r.t),x:''};return{c:'m',ic:ICO_M,v:short(r.m),x:''}}
@@ -8469,7 +8470,8 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function sp(n){return String(Math.floor(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
- function rub(n){return sp(n)+' ₽'}
+ function dsp(n){return typeof compactNum==='function'?compactNum(Math.floor(Number(n)||0)):sp(n)}
+ function rub(n){return dsp(n)+' ₽'}
  function sfx(n,a){try{SFX[n](a)}catch(e){}}
  function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
  var IC_SW='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>';
@@ -8715,7 +8717,7 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
    T.lastOt=sg2;
   }
   T.otV=od.v;
-  var ot=$('trOtT'),otv=sp(offTk(od));if(ot.textContent!==otv){ot.textContent=otv;ot.classList.remove('flash');void ot.offsetWidth;if(!force)ot.classList.add('flash')}
+  var ot=$('trOtT'),otv=dsp(offTk(od));if(ot.textContent!==otv){ot.textContent=otv;ot.classList.remove('flash');void ot.offsetWidth;if(!force)ot.classList.add('flash')}
   if(document.activeElement!==$('trTk')){var wt=T.esc.tk?sp(T.esc.tk):'';if($('trTk').value!==wt)$('trTk').value=wt}
   if(document.activeElement!==$('trMon')){var want=T.esc.m?sp(T.esc.m):'';if($('trMon').value!==want)$('trMon').value=want}
  }
@@ -8808,8 +8810,8 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
   var b=$('trResB'),why=t.why;
   if(ok){
    var gave=t.esc,h='<div class="ck">'+IC_OK+'</div><h4>Трейд завершён!</h4><p>Обмен с @'+esc(t.otN)+' прошёл успешно</p>';
-   h+='<div class="trrg"><small>Ты получил</small>'+(res.got.m?'<div class="mn">+'+rub(res.got.m)+'</div>':'')+(res.got.tk?'<div class="mn tkl">+'+sp(res.got.tk)+' билетиков</div>':'')+(res.got.items.length||!(res.got.m||res.got.tk)?itemsHtml(res.got.items):'')+'</div>';
-   h+='<div class="trrg"><small>Ты отдал</small>'+(gave.m?'<div class="mn">−'+rub(gave.m)+'</div>':'')+(gave.tk?'<div class="mn tkl">−'+sp(gave.tk)+' билетиков</div>':'')+(gave.items.length||!(gave.m||gave.tk)?itemsHtml(gave.items,res.got.items.length):'')+'</div>';
+   h+='<div class="trrg"><small>Ты получил</small>'+(res.got.m?'<div class="mn">+'+rub(res.got.m)+'</div>':'')+(res.got.tk?'<div class="mn tkl">+'+dsp(res.got.tk)+' билетиков</div>':'')+(res.got.items.length||!(res.got.m||res.got.tk)?itemsHtml(res.got.items):'')+'</div>';
+   h+='<div class="trrg"><small>Ты отдал</small>'+(gave.m?'<div class="mn">−'+rub(gave.m)+'</div>':'')+(gave.tk?'<div class="mn tkl">−'+dsp(gave.tk)+' билетиков</div>':'')+(gave.items.length||!(gave.m||gave.tk)?itemsHtml(gave.items,res.got.items.length):'')+'</div>';
    h+='<button type="button" class="trgo" id="trResX">Отлично!</button>';
    b.className='trresb';b.innerHTML=h;sfx('win',1);vib([40,50,90]);try{window.dqEvent&&dqEvent('trade',1)}catch(e){}
    setTimeout(function(){burst()},350);
@@ -8818,7 +8820,7 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
    var txt=why==='mine'?'Ты отклонил(а) трейд':why==='gone'?'@'+esc(t.otN)+' вышел(а) из трейда':why==='net'?'Пропала связь с сервером':'@'+esc(t.otN)+' отклонил(а) трейд';
    var back=(res.back.m>0||res.back.tk>0||res.back.items.length);
    var h2='<div class="ck">'+IC_NO+'</div><h4>Трейд отменён</h4><p>'+txt+'</p>';
-   if(back)h2+='<div class="trrg"><small>Возвращено тебе</small>'+(res.back.m?'<div class="mn">+'+rub(res.back.m)+'</div>':'')+(res.back.tk?'<div class="mn tkl">+'+sp(res.back.tk)+' билетиков</div>':'')+(res.back.items.length?itemsHtml(res.back.items):'')+'</div>';
+   if(back)h2+='<div class="trrg"><small>Возвращено тебе</small>'+(res.back.m?'<div class="mn">+'+rub(res.back.m)+'</div>':'')+(res.back.tk?'<div class="mn tkl">+'+dsp(res.back.tk)+' билетиков</div>':'')+(res.back.items.length?itemsHtml(res.back.items):'')+'</div>';
    h2+='<button type="button" class="trgo alt" id="trResX">Закрыть</button>';
    b.className='trresb bad';b.innerHTML=h2;sfx('deny');vib(60);
   }
@@ -9160,7 +9162,7 @@ div.trmon{min-height:41px;display:flex;align-items:center;color:#ffe08a}
  /* каждый выпавший номер попадает в индекс в момент показа результата */
  (function(){var o=window.plReveal;if(typeof o!=='function')return;
   window.plReveal=function(items){try{var a=Array.isArray(items)?items:[items],fresh2=[],was=(ixB(),__ixAct.slice());a.forEach(function(it){if(add(it,true))fresh2.push(it)});if(fresh2.length){sv();dot();setTimeout(function(){toast(fresh2)},1300);var nw=__ixAct.filter(function(x){return was.indexOf(x)<0});if(nw.length)setTimeout(function(){toastTxt('\uD83C\uDF81 Бонус открыт: '+bt(IXBON[nw[0]])+(nw.length>1?' (+ещё '+(nw.length-1)+')':''))},4100)}}catch(e){}return o.apply(this,arguments)}})();
-  function nf(v){return String(v).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  function nf(v){if(typeof compactMoneyMode!=='undefined'&&compactMoneyMode&&Number(v)>=1000)return compactNum(Number(v));return String(v).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
  function pl(n,a,b,c){var m=n%100,d=n%10;return m>10&&m<20?c:d===1?a:d>1&&d<5?b:c}
  function bt(b){var v=nf(b.v);return b.k==='inv'?'+'+v+' '+pl(b.v,'слот','слота','слотов')+' инвентаря':b.k==='pod'?'+'+v+' '+pl(b.v,'место','места','мест')+' в подиуме':b.k==='luck'?'+'+v+'% удачи для редких номеров':b.k==='pass'?'+'+v+'% к общему бонусу':'+'+v+'% к заработку на подиуме'}
  var BI={inv:'\uD83C\uDF92',pod:'\uD83C\uDFC6',luck:'\uD83C\uDF40',pass:'\uD83D\uDCB0',podinc:'\uD83D\uDCC8'};
@@ -9722,7 +9724,7 @@ document.body.appendChild(ov);
 var $=function(i){return document.getElementById(i)},btn=$('clkbtn');
 
 var TK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2a2 2 0 0 1 0-6V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 6v12" stroke-dasharray="2 2.4"/></svg>';
-function rn(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
+function rn(n){if(typeof compactNum==='function')return compactNum(Math.floor(n));return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
 function mn(m){return m<60?m+' мин':(m%60?Math.floor(m/60)+' ч '+m%60+' мин':m/60+' ч')}
 function rtxt(r){return r[1]==='m'?rn(r[2])+' ₽':r[2]+' '+(r[2]%10===1&&r[2]%100!==11?'билетик':(r[2]%10>=2&&r[2]%10<=4&&(r[2]%100<10||r[2]%100>=20)?'билетика':'билетиков'))}
 function can(i){return S.t>=RW[i][0]*60&&S.c.indexOf(i)<0}
@@ -11276,7 +11278,7 @@ var MK_HTML='<div class="hfull nft-ov" id="nftMkOv" aria-hidden="true"><div clas
  +'<div class="nft-pop" id="nftSold"><div class="pb"><div class="pe">💰</div><h3>NFT продан!</h3><div id="soldL"></div><div class="pt" id="soldT"></div><button type="button" id="soldOk">Отлично</button></div></div>';
 var mk={on:false,tab:'all',lots:{},loaded:false,err:'',busy:false,tm:0};
 function myUid(){var s=sh();try{return(s&&s.uid())||''}catch(e){return ''}}
-function fmtP(p){return Number(p).toLocaleString('ru-RU')}
+function fmtP(p){return compactNum(Number(p))}
 function itemOf(slot){var n=st.upg[slot],k=colOf(slot).off+n,r=n?st.up[k]:null;return r?crOv({s:+slot,n:+n,m:r.m|0,b:r.b|0,p:r.p|0,cr:st.cr[k]?1:0}):{s:+slot,n:0}}
 function isMyLot(slot){var l=mk.lots[slot];return !!l&&l.u===myUid()}
 function mkBadge(slot){return isMyLot(slot)?'<span class="mkbadge">На продаже · '+fmtP(mk.lots[slot].p)+'</span>':''}
@@ -13224,8 +13226,8 @@ html.opt-fx .achtoast::before,html.opt-fx .achrow.got .achic::after{animation:no
     st.sr=1;save();check()}).catch(function(){}).then(function(){srvBusy=false})}
   function klN(){try{var o=JSON.parse(localStorage.getItem('upg_kl_v1')||'null');return o&&+o.n||0}catch(e){return 0}}
   function clk(){return Math.max(st.k||0,klN())}
-  function clkP(v,a){return 'Кликов: '+Math.floor(Math.min(v,a.g)).toLocaleString('ru-RU')+' / '+a.g.toLocaleString('ru-RU')}
-  function cmbP(v,a){return 'Лучшее комбо: '+Math.floor(Math.min(v,a.g)).toLocaleString('ru-RU')+' / '+a.g.toLocaleString('ru-RU')}
+  function clkP(v,a){return 'Кликов: '+compactNum(Math.floor(Math.min(v,a.g)))+' / '+compactNum(a.g)}
+  function cmbP(v,a){return 'Лучшее комбо: '+compactNum(Math.floor(Math.min(v,a.g)))+' / '+compactNum(a.g)}
   /* --- список достижений: по сложности, от лёгких к сложным --- */
   var D=[
    /* очень легко */
@@ -15853,8 +15855,9 @@ html.lg-off .mndots .on i{background:var(--ac)}
  function tix(){try{return window.__shopGet?window.__shopGet():0}catch(e){return 0}}
  function num(v){return Number(String(v).replace(/\D/g,''))||0}
  function sp(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
- function rub(n){return sp(n)+' ₽'}
- function reward(m,t){var a=[];if(m)a.push(rub(m));if(t)a.push(sp(t)+' 🎟');return a.join(' + ')}
+ function dsp(n){return typeof compactNum==='function'?compactNum(Math.floor(Number(n)||0)):sp(n)}
+ function rub(n){return dsp(n)+' ₽'}
+ function reward(m,t){var a=[];if(m)a.push(rub(m));if(t)a.push(dsp(t)+' 🎟');return a.join(' + ')}
  async function get(k){return S().getJ('/promos/'+k+'.json')}
  function payOut(m,t){if(m){money+=m;showMoney(1500)}if(t&&window.__shopGive)window.__shopGive(t);save()}
  function payIn(m,t){if(m){money-=m;showMoney(1200)}if(t&&window.__shopGive)window.__shopGive(-t);save()}
@@ -15892,10 +15895,10 @@ html.lg-off .mndots .on i{background:var(--ac)}
   var d=data(),n=step===1?1:d.n,cm=Math.ceil(d.m*n*MULT),ct=Math.ceil(d.t*n*MULT);
   if(!d.m&&!d.t)return' ';
   if(d.m>MAXM)return'Слишком большая сумма';
-  if(d.t>MAXT)return'Максимум '+sp(MAXT)+' билетиков за активацию';
+  if(d.t>MAXT)return'Максимум '+dsp(MAXT)+' билетиков за активацию';
   if(n<1||n>MAXN)return'Активаций может быть от 1 до '+MAXN;
   if(cm>0&&cm>money)return'Не хватает денег: нужно '+rub(cm);
-  if(ct>tix())return'Не хватает билетиков: нужно '+sp(ct);
+  if(ct>tix())return'Не хватает билетиков: нужно '+dsp(ct);
   if(step>1){var k=$('prCode').value;if(k&&k.length<4)return'Название слишком короткое';if(k&&(reserved(k)||load().some(function(x){return x.k===k})))return'Такой код уже занят'}
   return'';
  }
@@ -15903,13 +15906,13 @@ html.lg-off .mndots .on i{background:var(--ac)}
  function paint(){
   var d=data(),step=+view||0;
   ov.querySelectorAll('.prchips').forEach(function(c){var v=num($(c.dataset.for).value);c.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===v)})});
-  $('prBal').textContent='У тебя: '+rub(Math.max(0,money))+' · '+sp(tix())+' 🎟';
+  $('prBal').textContent='У тебя: '+rub(Math.max(0,money))+' · '+dsp(tix())+' 🎟';
   $('prTotal').innerHTML='Спишется: <b></b>';$('prTotal').querySelector('b').textContent=reward(d.cm,d.ct)||'0 ₽';
   if(step===3){
    fill($('prCp'),code,d);
    var r=$('prRec').querySelectorAll('b');
    r[0].textContent=reward(d.m*d.n,d.t*d.n);r[1].textContent=reward(d.cm-d.m*d.n,d.ct-d.t*d.n);r[2].textContent=reward(d.cm,d.ct);
-   r[3].textContent=rub(Math.max(0,money-d.cm))+' · '+sp(Math.max(0,tix()-d.ct))+' 🎟';
+   r[3].textContent=rub(Math.max(0,money-d.cm))+' · '+dsp(Math.max(0,tix()-d.ct))+' 🎟';
   }
   if(step){
    var er=check(step);msg(er.trim());
@@ -16013,7 +16016,7 @@ html.lg-off .mndots .on i{background:var(--ac)}
    patchItem(k,{p:0});
    try{SFX.win(2);boom(70)}catch(e){}
    made=k;fill($('prDn'),k,c);busy=false;show('done');
-  }catch(e){back='Ошибка связи. Если код не создался, траты вернутся'}
+  }catch(e){try{console.warn('promo create',e)}catch(_){}var why=String(e&&(e.message||e.status||e)||'').slice(0,60);back='Ошибка связи'+(why?' ('+why+')':'')+'. Если код не создался, траты вернутся'}
   finally{
    busy=false;
    if(back){show('2');fail(back)}
