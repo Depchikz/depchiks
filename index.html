@@ -30,7 +30,7 @@
 
 <script>/* запрет зума: iOS игнорирует user-scalable=no */
 (function(){var d=document,p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(n){d.addEventListener(n,p,{passive:false})});d.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});d.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false})})();</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="516"><title>Upgrader v5.08</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="522"><title>Upgrader v5.25</title>
 <script>
 /* v4.49: защита от нескольких вкладок. Раньше каждая вкладка держала свои деньги в памяти и перезаписывала сохранение,
    из-за чего траты/выигрыши из другой вкладки терялись или «воскресали». Теперь сохранять может только вкладка-владелец:
@@ -1758,7 +1758,7 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
 
 
 <div id="app">
- <div class="top"><div class="ver">v5.24</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="tgbtn" aria-label="Telegram" data-ro-ok></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
+ <div class="top"><div class="ver">v5.25</div><button class="codebtn" id="codebtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="tgbtn" aria-label="Telegram" data-ro-ok></button><button class="codebtn cdbtn" id="cdbtn" aria-label="Коды"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-1-4-5-4-5-1.5S11 9 12 9zm0 0c1-4 5-4 5-1.5S13 9 12 9z"/></svg></button><button class="codebtn trfbtn" id="trfbtn" aria-label="Переводы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/></svg></button><button class="codebtn xcbtn" id="xcbtn" aria-label="Биржа"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></button><button class="codebtn sndbtn" id="sndbtn" aria-label="Звук" title="Звук"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wv" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button><button class="codebtn ixbtn" id="ixbtn" aria-label="Индекс" title="Индекс"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><i class="ixdot"></i></button><button class="codebtn clkbtn" id="clkbtn" aria-label="Награды за время" title="Награды за время"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12l3.6 2"/></svg></button><div id="bal">0 ₽</div><div class="balton" id="balton"><span id="tonv2">0.00</span><svg class="tonic" viewBox="0 0 56 56" width="13" height="13"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path fill="#fff" d="M37.5603 15.6277H18.4386C14.9228 15.6277 12.6944 19.4202 14.4632 22.4861L26.2644 42.9409C27.0345 44.2765 28.9644 44.2765 29.7345 42.9409L41.5381 22.4861C43.3045 19.4251 41.0761 15.6277 37.5627 15.6277H37.5603ZM26.2548 36.8068L23.6847 31.8327L17.4833 20.7414C17.0742 20.0315 17.5795 19.1218 18.4362 19.1218H26.2524V36.8092L26.2548 36.8068ZM38.5108 20.739L32.3118 31.8351L29.7417 36.8068V19.1194H37.5579C38.4146 19.1194 38.9199 20.0291 38.5108 20.739Z"/></svg></div><div class="tick" id="tick"><span id="tt">+100 ₽</span> через <b id="tn">6</b></div><div class="tbar"><i id="tbi"></i></div><div class="tick tpod off" id="tpod"><span id="pt2">Подиум пуст</span><span id="pw2"> через <b id="pn2">60</b></span></div><div class="tbar tbp"><i id="pbi"></i></div></div>
  <div id="evPill" aria-live="polite"></div>
  <style id="dtg-css">
 .top #tgbtn{display:none!important}
@@ -1793,7 +1793,7 @@ html.opt-fx .klrays,html.opt-fx .klhalo{display:none}
    <div class="card pfx nfxc" id="pc5"><div class="bgfx s0" id="bgfx5"></div><div class="nfbh"><h3>NFT</h3><span class="nfbr"><span class="nfbc" id="nfbc"></span><button type="button" class="nfba" id="nfbAdd" aria-label="Выбрать NFT для профиля">+</button></span></div><div class="nfbg" id="nfbg"><div class="nfbe">Загружаю…</div></div></div>
    <div class="card pfx" id="pc2"><div class="bgfx s0" id="bgfx2"></div><h3>Лучшая победа</h3><div class="bw" id="bw">—</div><div class="bc" id="bc">Шанс: —</div></div>
    <div class="card hist pfx" id="pc3"><div class="bgfx s0" id="bgfx3"></div><div class="hh"><h3>История ставок</h3><button class="hbtn" id="hopen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><div id="hl"></div></div>
-  <div class="card pfx pvc3" id="pc4"><div class="bgfx s0" id="bgfx4"></div><div class="pvph">Подиум</div><div class="pvpod" id="pc4pod"></div></div>
+  <div class="card pfx pvc3" id="pc4"><div class="bgfx s0" id="bgfx4"></div><h3>Подиум</h3><div class="pvpod" id="pc4pod"></div></div>
    </section>
   <section id="p2" class="hide">
    <button class="back" id="b2">‹ Мини игры</button>
@@ -3327,7 +3327,7 @@ function upgProfView(p,name){pvFx();const prem=Array.isArray(p.bg)&&p.bg.include
  const row=(a,b,fn)=>{const r=document.createElement('div');r.className='pr';const x=document.createElement('span'),y=document.createElement('span');x.textContent=a;y.textContent=b;r.append(x,y);if(fn){r.classList.add('tap');r.onclick=fn}c4.appendChild(r)};
  
  const pod=Array.isArray(p.pod)?p.pod.filter(i=>i&&typeof i.p==='string'&&i.p.length===8&&PLT[i.t]).slice(0,6):[];
- {const h=document.createElement('div');h.className='pvph';h.textContent='Подиум';c4.appendChild(h);const w=document.createElement('div');w.className='pvpod';w.innerHTML=pod.map(i=>{const kk=/^[a-z]{2}$/.test(i.k)?i.k:'ru';return '<div class=\"pvpi\">'+plMini(i.p.replace(/[^0-9A-Za-zА-Яа-яЁё\u0391-\u03C9]/g,'?'),i.t,kk)+plFl(kk)+'</div>'}).join('');c4.appendChild(w)}
+ {const h=document.createElement('h3');h.textContent='Подиум';c4.appendChild(h);const w=document.createElement('div');w.className='pvpod';w.innerHTML=pod.map(i=>{const kk=/^[a-z]{2}$/.test(i.k)?i.k:'ru';return '<div class=\"pvpi\">'+plMini(i.p.replace(/[^0-9A-Za-zА-Яа-яЁё\u0391-\u03C9]/g,'?'),i.t,kk)+plFl(kk)+'</div>'}).join('');c4.appendChild(w)}
  wrap.appendChild(c4);
  return wrap}
 function tonUpd(){const s=compactNum(Math.max(0,Number(ton)||0),true);['tonv','tonv2'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=s})}
@@ -3493,12 +3493,13 @@ function svStatus(){let ok=true;try{localStorage.setItem('_t','1');localStorage.
  const e=$('sv');e.style.color=ok?'var(--ac)':'var(--bad)';e.textContent=ok?'Автосохранение включено'+(lastSave?' · '+lastSave:''):'Автосохранение недоступно в этом режиме. Открой игру в Safari или Chrome.'}
 /* серверная часть сброса: PREMIUM и NFT владельца (ник и аккаунт остаются). Ошибки правил БД не ломают сброс */
 async function wipeServer(){
- serverPremUntil=0;
+ serverPremUntil=0;helperPublicSelf=verifiedPublicSelf=ceoPublicSelf=ownerPublicSelf=false;window.__lastPremPub=undefined;try{bdgRender();premUi()}catch(e){}
  try{
   const S=window.__shop;if(!S||!S.ready()||!S.isMine())return;
   const k=S.key(S.nick()),uid=S.uid(),del=p=>S.api(p,{method:'DELETE'}).catch(()=>{});
   try{await S.api('/saves_bak/'+uid+'/w.json',{method:'PUT',body:JSON.stringify({ts:{'.sv':'timestamp'}})})}catch(e){}
-  await del('/premSelf/'+k+'.json');await del('/badges/'+k+'/prem.json');
+  await del('/premSelf/'+k+'.json');
+  for(const b of ['badges','helperPublic','verifiedPublic','ceoPublic','ownerPublic'])await del('/'+b+'/'+k+'.json');
   /* серверные данные вне сейва: неполученные подарки и заметки к ним */
   for(const grp of ['gifts','notes']){try{const g=await S.getJ('/'+grp+'/'+k+'.json')||{};for(const id of Object.keys(g))await del('/'+grp+'/'+k+'/'+id+'.json')}catch(e){}}
   try{
@@ -4016,7 +4017,7 @@ const CK='upg_custom_v1';let svTT;
 function svToast(){const t=$('svToast');t.classList.add('show');clearTimeout(svTT);svTT=setTimeout(()=>t.classList.remove('show'),1500)}
 function saveCustom(flash){try{localStorage.setItem(CK,JSON.stringify({n:$('nick').textContent,nc:nickColor,nm:nickMedal,nf:nickNft,ad:avaDeco,fr:avaFrame,a:$('ava').dataset.img||'',t:Date.now()}));lastSave=new Date().toLocaleTimeString('ru-RU')}catch(e){}if(flash)svToast()}
 function loadCustom(){try{const d=JSON.parse(localStorage.getItem(CK)||'null');if(!d)return;
- if(typeof d.n==='string'&&d.n.trim())$('nick').textContent=d.n.trim().slice(0,16);
+ if(typeof d.n==='string'&&d.n.trim())$('nick').textContent=d.n.trim().slice(0,20);
  if(Number.isInteger(d.nc)&&d.nc>=-1&&d.nc<NICK_COLORS.length)nickColor=d.nc;
  if(Number.isInteger(d.ad)&&d.ad>=-1&&d.ad<AVD.length)avaDeco=d.ad;
  if(Number.isInteger(d.fr)&&d.fr>=-1&&d.fr<FR.length)avaFrame=d.fr;
@@ -6200,7 +6201,8 @@ g('chatX').onclick=close;btn.onclick=send;
   if(k===me){sMsg('Нельзя отправить самому себе');return}
   var digits=sendAmt.value.replace(/[^0-9]/g,'');
   var amt=digits?Number(digits):0;
-  if(!(amt>=1)||!Number.isSafeInteger(amt)){sMsg('Введите сумму');return}
+  if(!(amt>=1)){sMsg('Введите сумму');return}
+  if(!Number.isSafeInteger(amt)){sMsg('Слишком большая сумма. Максимум за раз: '+Number.MAX_SAFE_INTEGER.toLocaleString('ru-RU')+' ₽');return}
   if(amt>Math.floor(money)){sMsg('Недостаточно денег');return}
   var log=sentLog();
   if(log.length>=LIM){var wait=Math.max(1,Math.ceil((WIN-(Date.now()-log[0]))/60000));sMsg('Лимит: 10 переводов в час. Подождите ~'+wait+' мин.');return}
@@ -7816,7 +7818,7 @@ html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!importa
   var c=$('dlClaim'),t=$('dlClT'),m=$('dlTm');if(!c)return;
   var rd=ready(),d=nextDay();
   c.className='dlclaim'+(rd?'':' off');
-  t.textContent=rd?'Забрать награду · День '+d:(synced()?'Награда за сегодня получена':'Нет связи с сервером');
+  t.textContent=rd?'Забрать награду · День '+d:(synced()?(S.s===0&&S.l!==null?'Серия сгорела · награда завтра':'Награда за сегодня получена'):'Нет связи с сервером');
   m.innerHTML=rd?'':(synced()?'День '+d+' откроется через <b>'+hms(msLeft())+'</b>':'Ждём серверное время…');
  }
  function refresh(){
@@ -12086,7 +12088,7 @@ function lkFail(){var o=lkGet();o.n=(o.n||0)+1;if(o.n>=5)o.t=Date.now()+Math.min
 function lkOk(){ls('dep_lk',null)}
 var EYE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function field(label,type,ac,id){
- var f=el('div','acfld'),l=el('label','',label),i=el('input');l.htmlFor=id;i.id=id;i.type=type;i.autocomplete=ac;i.spellcheck=false;i.autocapitalize='off';i.autocorrect='off';i.maxLength=type==='password'?64:15;
+ var f=el('div','acfld'),l=el('label','',label),i=el('input');l.htmlFor=id;i.id=id;i.type=type;i.autocomplete=ac;i.spellcheck=false;i.autocapitalize='off';i.autocorrect='off';i.maxLength=type==='password'?64:20;
  f.appendChild(l);f.appendChild(i);
  if(type==='password'){var e=el('button','aceye');e.type='button';e.tabIndex=-1;e.setAttribute('aria-label','Показать пароль');e.innerHTML=EYE;e.onclick=function(){i.type=i.type==='password'?'text':'password'};f.appendChild(e)}
  return{f:f,i:i};
@@ -15262,6 +15264,8 @@ body{background:radial-gradient(70% 38% at 12% 34%,rgba(76,140,255,.30),transpar
 #app .mg,.achrow,.dqc,.clkpan,.clkrw,.ixsum,.ixsec,#app .rfcard,.bpc,.dlc:not(.sel),.shtab,.dlcalb,.shpr,#playTotal,#premInfo,.game-setting-row,.dqtm,.ixbn,.ixc{border-color:var(--lg-line);box-shadow:var(--lg-rim),0 8px 20px rgba(0,0,0,.24)}
 #app .mg,.achrow,.dqc,.clkpan,.ixsum,.ixsec{border-radius:24px}
 .clkrw,.bpc.empty,.dlc:not(.sel),.shtab:not(.on),.dlcalb,.shpr,.dqtm{background-image:var(--lg-bg);background-color:transparent;border-radius:18px}
+/* выбранный и текущий день — тоже стекло, выделен цветной обводкой */
+#dlBox .dlc.sel{border:1px solid var(--lg-line);box-shadow:var(--lg-rim),0 0 0 1.5px var(--k),0 0 16px -4px var(--k);background-image:var(--lg-bg);background-color:transparent;border-radius:18px}
 .ixc,.ixbn{border-radius:14px}
 .achic,.dqi,.ixtico,.med,.mdhi{box-shadow:var(--lg-rim),0 6px 14px rgba(0,0,0,.3)}
 
@@ -15683,4 +15687,10 @@ html:not(.lg-off) .lgd-row button{border-radius:22px!important}
 #nftSend{align-items:center;justify-content:center;padding:16px;box-sizing:border-box;overflow-y:auto}
 #nftSend .sb{margin:auto;max-width:400px;border-radius:24px;padding:20px 18px 18px;transform:scale(.92);opacity:0;transition:transform .25s cubic-bezier(.2,1.2,.3,1),opacity .2s;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 #nftSend.show .sb{transform:none;opacity:1}
+</style>
+<style id="fix525">
+/* узкие экраны: вкладки без обрезки, флаг не вылезает из номера */
+@media (max-width:380px){.mngrid .mnl{font-size:10.5px;letter-spacing:-.2px}}
+#app .tabs button{flex:1 1 auto;padding-left:2px;padding-right:2px;font-size:clamp(11px,3.4vw,13px)}
+@media (max-width:390px){#plplate.plate{gap:6px;padding-left:8px;padding-right:8px}#plplate .plr{padding-left:5px}}
 </style>
