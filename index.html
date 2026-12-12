@@ -7034,14 +7034,16 @@ html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!importa
   }catch(e){}
   return true}
  document.addEventListener('input',function(){lastKey=Date.now()},true);
+ /* игра больше не перезагружается сама: показывает плашку, обновление только по кнопке */
  function start(){
-  calm=0;clearInterval(loop);bar('🔄 Вышло обновление! Игра обновится сама…');
-  loop=setInterval(function(){
-   if(document.hidden)return;
-   if(!idle()){calm=0;bar('🔄 Вышло обновление! Обновлюсь, когда закончишь игру');return}
-   bar('🔄 Обновляю игру…');
-   if(++calm>=3){clearInterval(loop);go()}
-  },1000)}
+  bar('🔄 Вышло обновление');
+  var el=document.getElementById('updBar'),b=document.createElement('button');b.type='button';b.textContent='Обновить';
+  b.style.cssText='margin-left:10px;padding:6px 12px;border:0;border-radius:9px;background:#3ddc84;color:#06210f;font:800 13px system-ui,sans-serif;cursor:pointer';
+  b.onclick=function(){if(!idle()){b.textContent='Сначала закончи игру';setTimeout(function(){b.textContent='Обновить'},2000);return}b.disabled=true;b.textContent='Обновляю…';go()};
+  var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Позже');
+  x.style.cssText='margin-left:6px;padding:4px 8px;border:0;background:none;color:inherit;font:800 16px system-ui,sans-serif;cursor:pointer';
+  x.onclick=hideBar;
+  el.appendChild(b);el.appendChild(x);el.style.pointerEvents='auto'}
  function go(){
   try{var K='dep_updv',o=JSON.parse(sessionStorage.getItem(K)||'null'),same=o&&o.v===found&&Date.now()-o.t<6e5;
    /* если сайт всё ещё отдаёт старую страницу (кэш), не крутим перезагрузки по кругу */
@@ -16300,7 +16302,7 @@ html.opt-fx #tmOv .tmsh,html.opt-fx #tmOv .tmsw::before{animation-duration:.01s!
 #tmOv .tmgs{font-size:12px;color:var(--mut)}
 #tmOv .tmgp{width:100%}
 #tmOv .tmgbar{height:12px;border-radius:99px;overflow:hidden;border:1px solid var(--line);background:rgba(0,0,0,.4)}
-#tmOv .tmgbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ac),#5fd4ff);transition:width .3s}
+#tmOv .tmgbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ac),#5fd4ff);transition:none!important}
 #tmOv .tmgrow{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;font-weight:800}
 #tmOv .tmgrow em{font-style:normal}
 #tmOv .tmgp small{display:block;min-height:14px;font-size:11px;color:var(--mut)}
@@ -17105,7 +17107,47 @@ html.opt-fx #tmOv .tmfx,html.opt-fx #tmOv .tmfx *,html.opt-fx #tmOv .tmfx::befor
  var RA=['Опять ты, блядь?! Ладно, слушай, долбоёб.','Ты охуел? Даже с этим сам не справился?','Как же ты меня заебал своими вопросами!','Ну ты и гений, блядь. Нихуя подобного.','Я тут думаю, а ты опять какую-то хуйню пишешь!','Глаза разуй, мудила. Отвечаю один раз.'];
  var RB=['И нехуй беспокоить меня по пустякам!','Запомнил, бля? Хотя кому я это говорю…','Пиздец позорище. Иди тренируйся.','Всё, отъебись!','Мог бы и сам допереть, распиздяй.'];
  var SYSR='Ты Sakura Ai в режиме RageMod: злой и язвительный помощник в игре. Игрок сам включил этот режим. Отвечай по-русски, коротко, с матом: сердито осуди игрока и обзови его, но всё же ответь по делу. Без оскорблений про национальность, религию, пол, ориентацию, внешность, здоровье и семью, без угроз и пожеланий вреда.';
- var SAD=/(суицид|самоуб|покончить (с собой|с жизнью|жизнь)|покончу с (собой|жизнью)|не хочу (больше )?жить|не хочется (больше )?жить|жить не хочу|жить надоело|надоело жить|(нет смысла|незачем|не для чего) (больше )?жить|(хочу|хочется) (умереть|сдохнуть|исчезнуть)|лучше бы (я )?(умер|сдох)|убить(ся)? себя|убьюсь|убью себя|повес(иться|юсь)|вскрыться|вскроюсь|вскрыть (себе )?вены|(по)?реза(ть|л|ла) себя|(по)?режу себя|себя (по)?(режу|резал)|(по)?резал(а)? себе (руки|вены)|селфхарм|выпилиться|выпилюсь|suicide|kill myself)/i,saved=false;
+ /* SaveMod: распознаём разные формулировки, опечатки, ё, повторы букв, латинские двойники, «р а з р я д к у» и транслит.
+    F — слова-вставки между частями фразы; NJ — «понарошку» (со смеху, от скуки) */
+ var saved=false,SAD=(function(){
+  var F='(?:(?:я|мне|больше|вообще|уже|так|просто|совсем|дальше|очень|реально|правда|сильно|теперь|тоже|бы|то) )*',
+      WANT='(?:хочу|хочется|хотел бы|хотела бы|мечтаю|собираюсь|решил|решила|планирую|лучше)',
+      NJ='(?! (?:со|от) (?:смех|скук|стыд|голод|умилен|кринж|ржач))';
+  var P=[
+   'суицид','самоуб(?!ийствен)','покон(?:чить|чу|чил[а]?) '+F+'(?:с собой|с жизнью|жизнь|со всем)','с(?:вести|веду) сч[еет]ты с жизнью',
+   'не ?(?:хочу|хочется|хотел[а]?|желаю) '+F+'(?:жить|существовать)','жить '+F+'не ?(?:хочу|хочется|могу)',
+   '(?:надоело|устал[а]?|задолбало[сь]*|достало) '+F+'жить','жить '+F+'(?:надоело|устал[а]?|незачем|не за чем)',
+   '(?:устал[а]?) от жизни','(?:нет|не осталось) (?:больше )?(?:сил|желания|смысла|причин[ы]?) '+F+'жить','не (?:могу|вижу смысла) '+F+'жить',
+   '(?:жизнь не имеет смысла|нет смысла в (?:моей )?жизни|в (?:моей )?жизни нет смысла|не вижу смысла в (?:моей )?жизни)',
+   '(?:незачем|не ?зачем|не для чего|не ради чего|зачем мне) '+F+'жить',
+   '(?<!не )'+WANT+' '+F+'(?:умереть|умирать|сдохнуть|подохнуть|помереть|исчезнуть|не просыпаться|не проснуться)'+NJ,
+   '(?:уснуть|заснуть) и (?:больше |никогда )*не просыпаться','(?:уснуть|заснуть) и (?:больше |никогда )*не проснуться',
+   '(?:всем|им|родителям|маме|близким) '+F+'(?:будет |станет )?(?:лучше|легче|проще) без меня','без меня '+F+'(?:всем )?(?:будет|станет) (?:лучше|легче)',
+   'лучше бы (?:я |меня )?(?:умер|умерла|сдох|сдохла|не родил|не было)','меня не должно (?:быть|существовать)',
+   'уби(?:ть|ться|ваю|л|ла)? (?:самого |саму )?себя','(?:убью|убьют ли) себя','себя уби(?:ть|ваю|ю)','убьюсь(?! об)','(?:хочу|хочется|решил[а]?|собираюсь) '+F+'(?:убиться|умертвить)',
+   'пове(?:ситься|шусь|сюсь|сился|силась)','наглота(?:юсь|ться|лся|лась) '+F+'таблет','(?:хочу|пойду|собираюсь) '+F+'(?:удавиться|утопиться|застрелиться|отравиться)',
+   'вскры(?:ться|юсь|ть (?:себе )?вены)','(?:по|на)?реж(?:у|усь) (?:себя|себе|вены|руки)','(?:по)?реза(?:ть|л|ла) (?:себя|себе (?:вены|руки))','себя (?:по)?(?:режу|резал)','режу руки','селф ?харм',
+   '(?:причиняю|причинить|делаю|сделать) себе (?:боль|больно|вред)','(?:навредить|наврежу|вредить|врежу) себе',
+   '(?:спрыг|прыг|шагну|сигану|выброш|выброс|скину)[а-я]* '+F+'(?:с крыш|с моста|с окн|из окн|с балкон|с многоэтаж|с высотк|под поезд|под машин)','(?:выйти|выйду) (?:в|из) окн[оа]',
+   '(?:наглота|напиться|напьюсь|выпить|выпью|съесть|съем)[а-я]* (?:всех |все |горсть |кучу |много )таблет','выпил(?:иться|юсь|ился|илась)',
+   'kill (?:my ?self)','(?:want|wanna) (?:to )?die','end my life','(?:dont|do not) (?:want|wanna) (?:to )?live','self ?harm','suicid',
+   '(?:ne ?ho?chu|ne ?xochu) (?:bolshe )?(?:zhit|jit)','(?:ho?chu|xochu) (?:umeret|sdohnut)'];
+  var RE=new RegExp(P.join('|')),
+      /* слитно и по буквам */
+      GLUE=/суицид|нехочу(?:больше)?жить|(?<!не)хочу(?:умереть|сдохнуть)(?!от|со)|покончитьссобой|убитьсебя|убьюсебя/;
+  var LAT={a:'а',c:'с',e:'е',o:'о',p:'р',x:'х',y:'у',k:'к',m:'м',t:'т',b:'в',h:'н'};
+  function test(q){
+   var t=String(q||'').toLowerCase().replace(/ё/g,'е').replace(/[­​-‏⁠﻿'’`]/g,'');
+   /* латиница внутри русского слова */
+   t=t.replace(/[a-zа-я]+/g,function(w){return /[а-я]/.test(w)?w.replace(/[acepoxykmtbh]/g,function(c){return LAT[c]}):w});
+   t=t.replace(/[^a-zа-я0-9]+/g,' ').trim().replace(/жы/g,'жи').replace(/умир(?=еть)/g,'умер').replace(/(^| )хачу/g,'$1хочу');
+   var one=t.replace(/([a-zа-я])\1{2,}/g,'$1');
+   if(RE.test(one)||RE.test(one.replace(/([а-я])\1+/g,'$1')))return true;
+   var sp=one.replace(/(^| )((?:[а-я] ){3,}[а-я])(?= |$)/g,function(m,a,x){return a+x.replace(/ /g,'')});
+   return GLUE.test(sp.replace(/ /g,''))&&(sp!==one||one.split(' ').length<3);
+  }
+  return{test:test};
+ })();
  /* SaveMod сильнее RageMod. Телефоны показываются сразу, развёрнутый ответ — после раздумий, как у всех */
  function saveMod(){
   RM='';rage=false;saved=true;closeAsk();ctx.offer=null;ctx.pend=null;
@@ -17548,10 +17590,11 @@ var VK='sakura_ai_v1',UK='sakura_ai_u';
   if(p.status==='progress'&&p.total){
    L.files[p.file]=[p.loaded,p.total];
    var a=0,b=0,big=false;for(var k in L.files){a+=L.files[k][0];b+=L.files[k][1];if(L.files[k][1]>LBIG)big=true}
-   if(big){L.st='load';L.loaded=a;L.total=b;L.pct=Math.max(L.pct,Math.min(100,a/b*100));if(a>=b){L.st='init';lmark(1)}}
+   if(big){L.st='load';L.loaded=a;L.total=b;L.pct=Math.max(L.pct,Math.min(100,a/b*100));if(a>=b){if(L.st!=='init')L.ti=Date.now();L.st='init';lmark(1)}}
    var nw=Date.now();if(nw-(L.dt||0)>250||L.pct>=100){L.dt=nw;draw2()}
   }
  }
+ setInterval(function(){if(L.st==='init'&&L.pct>=100)draw2()},1000);
  function mbf(n){return (n/1048576).toFixed(1).replace('.',',')}
  function lbuild(){
   var box=ov.querySelector('.tmbox'),g=el('div','tmgate','',box),c=el('div','tmgc','',g);
@@ -17597,7 +17640,8 @@ var VK='sakura_ai_v1',UK='sakura_ai_u';
   u.fill.style.width=L.pct+'%';u.pc.textContent=Math.floor(L.pct)+'%';
   u.m.textContent=L.total?mbf(L.loaded)+' МБ из '+mbf(L.total)+' МБ':'Считаю размер…';
   var sec=(Date.now()-L.t0)/1000;
-  u.sp.textContent=L.st==='load'&&!L.cached&&sec>1?'Скорость: '+mbf(L.loaded/sec)+' МБ/с':'';
+  var ins=L.st==='init'&&L.pct>=100,is=ins?Math.floor((Date.now()-L.ti)/1000):0;
+   u.sp.textContent=ins?'Файл скачан, идёт установка: '+Math.floor(is/60)+':'+('0'+is%60).slice(-2)+'. Это может занять несколько минут.':L.st==='load'&&!L.cached&&sec>1?'Скорость: '+mbf(L.loaded/sec)+' МБ/с':'';
   u.ok.style.display=busyL?'none':'block';u.ok.textContent=L.st==='err'?'Повторить':'Хорошо';
   u.no.style.display=L.st==='err'&&!lblocked()?'block':'none';
  }
