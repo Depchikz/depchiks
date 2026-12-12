@@ -16624,6 +16624,12 @@ html.opt-fx #tmOv .tmfx,html.opt-fx #tmOv .tmfx *,html.opt-fx #tmOv .tmfx::befor
 @media (max-width:370px){#tmOv .tmmi b{font-size:12px;white-space:nowrap}#tmOv .box .tmmi{gap:9px;padding-left:9px}}
 #tmOv .tmslh{align-items:center;gap:6px}
 #tmOv .tmsld2{flex:1;min-width:0;text-align:center;font-style:normal;font-size:10.5px;line-height:1.25;font-weight:800;color:#fff}
+
+/* оптимизация действует и на кнопку Terminal, и на его окно */
+html.opt-total body .mnic.cu.mnterm,html.opt-total body #mnov .mnic.cu.mnterm{box-shadow:none!important}
+html.opt-fx body .mnic.cu.mnterm,html.opt-fx body #mnov .mnic.cu.mnterm{box-shadow:none!important}
+html.opt-lv2 body .mnic.cu.mnterm,html.opt-lv2 body #mnov .mnic.cu.mnterm{background:#e8368f!important}
+html.opt-fx #tmOv *,html.opt-fx #tmOv *::before,html.opt-fx #tmOv *::after,html.opt-total:not(.opt-lv0) #tmOv *,html.opt-total:not(.opt-lv0) #tmOv *::before,html.opt-total:not(.opt-lv0) #tmOv *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 <script id="tmJs">
 /* Terminal: открытый чат Sakura Ai v1.0 free (игры и подсказки по разрешению) */
@@ -17184,6 +17190,7 @@ html.opt-fx #tmOv .tmfx,html.opt-fx #tmOv .tmfx *,html.opt-fx #tmOv .tmfx::befor
    }
  function think(min,max,steps,done){
   var md=RM,o=mkTh(),total=md==='max'?{v10:3500+Math.random()*1500,v11:1000+Math.random()*1000,v12:0}[mget().id]:md==='eco'?({v10:40000,v11:28000,v12:19000}[mget().id]+Math.random()*{v10:24000,v11:13000,v12:11000}[mget().id]):SU[md]?SU[md][2]+Math.random()*(SU[md][3]-SU[md][2]):(min+Math.random()*(max-min))/TD[tl()],t0=Date.now(),n=0,cur=null;
+  if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))total*=.25;
   down();
   var dead=false,iv;
   function fold(){if(cur)cur.classList.add('done');o.th.classList.remove('busy');o.lb.textContent='Ход мыслей';tog(o.th,o.bw,false)}
@@ -17208,7 +17215,7 @@ html.opt-fx #tmOv .tmfx,html.opt-fx #tmOv .tmfx *,html.opt-fx #tmOv .tmfx::befor
    if(txt.length>lim){var cut=txt.slice(0,lim),k=cut.lastIndexOf(' ');txt=(k>=lo?cut.slice(0,k):txt.slice(0,hi-1)).replace(/[\s.,:;!?«(—-]+$/,'')+'…'}
   }
   if(SU[md]&&!rage)txt=short40(txt,SU[md][0],SU[md][1]);
-  if(md==='max'&&!rage&&!r.llm){
+  if(md==='max'&&!rage&&!r.llm&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){
    txt=longAns(txt);m.textContent=txt;m.classList.remove('typing');halt=null;spend(words(txt)*RP);lock(false);
    down();return;
   }
@@ -17466,14 +17473,14 @@ var VK='sakura_ai_v1',UK='sakura_ai_u';
  var L={M:null,gen:0,byeT:0,st:'none',w:null,files:{},pct:0,loaded:0,total:0,err:'',skip:false,cached:false,seq:0,wait:{},ui:null,t0:0};
  /* одна и та же загрузка: в отдельном потоке или прямо в игре, если файл открыт не с сайта */
  function lcore(post){
-  var gen=null;
+  var gen=null,TT=null;
   return async function(d){try{
    if(d.cmd==='load'){
-    var T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');T.env.allowLocalModels=false;
+    var T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');T.env.allowLocalModels=false;TT=T;
     try{if(d.device==='wasm')T.env.backends.onnx.wasm.numThreads=d.thr||2}catch(x){}
     try{await caches.open('transformers-cache')}catch(x){T.env.useBrowserCache=false}
     gen=await T.pipeline('text-generation',d.model,{device:d.device,dtype:d.dtype,session_options:d.lean?{enableCpuMemArena:false,enableMemPattern:false}:{},progress_callback:function(p){post({ev:'p',p:p})}});post({ev:'ready'})
-   }else{var out=await gen(d.msgs,{max_new_tokens:d.max,do_sample:false,repetition_penalty:d.rp||1.15});post({ev:'ans',id:d.id,text:out[0].generated_text.slice(-1)[0].content})}
+   }else{var opt={max_new_tokens:d.max,do_sample:false,repetition_penalty:d.rp||1.15};if(d.ms){var end=Date.now()+d.ms,Stop=class extends TT.StoppingCriteria{_call(ids){return ids.map(function(){return Date.now()>end})}};opt.stopping_criteria=new Stop()}var out=await gen(d.msgs,opt);post({ev:'ans',id:d.id,text:out[0].generated_text.slice(-1)[0].content})}
   }catch(x){post({ev:'err',id:d.id,msg:String(x&&x.message||x)})}};
  }
  var SYS='Ты Sakura Ai, живая и весёлая помощница в браузерной игре Upgrader. Говори по-русски, на «ты», коротко: 1-3 предложения, можно лёгкий сленг, шутки и один эмодзи. Характер: энергичная, чуть дерзкая, но добрая. Что есть в игре. Апгрейдер: выбираешь ставку и шанс (до 85%); чем выше множитель (до x1000), тем ниже шанс. Дроппер: ставишь сумму, выпадает случайный множитель, он может быть меньше x1. Ракета: забери выигрыш до взрыва, икс от 1.01 до 100, чем выше икс, тем реже долетает. Лесенка: каждая ступень поднимает множитель (до x24), но шанс падает. Номера: прокрутка стоит денег, выпавшее лежит в Рюкзаке, его можно продать. Трейды: обмен с другими игроками. Батлы: NFT-батл на колесе. NFT: вкладка с подарками, маркетом и крафтом. Билетики копятся бесплатно; в Маркете билетиков за них покупают Premium (+5% к выигрышам), Super Roll и Ultra Roll (для них нужен Premium). Деньги в игре ненастоящие. Про игру отвечай только по этим фактам и пересказывай их близко к тексту, ничего не добавляя от себя. Пример: «Ракета — забирай выигрыш до взрыва, но чем выше икс, тем реже она долетает 🚀». Точные цены, шансы и коды не выдумывай: если не знаешь, скажи, что не уверена, и посоветуй глянуть в игре. На обычные вопросы (болтовня, шутки, советы, учёба, факты) отвечай по делу. Вирусы, вредоносные программы и взлом не пиши и не объясняй, откажись. Сама ты ничего не меняешь: не начисляешь и не выдаёшь деньги, билетики, Premium, NFT и не крутишь игры. Это делает только отдельная команда вроде «прокрути апгрейдер с 10% баланса на 75%» с разрешением игрока. На просьбы дать денег или сделать чит вежливо откажи. Пароли и коды не угадывай. Не говори, что ты человек.';
@@ -17698,9 +17705,9 @@ var VK='sakura_ai_v1',UK='sakura_ai_u';
  function lask(q,fallback){
   var gd=guard(q);if(gd)return Promise.resolve(gd);
   return new Promise(function(done){
-   var id=++L.seq,tm=setTimeout(function(){delete L.wait[id];done(fallback)},L.cpu?330000:60000);
-   L.wait[id]=function(t){clearTimeout(tm);t=String(t||'').replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/\*\*/g,'').trim();var a=t&&!badOut(t)?R(t):null;if(a)a.llm=1;done(t?(badOut(t)||a):fallback)};
-   var kb=kbFor(q);L.w.postMessage({cmd:'ask',id:id,rp:kb?1.02:1.15,max:lvget()===3&&mget().id!=='v12'?(mget().id==='v10'?200:250):MTG[tl()],msgs:[{role:'system',content:rage?SYSR:SYS+(SU[RM]?' Сейчас ответь законченными фразами длиной '+SU[RM][0]+'-'+SU[RM][1]+' знаков.':'')},{role:'user',content:(kb?'Факты об игре: '+kb+'\nВопрос игрока: '+q+'\nОтветь коротко, пересказывая факты почти дословно, ничего не добавляй от себя.':q)+(/Qwen3/.test(L.M.llm)?' /no_think':'')}]});
+   var id=++L.seq,tm=setTimeout(function(){delete L.wait[id];done(fallback)},L.cpu?150000:60000);
+   L.wait[id]=function(t){clearTimeout(tm);t=String(t||'').replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/\*\*/g,'').trim();if(L.cpu&&t&&!/[.!?…)]$/.test(t)){var m=t.match(/^[\s\S]*[.!?…]/);t=m?m[0]:(t.indexOf(' ')>0?t.slice(0,t.lastIndexOf(' ')):t)+'…'}var a=t&&!badOut(t)?R(t):null;if(a)a.llm=1;done(t?(badOut(t)||a):fallback)};
+   var lite=!!L.cpu,kb=kbFor(q);if(lite)kb=kb.slice(0,350);L.w.postMessage({cmd:'ask',id:id,ms:lite?{v10:30000,v11:45000,v12:60000}[mget().id]:0,rp:kb?1.02:1.15,max:lite?{v10:[16,24,32,40],v11:[20,28,36,48],v12:[24,32,40,56]}[mget().id][lvget()]:lvget()===3&&mget().id!=='v12'?(mget().id==='v10'?200:250):MTG[tl()],msgs:[{role:'system',content:rage?SYSR:(lite?'Ты Sakura Ai, весёлая помощница в игре Upgrader. Отвечай по-русски, одним коротким предложением.':SYS)+(SU[RM]&&!lite?' Сейчас ответь законченными фразами длиной '+SU[RM][0]+'-'+SU[RM][1]+' знаков.':'')},{role:'user',content:(kb?'Факты об игре: '+kb+'\nВопрос игрока: '+q+'\nОтветь коротко, пересказывая факты почти дословно, ничего не добавляй от себя.':q)+(/Qwen3/.test(L.M.llm)?' /no_think':'')}]});
   });
  }
  window.__term={open:open,close:close};
