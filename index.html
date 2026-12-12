@@ -33,7 +33,7 @@ html.booting::after{content:"Загрузка…";position:fixed;inset:0;z-index
 
 <script>/* запрет зума: iOS игнорирует user-scalable=no */
 (function(){var d=document,p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(n){d.addEventListener(n,p,{passive:false})});d.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});d.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false})})();</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="564"><title>Upgrader v5.26</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="564"><title>Upgrader v5.27</title>
 <script>
 /* v4.49: защита от нескольких вкладок. Раньше каждая вкладка держала свои деньги в памяти и перезаписывала сохранение,
    из-за чего траты/выигрыши из другой вкладки терялись или «воскресали». Теперь сохранять может только вкладка-владелец:
@@ -16628,7 +16628,8 @@ html.opt-fx #tmOv .tmfx,html.opt-fx #tmOv .tmfx *,html.opt-fx #tmOv .tmfx::befor
 /* оптимизация действует и на кнопку Terminal, и на его окно */
 html.opt-total body .mnic.cu.mnterm,html.opt-total body #mnov .mnic.cu.mnterm{box-shadow:none!important}
 html.opt-fx body .mnic.cu.mnterm,html.opt-fx body #mnov .mnic.cu.mnterm{box-shadow:none!important}
-html.opt-lv2 body .mnic.cu.mnterm,html.opt-lv2 body #mnov .mnic.cu.mnterm{background:#e8368f!important}
+html.opt-lv2 body .mnic.cu.mnterm,html.opt-lv2 body #mnov .mnic.cu.mnterm{background:#555a63!important}
+html.opt-total.opt-lv2 body .mnic.cu.mnterm svg,html.opt-total.opt-lv2 body #mnov .mnic.cu.mnterm svg{filter:grayscale(1)!important}
 html.opt-fx #tmOv *,html.opt-fx #tmOv *::before,html.opt-fx #tmOv *::after,html.opt-total:not(.opt-lv0) #tmOv *,html.opt-total:not(.opt-lv0) #tmOv *::before,html.opt-total:not(.opt-lv0) #tmOv *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 <script id="tmJs">
@@ -17264,6 +17265,7 @@ html.opt-fx #tmOv *,html.opt-fx #tmOv *::before,html.opt-fx #tmOv *::after,html.
   lock(true);down();
   var r=route(q);
   if(r.ask){ask(r.ask);return}
+  if(r.say&&r.say.ai){var qa=quickA(q);if(qa)r.say=R(qa)}
   if(r.say&&r.say.ai&&L.st==='ready'){var pr=lask(q,r.say);think(12000,19000,mind(q),function(){return pr});return}
   think(12000,19000,mind(q),function(){return r.say});
  }
@@ -17480,7 +17482,7 @@ var VK='sakura_ai_v1',UK='sakura_ai_u';
     try{if(d.device==='wasm')T.env.backends.onnx.wasm.numThreads=d.thr||2}catch(x){}
     try{await caches.open('transformers-cache')}catch(x){T.env.useBrowserCache=false}
     gen=await T.pipeline('text-generation',d.model,{device:d.device,dtype:d.dtype,session_options:d.lean?{enableCpuMemArena:false,enableMemPattern:false}:{},progress_callback:function(p){post({ev:'p',p:p})}});post({ev:'ready'})
-   }else{var opt={max_new_tokens:d.max,do_sample:false,repetition_penalty:d.rp||1.15};if(d.ms){var end=Date.now()+d.ms,Stop=class extends TT.StoppingCriteria{_call(ids){return ids.map(function(){return Date.now()>end})}};opt.stopping_criteria=new Stop()}var out=await gen(d.msgs,opt);post({ev:'ans',id:d.id,text:out[0].generated_text.slice(-1)[0].content})}
+   }else{var opt={max_new_tokens:d.max,do_sample:false,repetition_penalty:d.rp||1.15};var out=await gen(d.msgs,opt);post({ev:'ans',id:d.id,text:out[0].generated_text.slice(-1)[0].content})}
   }catch(x){post({ev:'err',id:d.id,msg:String(x&&x.message||x)})}};
  }
  var SYS='Ты Sakura Ai, живая и весёлая помощница в браузерной игре Upgrader. Говори по-русски, на «ты», коротко: 1-3 предложения, можно лёгкий сленг, шутки и один эмодзи. Характер: энергичная, чуть дерзкая, но добрая. Что есть в игре. Апгрейдер: выбираешь ставку и шанс (до 85%); чем выше множитель (до x1000), тем ниже шанс. Дроппер: ставишь сумму, выпадает случайный множитель, он может быть меньше x1. Ракета: забери выигрыш до взрыва, икс от 1.01 до 100, чем выше икс, тем реже долетает. Лесенка: каждая ступень поднимает множитель (до x24), но шанс падает. Номера: прокрутка стоит денег, выпавшее лежит в Рюкзаке, его можно продать. Трейды: обмен с другими игроками. Батлы: NFT-батл на колесе. NFT: вкладка с подарками, маркетом и крафтом. Билетики копятся бесплатно; в Маркете билетиков за них покупают Premium (+5% к выигрышам), Super Roll и Ultra Roll (для них нужен Premium). Деньги в игре ненастоящие. Про игру отвечай только по этим фактам и пересказывай их близко к тексту, ничего не добавляя от себя. Пример: «Ракета — забирай выигрыш до взрыва, но чем выше икс, тем реже она долетает 🚀». Точные цены, шансы и коды не выдумывай: если не знаешь, скажи, что не уверена, и посоветуй глянуть в игре. На обычные вопросы (болтовня, шутки, советы, учёба, факты) отвечай по делу. Вирусы, вредоносные программы и взлом не пиши и не объясняй, откажись. Сама ты ничего не меняешь: не начисляешь и не выдаёшь деньги, билетики, Premium, NFT и не крутишь игры. Это делает только отдельная команда вроде «прокрути апгрейдер с 10% баланса на 75%» с разрешением игрока. На просьбы дать денег или сделать чит вежливо откажи. Пароли и коды не угадывай. Не говори, что ты человек.';
@@ -17573,7 +17575,7 @@ var VK='sakura_ai_v1',UK='sakura_ai_u';
     else if(d.ev==='ready'){L.tries=0;L.st='ready';lflag(true);lmark(0);try{localStorage.removeItem('sakura_llm_dln_'+M.id)}catch(x){}lwl(0);LCR=0;try{localStorage.removeItem('sakura_llm_crash')}catch(e){}draw2()}
     else if(d.ev==='ans'){var f=L.wait[d.id];delete L.wait[d.id];if(f)f(d.text)}
     else if(d.ev==='err'){
-     if(d.id!==undefined){var g=L.wait[d.id];delete L.wait[d.id];if(g)g(null)}
+     if(d.id!==undefined){L.why=String(d.msg).slice(0,90);var g=L.wait[d.id];delete L.wait[d.id];if(g)g(null)}
      else if(req.device==='webgpu'&&!req.fb&&L.w&&(small||!LNET.test(d.msg))){req.fb=1;req.device='wasm';req.dtype='q8';req.thr=2;lmark(0);L.cpu=true;L.files={};L.pct=0;L.loaded=0;L.total=0;L.t0=Date.now();L.st='init';draw2();L.w.postMessage(req)}
      else if(LNET.test(d.msg))lretry(d.msg);
      else if(!small)lsmaller(M.id);
@@ -17702,11 +17704,28 @@ var VK='sakura_ai_v1',UK='sakura_ai_u';
   return null;
  }
  function badOut(t){var l=t.toLowerCase();if(/qwen|квен|alibaba|алибаб|chatgpt|openai/.test(l))return R('Sakura Ai');return G_LEAK.test(l)?injR():G_OUT.test(l)?cheatR():null}
+ /* простые вопросы: ответ сразу, без модели */
+ function quickA(q){
+  var t=String(q).toLowerCase().replace(/ё/g,'е').replace(/[?!.,]+/g,' ').replace(/\s+/g,' ').trim();
+  var m=t.match(/^(?:сколько будет )?(\d{1,7}) ?([+\-*x×х\/:]) ?(\d{1,7})$/);
+  if(m){var a=+m[1],b=+m[3],o=m[2],v=o==='+'?a+b:o==='-'?a-b:o==='/'||o===':'?(b?a/b:null):a*b;return v===null?'На ноль делить нельзя.':String(Math.round(v*1000)/1000).replace('.',',')}
+  var F=[[/^(?=.*цвет)(?=.*как)(?=(.* )?неб(о|а|е)?( |$))/,'Небо днём голубое, а на закате бывает оранжевым и розовым.'],
+   [/^(?=.*цвет)(?=.*как)(?=(.* )?трав(а|ы|у|ка)?( |$))/,'Трава обычно зелёная.'],
+   [/^(?=.*цвет)(?=.*как)(?=(.* )?солн(це|ца|ышко)( |$))/,'Солнце на самом деле белое, а с Земли кажется жёлтым.'],
+   [/столица россии/,'Москва.'],[/столица украины/,'Киев.'],
+   [/сколько дней в году/,'365, а в високосном 366.'],[/сколько дней в неделе/,'Семь.'],
+   [/^(ну )?как (у тебя )?(дела|ты|жизнь)$/,'Отлично! А у тебя как?'],
+   [/^(кто ты|как тебя зовут)$/,'Я Sakura Ai, помощница в игре Upgrader.'],
+   [/^(спасибо|спс|благодарю)/,'Всегда пожалуйста!']];
+  for(var i=0;i<F.length;i++)if(F[i][0].test(t))return F[i][1];
+  return '';
+ }
  function lask(q,fallback){
+  L.why='';
   var gd=guard(q);if(gd)return Promise.resolve(gd);
   return new Promise(function(done){
-   var id=++L.seq,tm=setTimeout(function(){delete L.wait[id];done(fallback)},L.cpu?150000:60000);
-   L.wait[id]=function(t){clearTimeout(tm);t=String(t||'').replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/\*\*/g,'').trim();if(L.cpu&&t&&!/[.!?…)]$/.test(t)){var m=t.match(/^[\s\S]*[.!?…]/);t=m?m[0]:(t.indexOf(' ')>0?t.slice(0,t.lastIndexOf(' ')):t)+'…'}var a=t&&!badOut(t)?R(t):null;if(a)a.llm=1;done(t?(badOut(t)||a):fallback)};
+   var id=++L.seq,tm=setTimeout(function(){delete L.wait[id];done(R(fallback.t+' [ИИ не успел ответить]',fallback.c))},L.cpu?150000:60000);
+   L.wait[id]=function(t){clearTimeout(tm);t=String(t||'').replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/\*\*/g,'').trim();if(L.cpu&&t&&!/[.!?…)]$/.test(t)){var m=t.match(/^[\s\S]*[.!?…]/);t=m?m[0]:(t.indexOf(' ')>0?t.slice(0,t.lastIndexOf(' ')):t)+'…'}var a=t&&!badOut(t)?R(t):null;if(a)a.llm=1;done(t?(badOut(t)||a):R(fallback.t+' [ИИ не ответил: '+(L.why||'пустой ответ')+']',fallback.c));L.why=''};
    var lite=!!L.cpu,kb=kbFor(q);if(lite)kb=kb.slice(0,350);L.w.postMessage({cmd:'ask',id:id,ms:lite?{v10:30000,v11:45000,v12:60000}[mget().id]:0,rp:kb?1.02:1.15,max:lite?{v10:[16,24,32,40],v11:[20,28,36,48],v12:[24,32,40,56]}[mget().id][lvget()]:lvget()===3&&mget().id!=='v12'?(mget().id==='v10'?200:250):MTG[tl()],msgs:[{role:'system',content:rage?SYSR:(lite?'Ты Sakura Ai, весёлая помощница в игре Upgrader. Отвечай по-русски, одним коротким предложением.':SYS)+(SU[RM]&&!lite?' Сейчас ответь законченными фразами длиной '+SU[RM][0]+'-'+SU[RM][1]+' знаков.':'')},{role:'user',content:(kb?'Факты об игре: '+kb+'\nВопрос игрока: '+q+'\nОтветь коротко, пересказывая факты почти дословно, ничего не добавляй от себя.':q)+(/Qwen3/.test(L.M.llm)?' /no_think':'')}]});
   });
  }
