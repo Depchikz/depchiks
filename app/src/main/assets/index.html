@@ -6328,8 +6328,14 @@ g('chatX').onclick=close;btn.onclick=send;
   }
   var l=document.getElementById('giftL');
   items.forEach(function(it){
+   if(it.t==='kn'){
+    var kc=document.createElement('div');kc.className='giftit prem';kc.style.textAlign='center';
+    var kh=document.createElement('div');kh.textContent=it.h||'Админы выдали вам в мини игре:';kh.style.cssText='font-weight:800;font-size:14px;margin-bottom:6px';kc.appendChild(kh);
+    var kb=document.createElement('b');kb.textContent='🔥 '+it.txt;kb.style.cssText='display:block;font-size:20px';kc.appendChild(kb);
+    l.appendChild(kc);return;
+   }
    var c=document.createElement('div');c.className='giftit'+(it.t==='prem'||it.t==='lucky'||it.t==='ultra'?' prem':'');
-   var b=document.createElement('b');b.textContent=(it.t==='prem'?'👑 ':it.t==='lucky'?'\u{1F340} ':it.t==='ultra'?'\u{1F308} ':'💰 ')+it.txt;c.appendChild(b);
+   var b=document.createElement('b');b.textContent=(it.t==='prem'?'👑 ':it.t==='lucky'?'\u{1F340} ':it.t==='ultra'?'\u{1F308} ':it.t==='kn'?'🔥 ':'💰 ')+it.txt;c.appendChild(b);
    var sm=document.createElement('small');sm.textContent='от @'+it.f;c.appendChild(sm);
    if(it.m){var q=document.createElement('q');q.textContent='«'+it.m+'»';c.appendChild(q)}
    if(it.t==='prem'||it.t==='lucky'||it.t==='ultra'){var bpm=document.createElement('div');bpm.className='giftbp';bpm.textContent='\u{1F392} Добавлено в ваш рюкзак';c.appendChild(bpm)}
@@ -6716,7 +6722,7 @@ g('chatX').onclick=close;btn.onclick=send;
    function n(x){var u=document.createElement('u');u.textContent=nm(x);return u}
    function w(t){box.appendChild(document.createTextNode(t))}
    if(e.old){box.appendChild(n(e.to));return}
-   if(e.t==='console'){box.appendChild(n(e.a));var rr=String(e.r||'');w(/^MiniGame/.test(rr)?(/ \+/.test(rr)?' выдал себе':/ −/.test(rr)?' забрал у себя':/×/.test(rr)?' умножил себе':' установил себе'):' изменил в консоли');return}
+   if(e.t==='console'){box.appendChild(n(e.a));var rr=String(e.r||'');if(/^MiniGame/.test(rr)&&String(e.to||'').toLowerCase()!==String(e.a||'').toLowerCase()){w(' изменил игроку ');box.appendChild(n(e.to));return}w(/^MiniGame/.test(rr)?(/ \+/.test(rr)?' выдал себе':/ −/.test(rr)?' забрал у себя':/×/.test(rr)?' умножил себе':' установил себе'):' изменил в консоли');return}
     var self=(String(e.a||'').toLowerCase()===String(e.to||'').toLowerCase());
    box.appendChild(n(e.a));
    if(self){w((e.t==='rigup'||e.t==='rignum')?((e.t==='rigup'?e.d===1:e.d>=0)?' подкрутил себе':' сбросил подкрутку'):e.t==='warn'?' оштрафовал себя':e.t==='moneyset'?' установил себе':(e.t==='help'||e.t==='ver'||e.t==='ceo'||e.t==='owner')&&!e.d?' забрал у себя':' выдал себе');return}
@@ -6836,6 +6842,21 @@ g('chatX').onclick=close;btn.onclick=send;
     if(!m||typeof m.d!=='number'||!isFinite(m.d))return;
     if(done.indexOf(id)>=0)return;
     var f=String(m.f||'?').slice(0,20),mm=typeof m.m==='string'?m.m.slice(0,120):'';
+    var km=/^kn(heat|cups)_(set|add|mul)$/.exec(String(m.t||''));
+    if(km){
+     var kg=null;try{kg=window.__knGame&&window.__knGame()}catch(e){}
+     if(!kg){try{window.__knEnsure&&window.__knEnsure()}catch(e){}keep[id]=1;return}
+     try{
+      var cu=kg.get(),wh=km[1],cv=Number(cu[wh])||0,nv=km[2]==='set'?m.d:km[2]==='add'?cv+m.d:cv*m.d;
+      if(!isFinite(nv))return;nv=Math.max(0,nv);if(wh==='cups')nv=Math.floor(nv);
+      if(wh==='heat')kg.set(nv,null);else kg.set(null,nv);
+      try{window.__knFlush&&window.__knFlush()}catch(e){}
+      var ft;try{ft=fmt(nv)}catch(e){ft=String(nv)}
+      var wd=wh==='heat'?'жара':'побед',dv=m.d,at;try{at=fmt(Math.abs(dv))}catch(e){at=String(Math.abs(dv))}
+      var kt=km[2]==='add'?(dv>=0?'+':'−')+at+' '+wd:km[2]==='mul'?(wh==='heat'?'жар':'победы')+' ×'+at:(wh==='heat'?'жар теперь ':'побед теперь ')+ft;
+      done.push(id);got.push({t:'kn',h:'Админы выдали вам в мини игре:',txt:kt});
+     }catch(e){keep[id]=1}
+     return}
     if(m.t==='lucky'){var ln=Math.min(Math.floor(m.d),999);if(!(ln>=1))return;if(!bp('luck',ln,f)){keep[id]=1;return}done.push(id);got.push({t:'lucky',f:f,txt:'Lucky Roll ×'+ln,m:mm});return}
     if(m.t==='ultra'){var un=Math.min(Math.floor(m.d),999);if(!(un>=1))return;if(!bp('ultra',un,f)){keep[id]=1;return}done.push(id);got.push({t:'ultra',f:f,txt:'Ultra Roll ×'+un,m:mm});return}
     if(m.t==='prem'){var ms=m.d<0?-1:Math.min(Math.floor(m.d),31536000000);if(ms===0)return;if(!bp('prem',ms,f)){keep[id]=1;return}done.push(id);got.push({t:'prem',f:f,txt:'PREMIUM: '+premDurTxt(ms),m:mm})}
@@ -12867,18 +12888,19 @@ html.kn-play,html.kn-play body{overflow:hidden!important;background:#070a18!impo
   function sealOf(t){var a=0x811c9dc5,b=0x1b873593,x='нож#7:'+t;for(var i=0;i<x.length;i++){var c=x.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822507)}return (a>>>0).toString(36)+(b>>>0).toString(36)}
   /* что это устройство уже отправляло в базу: нужно, чтобы не потерять прогресс, набранный без интернета */
   function mine(){try{return JSON.parse(localStorage.getItem('hk_sent_'+D.A.uid)||'[]')}catch(e){return[]}}
-  function remember(d){try{var a=mine();a.push(sealOf(d));localStorage.setItem('hk_sent_'+D.A.uid,JSON.stringify(a.slice(-5)))}catch(e){}}
+  function remember(d){try{var a=mine(),s=sealOf(d),i=a.indexOf(s);if(i>=0)a.splice(i,1);a.push(s);localStorage.setItem('hk_sent_'+D.A.uid,JSON.stringify(a.slice(-40)))}catch(e){}}
   function honest(d){try{var b=localStorage.getItem('hk_bk')||'';return !!d&&b===sealOf(d)+'|'+d}catch(e){return false}}
   async function address(){var t=await D.tokenFetch();url=D.DB+'/knife/'+encodeURIComponent(D.A.uid)+'.json?auth='+encodeURIComponent(t);return url}
+  function mineNow(){try{var u=D&&D.A&&D.A.uid;return !!u&&localStorage.getItem('hk_owner')===u}catch(e){return false}}
   function push(leaving){
-   var d=get();if(!ready||!d)return;try{topPush(d,false,leaving===true)}catch(e){}if(d===sent)return;
+   var d=get();if(!ready||!d||!mineNow())return;try{topPush(d,false,leaving===true)}catch(e){}if(d===sent)return;
    var p=0;try{p=Math.max(0,Number(JSON.parse(d).prestige)||0)}catch(e){return}
    var send=function(u){p=Math.min(p,lastP===null?1000:lastP+1);var put=p;fetch(u+'&print=silent',{method:'PUT',keepalive:leaving===true&&d.length<20000,body:JSON.stringify({d:d,p:p,ts:{'.sv':'timestamp'}})}).then(function(r){if(r.ok){sent=d;lastP=put;remember(d)}}).catch(function(){})};
    if(leaving===true)remember(d);
    if(leaving===true)send(url);else address().then(send).catch(function(){});
   }
   async function pull(){
-   var r=await fetch(await address(),{cache:'no-store'});if(!r.ok)return;
+   var ad=await address();own();var r=await fetch(ad,{cache:'no-store'});if(!r.ok)return;
    var v=await r.json();if(late)return;
    if(v&&typeof v.p==='number')lastP=v.p;
    if(v&&typeof v.d==='string'){
@@ -12888,10 +12910,18 @@ html.kn-play,html.kn-play body{overflow:hidden!important;background:#070a18!impo
    }
    ready=true;
   }
+  /* сохранение мини-игры лежит в браузере одно на всех, поэтому при смене аккаунта прячем его в отдельную ячейку прежнего владельца
+     и достаём ячейку нового. Раньше прогресс одного аккаунта попадал в другой. */
   function own(){
    try{
     var uid=D.A&&D.A.uid,was=localStorage.getItem('hk_owner');if(!uid)return;
-    if(was&&was!==uid){localStorage.removeItem(KEY);localStorage.removeItem('hk_bk')}
+    if(was&&was!==uid){
+     var cur=localStorage.getItem(KEY),bk=localStorage.getItem('hk_bk');
+     if(cur){localStorage.setItem('hk_st_'+was,cur);if(bk)localStorage.setItem('hk_sb_'+was,bk)}
+     localStorage.removeItem(KEY);localStorage.removeItem('hk_bk');
+     var mine2=localStorage.getItem('hk_st_'+uid),mb=localStorage.getItem('hk_sb_'+uid);
+     if(mine2){localStorage.setItem(KEY,mine2);if(mb)localStorage.setItem('hk_bk',mb)}
+    }
     localStorage.setItem('hk_owner',uid);
    }catch(e){}
   }
@@ -12940,7 +12970,7 @@ html.kn-play,html.kn-play body{overflow:hidden!important;background:#070a18!impo
    },function(e){tpend=null;throw e});
    return tpend;
   }
-  window.__knTop={load:topLoad,pushNow:function(){var d=get();return(ready&&d)?topPush(d,true,false):Promise.resolve()},me:function(){return(D&&D.A&&D.A.uid)||''}};
+  window.__knTop={load:topLoad,pushNow:function(){var d=get();return(ready&&d&&mineNow())?topPush(d,true,false):Promise.resolve()},me:function(){return(D&&D.A&&D.A.uid)||''}};
   return {load:load,push:push};
  }
  card.onclick=open;
@@ -15131,10 +15161,57 @@ function mgNeed(){var g=mgG();if(!g){try{window.__knEnsure&&window.__knEnsure()}
 function mgDone(){try{window.__knFlush&&window.__knFlush()}catch(e){}}
 function mgCur(w){var g=mgG();return g?Number(g.get()[w])||0:0}
 var MGMAX=1e300;
+var mgTarget='',mgOther=null;/* '' = я; иначе ник другого игрока */
+var MGR={mgHeat:['heat','set'],mgCups:['cups','set'],mgHeatAdd:['heat','add'],mgCupsAdd:['cups','add'],mgHeatMult:['heat','mul'],mgCupsMult:['cups','mul']};
+function mgIsMe(){return !mgTarget||mgTarget.toLowerCase()===curNick().toLowerCase()}
+function mgVal(w){return mgIsMe()?mgCur(w):(mgOther&&mgOther.known?Number(mgOther[w])||0:0)}
+/* текущие огонь и победы другого игрока берём из таблицы лидеров мини-игры (узел knifetop), если она доступна */
+function mgLoadOther(cb){
+ var tg=mgTarget,D=window.__dep;mgOther={heat:0,cups:0,known:false};
+ if(!tg||!D||!D.ready()){cb&&cb();return}
+ var k=tg.toLowerCase();
+ D.api('/names/'+encodeURIComponent(k)+'/u.json').then(function(r){return r.ok?r.json():null}).then(function(uid){
+  if(typeof uid!=='string')return null;return D.api('/knifetop/'+encodeURIComponent(uid)+'.json').then(function(r){return r.ok?r.json():null})
+ }).then(function(v){if(tg!==mgTarget)return;if(v&&typeof v==='object'&&isFinite(v.h)&&isFinite(v.c))mgOther={heat:Number(v.h),cups:Number(v.c),known:true}}).catch(function(){}).then(function(){if(tg===mgTarget)cb&&cb()});
+}
+function mgUserBar(pane){
+ var bar=el('div','bar'),lab=el('span','chip','User'),inp=el('input','unin');
+ inp.type='text';inp.maxLength=20;inp.spellcheck=false;inp.autocomplete='off';inp.autocapitalize='off';inp.style.maxWidth='260px';inp.style.padding='8px 12px';
+ inp.value='@'+(mgTarget||curNick());inp.placeholder='@nick';
+ var hint=el('span','unhint',mgIsMe()?'you (default). Type another nick to change another player':'another player: changes are delivered to them');
+ function go(){var v=inp.value.replace(/^@+/,'').replace(/[.$#\[\]\/\u0000-\u001f\u007f]/g,'').slice(0,20).trim();
+  var nt=(!v||v.toLowerCase()===curNick().toLowerCase())?'':v;if(nt===mgTarget)return;mgTarget=nt;mgOther=null;
+  if(nt){mgLoadOther(function(){if(shown&&cur==='minigame')render()})}render()}
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}});inp.addEventListener('change',go);
+ bar.appendChild(lab);bar.appendChild(inp);bar.appendChild(hint);pane.appendChild(bar);
+}
+/* изменение другому игроку: уходит ему в ящик подарков, применяется в его игре, когда она загрузится */
+async function applyRemote(o,text){
+ var p=parse(o,text);if(p.errs.length)return {ok:false,msg:p.errs.join('\n')};
+ var tg=mgTarget,k=tg.toLowerCase(),D=window.__dep;
+ if(!D||!D.ready())return {ok:false,msg:'Server is not ready'};
+ try{
+  if(!(window.__admCheck&&await window.__admCheck()))return {ok:false,msg:'Server rejected: you are not an admin'};
+  var ex=await D.api('/names/'+encodeURIComponent(k)+'/n.json');var exv=ex.ok?await ex.json():null;
+  if(!exv)return {ok:false,msg:'Player @'+tg+' not found'};
+  var n=0,fails=[];
+  for(var i=0;i<o.keys.length;i++){
+   var s=o.keys[i];if(!(s.k in p.vals))continue;var v=p.vals[s.k],b=base[s.k];if(v===b)continue;
+   var sp=MGR[s.k];if(!sp)continue;
+   var body={t:'kn'+sp[0]+'_'+sp[1],d:v,ts:Date.now(),f:D.nick()};
+   var w=await D.api('/gifts/'+encodeURIComponent(k)+'/'+D.nonce(20)+'.json',{method:'PUT',body:JSON.stringify(body)});
+   if(!w.ok){fails.push(s.k+': server rejected (code '+w.status+')');continue}
+   addLog({o:o.name,k:s.k,a:b,b:v,type:'set once',u:tg});n++;
+  }
+  persist();
+  if(fails.length)return {ok:false,msg:'Failed: '+fails.join('; ')+(n?'\n('+n+' sent)':'')+(fails.some(function(x){return /40[13]/.test(x)})?'\nCheck Firebase Rules for gifts (types kn*)':'')};
+  return {ok:true,msg:n?'Sent '+n+' change'+(n>1?'s':'')+' to @'+tg+' — applied when their game loads':'No changes'};
+ }catch(e){return {ok:false,msg:'Failed: '+String(e&&e.message||e).slice(0,100)}}
+}
 var MGL={mgHeat:['Огонь',0,'set'],mgCups:['Победы',0,'set'],mgHeatAdd:['Огонь',0,'add','огня'],mgCupsAdd:['Победы',0,'add','побед'],mgHeatMult:['Огонь',0,'mul'],mgCupsMult:['Победы',0,'mul']};
 var mgKeys=[
- {k:'mgHeat',d:'your fire (heat, °C), sets once',min:0,max:MGMAX,once:1,get:function(){return mgCur('heat')},set:function(v){mgNeed().set(v,null);mgDone()}},
- {k:'mgCups',d:'your wins, sets once',min:0,max:MGMAX,once:1,get:function(){return Math.floor(mgCur('cups'))},set:function(v){mgNeed().set(null,Math.floor(v));mgDone()}},
+ {k:'mgHeat',d:'your fire (heat, °C), sets once',min:0,max:MGMAX,once:1,get:function(){return mgVal('heat')},set:function(v){mgNeed().set(v,null);mgDone()}},
+ {k:'mgCups',d:'your wins, sets once',min:0,max:MGMAX,once:1,get:function(){return Math.floor(mgVal('cups'))},set:function(v){mgNeed().set(null,Math.floor(v));mgDone()}},
  {k:'mgHeatAdd',d:'adds fire once (negative takes away, stops at 0)',min:-MGMAX,max:MGMAX,once:1,get:function(){return 0},set:function(v){var g=mgNeed();g.set(Math.max(0,Number(g.get().heat)+v),null);mgDone()}},
  {k:'mgCupsAdd',d:'adds wins once (negative takes away, stops at 0)',min:-MGMAX,max:MGMAX,once:1,get:function(){return 0},set:function(v){var g=mgNeed();g.set(null,Math.max(0,Math.floor(Number(g.get().cups)+v)));mgDone()}},
  {k:'mgHeatMult',d:'multiplies your fire once (1 = nothing)',min:0,max:1e9,once:1,get:function(){return 1},set:function(v){var g=mgNeed();g.set(Number(g.get().heat)*v,null);mgDone()}},
@@ -15244,7 +15321,7 @@ function srvLog(e){try{if(typeof window.__admLog!=='function')return;var o;
   if(e.type==='reset'){if(!e.n)return;o={t:'console',to:'reset',d:e.n,r:('Сброс консоли: '+e.k).slice(0,120)}}
   else if(e.type==='failed'){o={t:'console',to:String(e.k).slice(0,20),d:0,r:('FAILED · '+e.o+' · '+e.k+': '+(e.msg||'')).slice(0,120)}}
   else if(e.type==='action'){o={t:'console',to:String(e.k).slice(0,20),d:1,r:(e.o+' · '+e.k+(e.msg?': '+e.msg:'')).slice(0,120)}}
-  else if(e.o==='MiniGame'&&MGL[e.k]){var b2=Number(e.b),a2=Number(e.a),L=MGL[e.k],tx=L[2]==='set'?L[0]+': '+fmtN(b2):L[2]==='add'?(b2>=0?'+':'−')+fmtN(Math.abs(b2))+' '+L[3]:L[0]+' ×'+fmtN(b2);o={t:'console',to:String(e.k).slice(0,20),d:Math.round(isFinite(b2)?b2:0),r:('MiniGame · '+tx).slice(0,120)}}
+  else if(e.o==='MiniGame'&&MGL[e.k]){var b2=Number(e.b),a2=Number(e.a),L=MGL[e.k],tx=L[2]==='set'?L[0]+': '+fmtN(b2):L[2]==='add'?(b2>=0?'+':'−')+fmtN(Math.abs(b2))+' '+L[3]:L[0]+' ×'+fmtN(b2);o={t:'console',d:Math.round(isFinite(b2)?b2:0),r:('MiniGame · '+tx).slice(0,120)};if(e.u)o.to=String(e.u).slice(0,20)}
   else{var a=Number(e.a),b=Number(e.b);if(!isFinite(b))return;o={t:'console',to:String(e.k).slice(0,20),d:Math.round(b),r:(e.o+' · '+e.k+': '+fmtN(isFinite(a)?a:0)+' → '+fmtN(b)+(e.type==='set once'?' (разово)':'')).slice(0,120)}}
   window.__admLog(o)}catch(_){}}
 function applyObj(o,text){
@@ -15375,7 +15452,7 @@ function render(){
   if(cur==='history')return renderHist(pane);
   var o=objById(cur)||OBJ[0];
   if(o.id==='username')return renderUser(pane,o);
-  pane.style.setProperty('--c',o.col||'#a9b8ff');var ph=el('div','ph'),pi=el('span','pi'),pt=el('div','pt');pi.innerHTML=svg(o.ico,22);ph.appendChild(pi);pt.appendChild(el('h2',null,o.name));pt.appendChild(el('span',null,o.sub));ph.appendChild(pt);var mc=mods(o);if(mc)ph.appendChild(el('span','chip m',mc+' modified'));ph.appendChild(el('span','chip',o.keys.length+' lines'));pane.appendChild(ph);
+  pane.style.setProperty('--c',o.col||'#a9b8ff');var ph=el('div','ph'),pi=el('span','pi'),pt=el('div','pt');pi.innerHTML=svg(o.ico,22);ph.appendChild(pi);pt.appendChild(el('h2',null,o.name));pt.appendChild(el('span',null,o.sub));ph.appendChild(pt);var mc=mods(o);if(mc)ph.appendChild(el('span','chip m',mc+' modified'));ph.appendChild(el('span','chip',o.keys.length+' lines'));pane.appendChild(ph);if(o.id==='minigame')mgUserBar(pane);
   if(!o.keys.length){var bar0=el('div','bar');bar0.appendChild(el('div','st'));pane.appendChild(bar0);return}
   var ed=el('div','ed'),gut=el('div','gut'),code=el('div','code'),pre=el('pre','pre'),ta=el('textarea','ta');
   ta.spellcheck=false;ta.autocapitalize='off';ta.setAttribute('autocomplete','off');ta.value=codeFor(o);
@@ -15383,9 +15460,10 @@ function render(){
   ta.addEventListener('input',sync);ta.addEventListener('scroll',function(){pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft;gut.scrollTop=ta.scrollTop});
   code.appendChild(pre);code.appendChild(ta);ed.appendChild(gut);ed.appendChild(code);var edw=el('div','edw'),edh=el('div','edh');edh.innerHTML='<span class="fn">'+o.id+'.cfg</span><span class="sp"></span><span class="hint"><span class="kb">Ctrl</span> + <span class="kb">Enter</span> to apply</span>';edw.appendChild(edh);edw.appendChild(ed);pane.appendChild(edw);sync();
   var bar=el('div','bar'),go=el('button','go'),st=el('div','st');go.innerHTML=svg('check',16)+'<span>Apply</span>';bar.appendChild(go);bar.appendChild(st);pane.appendChild(bar);
-  function run(){var r=applyObj(o,ta.value);if(!r.ok){st.className='st bad';st.textContent=r.msg;return}render();setSt(r.msg)}
+  function run(){if(o.id==='minigame'&&!mgIsMe()){st.className='st';st.textContent='Sending…';go.disabled=true;applyRemote(o,ta.value).then(function(r){go.disabled=false;if(!r.ok){st.className='st bad';st.textContent=r.msg;return}render();setSt(r.msg)});return}var r=applyObj(o,ta.value);if(!r.ok){st.className='st bad';st.textContent=r.msg;return}render();setSt(r.msg)}
   go.onclick=run;ta.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}});
-  if(o.id==='minigame'&&!mgG()){try{window.__knEnsure&&window.__knEnsure()}catch(e){}st.className='st bad';st.textContent='MiniGame is still loading, values will appear in a moment';var tries=0,iv=setInterval(function(){if(!shown||cur!=='minigame'||++tries>20){clearInterval(iv);return}if(mgG()){clearInterval(iv);render()}},1000)}else render.mgT=0;
+  if(o.id==='minigame'&&!mgIsMe()){st.className='st';st.textContent='Target: @'+mgTarget+'. Changes are delivered to the player and applied when their game loads.'+(mgOther&&mgOther.known?'':' Current values are unknown, shown as 0.')}
+  else if(o.id==='minigame'&&!mgG()){try{window.__knEnsure&&window.__knEnsure()}catch(e){}st.className='st bad';st.textContent='MiniGame is still loading, values will appear in a moment';var tries=0,iv=setInterval(function(){if(!shown||cur!=='minigame'||++tries>20){clearInterval(iv);return}if(mgG()){clearInterval(iv);render()}},1000)}else render.mgT=0;
 }
 /* ---- раздел Username: смена своего юзернейма на любой, сколько угодно раз ---- */
 function curNick(){try{return String(document.getElementById('nick').textContent||'').trim()}catch(e){return ''}}
@@ -15426,7 +15504,7 @@ function renderHist(pane){
     if(e.type==='reset'){w.appendChild(tg('r','reset','Reset'));w.appendChild(el('b',null,e.o));w.appendChild(el('span',null,'  '+(e.n?'cleared: '+e.k:'nothing was modified')));}
     else if(e.type==='failed'){w.appendChild(tg('r','x','Failed'));w.appendChild(el('b',null,e.o));w.appendChild(el('span',null,'  ·  '+e.k));var fu=el('u',null,e.msg||'');fu.style.color='#ff8a9a';ch.style.whiteSpace='normal';ch.appendChild(fu)}
     else if(e.type==='action'){w.appendChild(tg('a','zap','Action'));w.appendChild(el('b',null,e.o));w.appendChild(el('span',null,'  ·  '+e.k));ch.appendChild(el('u',null,e.msg||''))}
-    else{w.appendChild(tg(e.type==='set once'?'o':'',e.type==='set once'?'check':'edit',e.type==='set once'?'Set once':'Changed'));w.appendChild(el('b',null,e.o));w.appendChild(el('span',null,'  ·  '+e.k));
+    else{w.appendChild(tg(e.type==='set once'?'o':'',e.type==='set once'?'check':'edit',e.type==='set once'?'Set once':'Changed'));w.appendChild(el('b',null,e.o));w.appendChild(el('span',null,'  ·  '+e.k+(e.u?'  → @'+e.u:'')));
       ch.appendChild(document.createTextNode(fmtN(e.a)));ch.appendChild(el('i',null,'→'));ch.appendChild(el('u',null,fmtN(e.b)))}
     r.appendChild(w);r.appendChild(ch);box.appendChild(r);
   });
