@@ -41,7 +41,7 @@ html.booting::after{content:"Загрузка…";position:fixed;inset:0;z-index
 
 <script>/* запрет зума: iOS игнорирует user-scalable=no */
 (function(){var d=document,p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(n){d.addEventListener(n,p,{passive:false})});d.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});d.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false})})();</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="573"><title>Upgrader v5.29</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://flagcdn.com; media-src data: blob:; font-src 'self' data:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://depchik-5c9b7-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="app-ver" content="575"><title>Upgrader v5.29</title>
 <script>
 /* v5.30: если браузер отдал СТАРУЮ страницу из кэша (а игрок уже обновлялся), сразу уходим на свежую.
    Раньше обновление открывало адрес с ?u=…, а обычный адрес игры оставался в кэше старым, и при следующем заходе снова просило обновить. */
@@ -7016,6 +7016,8 @@ html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!importa
 <style>
 #updBar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-160%);z-index:2147483000;max-width:calc(100% - 24px);width:max-content;background:linear-gradient(135deg,#2a2f45,#171a26);border:1px solid #5fd4ff;border-radius:14px;padding:11px 16px;color:#eef0f6;font-size:13px;font-weight:800;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,1.2,.3,1),visibility .35s;pointer-events:none;visibility:hidden}
 #updBar.on{transform:translate(-50%,0);visibility:visible}
+/* v5.32: в «Нагрей Нож» всё скрыто, кроме мини-игры; плашка обновления показывается поверх неё */
+html.kn-play body>div#updBar{display:block!important}
 </style>
 <script>
 /* v4.08 / v5.30: игра сама замечает, что на сайт загрузили новую версию.
@@ -7049,13 +7051,13 @@ html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!importa
   try{localStorage.setItem(DUE,JSON.stringify({v:x.v,t:base}))}catch(e){}
   return base+HOUR}
  async function check(){
-  if(checking||found||document.hidden||Date.now()-last<GAP)return;checking=true;last=Date.now();
+  /* v5.31: проверяем и после показа плашки, чтобы заметить ещё более новую версию */ if(checking||document.hidden||Date.now()-last<GAP)return;checking=true;last=Date.now();
   try{
    var t='';try{var h=await fetch(url(),{method:'HEAD',cache:'no-store'});if(h.ok)t=tagOf(h)}catch(e){}
-   if(!t||t!==tag){var x=await remote();if(x){tag=x.tag;if(x.v>V){
-    found=x.v;due=dueFor(x);
+   if(!t||t!==tag){var x=await remote();if(x){tag=x.tag;if(x.v>V&&x.v>found){
+    var again=!!found,nd=dueFor(x);found=x.v;due=(again&&due)?Math.min(due,nd):nd;
     try{localStorage.setItem(SEEN,String(Math.max(+localStorage.getItem(SEEN)||0,x.v)))}catch(e){}
-    start()}}}
+    start(again)}}}
   }catch(e){}
   checking=false}
  function bar(text){var b=document.getElementById('updBar');if(!b){b=document.createElement('div');b.id='updBar';b.setAttribute('role','status');document.body.appendChild(b)}b.textContent=text;void b.offsetWidth;b.classList.add('on')}
@@ -7063,6 +7065,7 @@ html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!importa
  /* не перезагружаем посреди ставки, улучшения, трейда или ввода текста */
  function idle(){
   try{
+    var kn=document.getElementById('knov');if(kn&&!kn.classList.contains('pre'))return false;/* открыта мини-игра «Нагрей Нож» */
    if(typeof busy!=='undefined'&&busy)return false;
    if(typeof lplay!=='undefined'&&lplay)return false;
    if(typeof dbusy!=='undefined'&&dbusy)return false;
@@ -7077,8 +7080,9 @@ html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!importa
   }catch(e){}
   return true}
  document.addEventListener('input',function(){lastKey=Date.now()},true);
- function start(){
-  bar('🔄 Вышло обновление');
+ function start(again){
+  if(going)return;
+  bar(again?'🔄 Вышло ещё одно обновление':'🔄 Вышло обновление');
   var el=document.getElementById('updBar'),b=document.createElement('button');b.type='button';b.textContent='Обновить';btn=b;
   b.style.cssText='margin-left:10px;padding:6px 12px;border:0;border-radius:9px;background:#3ddc84;color:#06210f;font:800 13px system-ui,sans-serif;cursor:pointer';
   b.onclick=function(){if(!idle()){b.textContent='Сначала закончи игру';setTimeout(function(){b.textContent='Обновить'},2000);return}b.disabled=true;b.textContent='Обновляю…';go()};
@@ -7106,7 +7110,7 @@ html.nf *,html.nf *::before,html.nf *::after{animation-play-state:paused!importa
   function nav(){if(done)return;done=true;var u=clean();u.searchParams.set('u',v);location.replace(u.href)}
   setTimeout(nav,4000);var p=null;try{p=window.__acc&&window.__acc.flush?window.__acc.flush():null}catch(e){}
   Promise.resolve(p).then(nav,nav)}
- setTimeout(check,8000);setInterval(check,EVERY);
+ setTimeout(check,8000);(window.__rawSI||window.setInterval).call(window,check,EVERY);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
  window.__update={check:function(){last=0;return check()},ver:V};
 })();
