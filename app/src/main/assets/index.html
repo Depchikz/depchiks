@@ -11986,8 +11986,11 @@ async function pushSave(force,ka){
 }
 async function applySave(uid,sv,rt,names){
  var o=await dec(sv.d);if(o.__o&&o.__o!==uid)throw 'owner';SW=true;
- try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!KEEP.test(k))ks.push(k)}ks.forEach(function(k){_ri.call(localStorage,k)});
-  Object.keys(o).forEach(function(k){if(k!=='__o'&&!KEEP.test(k)&&typeof o[k]==='string')_si.call(localStorage,k,o[k])})}catch(e){}
+ try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!KEEP.test(k))ks.push(k)}
+  /* прогресс «Нагрей Нож» на этом устройстве не затираем старой копией из сохранения аккаунта */
+  var KN=/^(hot_knife_sim_v3$|hk_)/,kn=localStorage.getItem('hk_owner')===uid?!!localStorage.getItem('hot_knife_sim_v3'):!!localStorage.getItem('hk_st_'+uid);
+  ks.forEach(function(k){if(!(kn&&KN.test(k)))_ri.call(localStorage,k)});
+  Object.keys(o).forEach(function(k){if(k!=='__o'&&!(kn&&KN.test(k))&&!KEEP.test(k)&&typeof o[k]==='string')_si.call(localStorage,k,o[k])})}catch(e){}
  ls('dep_sts_'+uid,String(sv.ts));
  if(rt){ls('dep_rt',rt);ls('dep_auid',uid);if(names)ls('dep_names',JSON.stringify([names]))}
 }
@@ -12952,7 +12955,8 @@ html.kn-play,html.kn-play body{overflow:hidden!important;background:#070a18!impo
      if(v&&typeof v.d==='string'){
       if(v.d===get()||mine().indexOf(sealOf(v.d))>=0){sent=v.d;ready=true;return}
       /* v5.33: сервер ответил поздно, а игра уже стартовала с пустым сохранением. Если у сервера престиж выше или локально пусто, берём серверное и перезапускаем мини-игру */
-      if(prOf(v.d)>prOf(get())||fresh(get())){remount(v.d);sent=v.d;ready=true}
+      if(prOf(v.d)>=prOf(get())||fresh(get())){remount(v.d);sent=v.d}
+       ready=true;
      }else ready=true;
      return}
    if(v&&typeof v.p==='number')lastP=v.p;
